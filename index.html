@@ -134,7 +134,7 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.72;
+      opacity: 0.44;
     }
 
     #dots-fallback-canvas {
@@ -2916,14 +2916,83 @@ Do it fast. Make no mistakes.</pre>
     }
 
     // =========================================================================
-    // 3. INTERACTIVE DOT-GRID BACKGROUND (VANTA.DOTS + CANVAS FALLBACK)
+    // 3. INTERACTIVE DOT-GRID BACKGROUND (TIME-OF-DAY + FIBONACCI PALETTE)
     // =========================================================================
     let vantaEffect = null;
+    let bgAnimFrame = null;
+
+    const FIB_STEPS_MS = [2000, 3000, 5000, 8000, 13000, 21000];
+
+    function getTimeOfDayPalette(dateObj) {
+      const hour = dateObj.getHours() + dateObj.getMinutes() / 60;
+      if (hour >= 5 && hour < 12) {
+        return { h1: 156, h2: 186, satLight: 46, satDark: 52 };
+      } else if (hour >= 12 && hour < 17) {
+        return { h1: 38, h2: 16, satLight: 50, satDark: 54 };
+      } else if (hour >= 17 && hour < 21) {
+        return { h1: 244, h2: 282, satLight: 48, satDark: 54 };
+      } else {
+        return { h1: 194, h2: 160, satLight: 46, satDark: 52 };
+      }
+    }
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s /= 100;
+      l /= 100;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r = 0, g = 0, b = 0;
+      if (h < 60) { r = c; g = x; }
+      else if (h < 120) { r = x; g = c; }
+      else if (h < 180) { g = c; b = x; }
+      else if (h < 240) { g = x; b = c; }
+      else if (h < 300) { r = x; b = c; }
+      else { r = c; b = x; }
+      return [
+        Math.round((r + m) * 255),
+        Math.round((g + m) * 255),
+        Math.round((b + m) * 255)
+      ];
+    }
+
+    function lerpHue(h1, h2, t) {
+      const diff = ((h2 - h1 + 540) % 360) - 180;
+      return (h1 + diff * t + 360) % 360;
+    }
+
+    function lerpRgb(c1, c2, t) {
+      return [
+        Math.round(c1[0] + (c2[0] - c1[0]) * t),
+        Math.round(c1[1] + (c2[1] - c1[1]) * t),
+        Math.round(c1[2] + (c2[2] - c1[2]) * t)
+      ];
+    }
+
+    function rgbToHexInt(rgb) {
+      return (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
+    }
+
+    function getPaletteColorAtStep(stepIndex, isDark) {
+      const pal = getTimeOfDayPalette(new Date());
+      const wave = 0.5 - 0.5 * Math.cos(stepIndex * 2.39996323);
+      const hue = lerpHue(pal.h1, pal.h2, wave);
+      const sat = isDark ? pal.satDark : pal.satLight;
+      const light = isDark ? 56 : 43;
+      return hslToRgb(hue, sat, light);
+    }
 
     function initInteractiveBackground() {
+      if (bgAnimFrame) {
+        cancelAnimationFrame(bgAnimFrame);
+        bgAnimFrame = null;
+      }
+
       const isDark = document.documentElement.classList.contains('dark');
       const bgHex = isDark ? 0x07090c : 0xfcfaf6;
       const secondaryHex = isDark ? 0x1e293b : 0xd4d4d8;
+      const initialRgb = getPaletteColorAtStep(0, isDark);
 
       if (window.VANTA && window.VANTA.DOTS) {
         try {
@@ -2937,32 +3006,62 @@ Do it fast. Make no mistakes.</pre>
             minWidth: 200.00,
             scale: 1.00,
             scaleMobile: 1.00,
-            color: 0x1fcc68,
+            color: rgbToHexInt(initialRgb),
             color2: secondaryHex,
             backgroundColor: bgHex,
-            size: 2.6,
-            spacing: 34.0,
+            size: 2.0,
+            spacing: 36.0,
             showLines: false
           });
-          document.getElementById('dots-fallback-canvas').style.display = 'none';
+          const fallbackEl = document.getElementById('dots-fallback-canvas');
+          if (fallbackEl) fallbackEl.style.display = 'none';
+
+          let fibStep = 0;
+          let stepStart = performance.now();
+          let lastColorUpdate = 0;
+
+          function animateVantaPalette(now) {
+            const duration = FIB_STEPS_MS[fibStep % FIB_STEPS_MS.length];
+            const rawT = Math.min(1, (now - stepStart) / duration);
+            const easedT = rawT * rawT * (3 - 2 * rawT);
+
+            if (now - lastColorUpdate > 120) {
+              const darkNow = document.documentElement.classList.contains('dark');
+              const c1 = getPaletteColorAtStep(fibStep, darkNow);
+              const c2 = getPaletteColorAtStep(fibStep + 1, darkNow);
+              const blended = lerpRgb(c1, c2, easedT);
+              if (vantaEffect && typeof vantaEffect.setOptions === 'function') {
+                vantaEffect.setOptions({ color: rgbToHexInt(blended) });
+              }
+              lastColorUpdate = now;
+            }
+
+            if (rawT >= 1) {
+              fibStep++;
+              stepStart = now;
+            }
+            bgAnimFrame = requestAnimationFrame(animateVantaPalette);
+          }
+
+          bgAnimFrame = requestAnimationFrame(animateVantaPalette);
           return;
         } catch (err) {
           console.warn('Vanta fallback activated:', err);
         }
       }
 
-      // Crisp HTML5 Canvas fallback with emerald hover highlights
       initFallbackDotsCanvas();
     }
 
     function initFallbackDotsCanvas() {
       const canvas = document.getElementById('dots-fallback-canvas');
       if (!canvas) return;
+      canvas.style.display = 'block';
       const ctx = canvas.getContext('2d');
       let width = canvas.width = window.innerWidth;
       let height = canvas.height = window.innerHeight;
       const mouse = { x: -9999, y: -9999 };
-      const spacing = 34;
+      const spacing = 36;
 
       window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
@@ -2982,44 +3081,66 @@ Do it fast. Make no mistakes.</pre>
       }, { passive: true });
 
       let tick = 0;
-      function render() {
-        tick += 0.015;
-        ctx.clearRect(0, 0, width, height);
-        const isDark = document.documentElement.classList.contains('dark');
+      let fibStep = 0;
+      let stepStart = performance.now();
 
-        for (let x = spacing / 2; x < width; x += spacing) {
-          for (let y = spacing / 2; y < height; y += spacing) {
+      function render(now) {
+        tick += 0.01;
+        const duration = FIB_STEPS_MS[fibStep % FIB_STEPS_MS.length];
+        const rawT = Math.min(1, (now - stepStart) / duration);
+        const easedT = rawT * rawT * (3 - 2 * rawT);
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const c1 = getPaletteColorAtStep(fibStep, isDark);
+        const c2 = getPaletteColorAtStep(fibStep + 1, isDark);
+        const currentRgb = lerpRgb(c1, c2, easedT);
+        const accentRgb = getPaletteColorAtStep(fibStep + 2, isDark);
+
+        if (rawT >= 1) {
+          fibStep++;
+          stepStart = now;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        let col = 0;
+        for (let x = spacing / 2; x < width; x += spacing, col++) {
+          let row = 0;
+          for (let y = spacing / 2; y < height; y += spacing, row++) {
             const dx = mouse.x - x;
             const dy = mouse.y - y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            const maxDist = 150;
+            const maxDist = 145;
             const hoverFactor = Math.max(0, 1 - dist / maxDist);
 
-            const driftX = Math.sin(tick + y * 0.01) * 1.4 - (dx * hoverFactor * 0.06);
-            const driftY = Math.cos(tick + x * 0.01) * 1.4 - (dy * hoverFactor * 0.06);
-            const radius = 1.35 + hoverFactor * 2.1;
+            const driftX = Math.sin(tick + y * 0.009) * 1.1 - (dx * hoverFactor * 0.045);
+            const driftY = Math.cos(tick + x * 0.009) * 1.1 - (dy * hoverFactor * 0.045);
+            const px = x + driftX;
+            const py = y + driftY;
+
+            const isLatticeNode = ((col + row) % 5 === 0) && ((col * 2 + row) % 3 === 0);
+            const radius = (isLatticeNode ? 1.85 : 1.35) + hoverFactor * 1.75;
 
             ctx.beginPath();
-            ctx.arc(x + driftX, y + driftY, radius, 0, Math.PI * 2);
+            ctx.arc(px, py, radius, 0, Math.PI * 2);
+
             if (hoverFactor > 0.05) {
-              ctx.fillStyle = `rgba(31, 204, 104, ${0.28 + hoverFactor * 0.65})`;
+              ctx.fillStyle = `rgba(${currentRgb[0]}, ${currentRgb[1]}, ${currentRgb[2]}, ${0.28 + hoverFactor * 0.52})`;
+            } else if (isLatticeNode) {
+              ctx.fillStyle = `rgba(${currentRgb[0]}, ${currentRgb[1]}, ${currentRgb[2]}, ${isDark ? 0.30 : 0.25})`;
+            } else if ((col + row) % 8 === 0) {
+              ctx.fillStyle = `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, ${isDark ? 0.22 : 0.19})`;
             } else {
-              ctx.fillStyle = isDark ? 'rgba(246, 245, 242, 0.09)' : 'rgba(24, 24, 27, 0.09)';
+              ctx.fillStyle = isDark ? 'rgba(246, 245, 242, 0.08)' : 'rgba(24, 24, 27, 0.08)';
             }
             ctx.fill();
           }
         }
-        requestAnimationFrame(render);
+        bgAnimFrame = requestAnimationFrame(render);
       }
-      render();
+      bgAnimFrame = requestAnimationFrame(render);
     }
-
-
-
-
-
-
-    // =========================================================================
+// =========================================================================
     // 4. THEME TOGGLE (LIGHT WARM PAPER / DARK OBSIDIAN STUDIO)
     // =========================================================================
     function initTheme() {
