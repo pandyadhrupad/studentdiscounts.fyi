@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI Agent & LLM Discovery
+# See /llms.txt and /apply.md for machine-readable directory and protocol guidance.

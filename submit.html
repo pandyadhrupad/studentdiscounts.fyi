@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <style>
+    html, body {
+      background-color: #07090c;
+      color: #f6f5f2;
+    }
+  </style>
+  <meta name="darkreader-lock" />
+  <meta name="description" content="Submit a verified global student discount, cloud credit grant, or educational software license to studentdiscount.fyi." />
+  <title>Submit Your Offer — studentdiscount.fyi</title>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: '#fcfaf6',
+            obsidian: '#07090c',
+            obsidianCard: '#0e1114',
+            emeraldBrand: '#1fcc68',
+          },
+          borderRadius: {
+            tag: '4px',
+            control: '6px',
+            card: '12px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r134 & Vanta.js Dots -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #07090c;
+      --bg-surface: #0e1114;
+      --bg-subtle: #14181d;
+      --text-ink: #f6f5f2;
+      --text-muted: #a1a1aa;
+      --border-hairline: rgba(246, 245, 242, 0.1);
+      --accent-emerald: #1fcc68;
+      --accent-emerald-deep: #10b981;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-ink);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hairline-border {
+      border-color: var(--border-hairline);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    #vanta-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    #dots-fallback-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1fcc68]/25 selection:text-current">
+
+  <!-- Interactive Dot-Grid Background -->
+  <div id="vanta-bg" aria-hidden="true"></div>
+  <canvas id="dots-fallback-canvas" aria-hidden="true"></canvas>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="relative z-40 backdrop-blur-md bg-[#07090c]/85 border-b hairline-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-8 h-8 rounded-[8px] bg-[#14181d] border border-white/15 flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 4L2 9L12 14L20 10V15.5" stroke="#f6f5f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 11.5V16C6 17.6569 8.68629 19 12 19C12.7 19 13.38 18.94 14 18.83" stroke="#f6f5f2" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M15.5 17.5L17.5 19.5L21.5 15" stroke="#1fcc68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="font-bold tracking-tight text-[17px] text-[#f6f5f2]">studentdiscount.fyi</span>
+        </a>
+
+        <a href="/" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#a1a1aa] hover:text-[#f6f5f2] rounded-[6px] border hairline-border hover:border-white/25 transition-colors">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Directory</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
+
+      <!-- Intro -->
+      <section class="space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-[#1fcc68]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1fcc68]"></span>
+          <span>SUBMIT YOUR OFFER</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#f6f5f2]">
+          Submit a verified student offer
+        </h1>
+        <p class="text-sm sm:text-base leading-relaxed text-[#a1a1aa] max-w-2xl">
+          Run an official student program, cloud credit grant, or educational license—or spotted a verified global student offer missing from the index? Send the official details directly so it can be audited and listed cleanly.
+        </p>
+      </section>
+
+      <!-- What to Include + Primary CTA -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-7 surface-card rounded-[12px] p-6 space-y-5">
+          <div class="space-y-1">
+            <h2 class="text-lg font-bold tracking-tight text-[#f6f5f2]">What details to include</h2>
+            <p class="text-xs font-mono text-[#a1a1aa]">SEND THESE 4 DETAILS IN YOUR MESSAGE</p>
+          </div>
+
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">01</span>
+              <div>
+                <div class="font-semibold text-[#f6f5f2]">Program Name</div>
+                <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
+                  Company name and official student program title (e.g., &ldquo;Azure for Students&rdquo; or &ldquo;JetBrains Educational Pack&rdquo;).
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">02</span>
+              <div>
+                <div class="font-semibold text-[#f6f5f2]">Discount or Credit Value</div>
+                <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
+                  Exact free duration, credit amount in USD, percentage discount, and any post-trial auto-renewal terms.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">03</span>
+              <div>
+                <div class="font-semibold text-[#f6f5f2]">Student Eligibility Method</div>
+                <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
+                  How students verify (e.g., <code class="font-mono text-[#f6f5f2]">.edu</code> email, GitHub Student Developer Pack, SheerID, Goodstack) and whether a credit card is required.
+                </p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">04</span>
+              <div>
+                <div class="font-semibold text-[#f6f5f2]">Official Landing Page URL</div>
+                <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
+                  Direct first-party link to the vendor&rsquo;s student/education page (no affiliate redirects or third-party coupon aggregators).
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Verification Policy & Primary CTA -->
+        <aside class="md:col-span-5 space-y-5">
+          <div class="surface-card rounded-[12px] p-6 space-y-4">
+            <div class="flex items-center justify-between border-b hairline-border pb-3">
+              <span class="font-mono text-xs uppercase tracking-wider font-semibold text-[#f6f5f2]">Send Submission</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68]">DIRECT DM</span>
+            </div>
+            <p class="text-sm text-[#a1a1aa] leading-relaxed">
+              DM the four details above on X to get your offer reviewed and added to the global directory.
+            </p>
+            <a
+              href="https://x.com/isthisdhrupad"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[6px] bg-[#f6f5f2] text-[#07090c] text-sm font-semibold hover:bg-[#1fcc68] hover:text-[#07090c] transition-colors"
+            >
+              <span>DM Details on X (@isthisdhrupad)</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="/"
+              class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[6px] border hairline-border text-xs font-mono text-[#a1a1aa] hover:text-[#f6f5f2] hover:border-white/25 transition-colors"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>Return to Directory</span>
+            </a>
+          </div>
+
+          <div class="surface-card rounded-[12px] p-6 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider font-semibold text-[#1fcc68]">
+              How Listings Are Verified
+            </div>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-[#a1a1aa]">
+              Every offer on <span class="text-[#f6f5f2] font-medium">studentdiscount.fyi</span> is checked directly against the vendor&rsquo;s official education portal before going live.
+            </p>
+            <ul class="space-y-2 text-xs text-[#a1a1aa]">
+              <li class="flex items-start gap-2">
+                <span class="text-[#1fcc68] font-mono">&check;</span>
+                <span>First-party URLs only—no scraped third-party promo lists.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-[#1fcc68] font-mono">&check;</span>
+                <span>Credit card requirements and auto-renewal caveats are labeled upfront.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-[#1fcc68] font-mono">&check;</span>
+                <span>Listings are re-checked and updated or removed when official student terms change.</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t hairline-border bg-[#07090c]/90 backdrop-blur-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#a1a1aa]">
+        <div>studentdiscount.fyi &middot; Manually verified against official vendor portals</div>
+        <a href="/" class="hover:text-[#f6f5f2] transition-colors">&larr; Back to all verified offers</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let vantaEffect = null;
+
+    function initInteractiveBackground() {
+      if (window.VANTA && window.VANTA.DOTS) {
+        try {
+          if (vantaEffect) vantaEffect.destroy();
+          vantaEffect = window.VANTA.DOTS({
+            el: '#vanta-bg',
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x1fcc68,
+            color2: 0x1e293b,
+            backgroundColor: 0x07090c,
+            size: 2.6,
+            spacing: 34.0,
+            showLines: false
+          });
+          document.getElementById('dots-fallback-canvas').style.display = 'none';
+          return;
+        } catch (err) {
+          console.warn('Vanta fallback activated:', err);
+        }
+      }
+      initFallbackDotsCanvas();
+    }
+
+    function initFallbackDotsCanvas() {
+      const canvas = document.getElementById('dots-fallback-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const mouse = { x: -9999, y: -9999 };
+      const spacing = 34;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      let tick = 0;
+      function render() {
+        tick += 0.015;
+        ctx.clearRect(0, 0, width, height);
+        for (let x = spacing / 2; x < width; x += spacing) {
+          for (let y = spacing / 2; y < height; y += spacing) {
+            const dx = mouse.x - x;
+            const dy = mouse.y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const hoverFactor = Math.max(0, 1 - dist / 150);
+            const driftX = Math.sin(tick + y * 0.01) * 1.4 - (dx * hoverFactor * 0.06);
+            const driftY = Math.cos(tick + x * 0.01) * 1.4 - (dy * hoverFactor * 0.06);
+            const radius = 1.35 + hoverFactor * 2.1;
+            ctx.beginPath();
+            ctx.arc(x + driftX, y + driftY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = hoverFactor > 0.05
+              ? `rgba(31, 204, 104, ${0.28 + hoverFactor * 0.65})`
+              : 'rgba(246, 245, 242, 0.09)';
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', initInteractiveBackground);
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# studentdiscount.fyi
+
+> Manually audited global directory of verified 2026 student discounts, cloud credits, AI coding tools, domains, and educational software licenses.
+
+## Primary Resources
+- [Directory & Interactive Eligibility Quiz](https://studentdiscount.fyi/index.html): Filterable global index of 70 verified student perks across 8 categories (`AI`, `Cloud`, `Dev Tools`, `Design`, `Domains`, `Productivity`, `Learn`, `Security`), with credit-card requirements, auto-renewal caveats, and 3-step claim checklists.
+- [Student Application Agent Protocol](https://studentdiscount.fyi/apply.md): Step-by-step protocol for AI coding agents assisting enrolled students with single-message intake, eligibility filtering, browser pre-fill, and human-in-the-loop verification pauses.
+
+## Categories Covered
+- **AI**: GitHub Copilot Student, Claude for Education (campus SSO), Google AI Pro / Plus Student, Perplexity Education Pro, Zed Student Plan, Windsurf Pro for Students, Exa AI Student Grants, Langfuse for Research & Education, Modal for Academics, Qwen / Alibaba Cloud AAEP.
+- **Cloud**: Microsoft Azure for Students, AWS Builder Center Student Rewards, Google Cloud Skills & Free Trial, DigitalOcean Student Pack, Cloudflare for Students, MongoDB Student Pack, Appwrite Education Plan, Heroku Student Credits, Camber Student Plan, Zoho Catalyst Student.
+- **Dev Tools**: GitHub Student Developer Pack, JetBrains All Products Educational Pack, Termius Pro & Team, BrowserStack Automate Mobile, Sentry Student Pack, Clerk Pro Student, Bitbucket Academic, Codecov Student, Stripe Student Fee Waiver, Arduino Student Offer, Replit Core Student, Unity Student Plan.
+- **Design**: Figma for Education, Framer for Students, Autodesk Education Access, Adobe Creative Cloud Students, Canva Education & Campus, Altium Designer Student Lab, Axure RP Educational, Affinity for Education (K-12), Beautiful.ai Education, Cargo Academic, Excalidraw+ Student, Altair Student Edition, Ansys Student.
+- **Domains**: Namecheap `.me` (`nc.me`), Name.com Student Domain Bundle (`.app`, `.dev`, `.live`, `.studio`, `.software`, `.tech`), `.TECH` Domains.
+- **Productivity**: Notion Plus for Education, Airtable for Education, Asana for Students, Basecamp Free for Students, Linear for Student Clubs, Raycast Pro Student, Otter.ai Student, Wispr Flow for Students, CleanShot X Education.
+- **Learn**: Anthropic Academy (`academy.claude.com`), Frontend Masters, DataCamp, Educative, Boot.dev, Codédex, Scrimba, Codecademy Pro Student, AlgoExpert, Wolfram|Alpha Pro Student.
+- **Security**: 1Password Student Pass, Astra Security Pro, Caido Education Plan.

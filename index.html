@@ -1,0 +1,4072 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <style>
+    html, body {
+      background-color: #07090c;
+      color: #f6f5f2;
+    }
+    html:not(.dark), html:not(.dark) body {
+      background-color: #fcfaf6;
+      color: #18181b;
+    }
+  </style>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('sd_fyi_theme'); } catch (e) {}
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <meta name="darkreader-lock" />
+  <meta name="description" content="Manually audited global index of verified 2026 student discounts, cloud credits, AI tools, domains, and developer licenses." />
+  <title>studentdiscounts.fyi — Verified Student Discounts &amp; Developer Credits</title>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: '#fcfaf6',
+            obsidian: '#07090c',
+            obsidianCard: '#0e1114',
+            emeraldBrand: '#1fcc68',
+          },
+          borderRadius: {
+            tag: '4px',
+            control: '6px',
+            card: '12px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r134 & Vanta.js Dots -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #fcfaf6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f1ea;
+      --text-ink: #18181b;
+      --text-muted: #52525b;
+      --border-hairline: rgba(24, 24, 27, 0.1);
+      --accent-emerald: #1fcc68;
+      --accent-emerald-deep: #059669;
+    }
+
+    html.dark {
+      --bg-base: #07090c;
+      --bg-surface: #0e1114;
+      --bg-subtle: #14181d;
+      --text-ink: #f6f5f2;
+      --text-muted: #a1a1aa;
+      --border-hairline: rgba(246, 245, 242, 0.1);
+      --accent-emerald: #1fcc68;
+      --accent-emerald-deep: #10b981;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-ink);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline-border {
+      border-color: var(--border-hairline);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    @media not all and (min-width: 640px) {
+      .max-sm\:surface-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+      }
+      .max-sm\:hairline-border {
+        border-color: var(--border-hairline);
+      }
+    }
+
+    /* Interactive Background Container */
+    #vanta-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    #dots-fallback-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Opposite-Scrolling Borderless Marquee */
+    .marquee-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      will-change: transform;
+    }
+
+    .marquee-left {
+      animation: scrollLeft 38s linear infinite;
+    }
+
+    .marquee-right {
+      animation: scrollRight 42s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes scrollRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Custom Toggle Switch */
+    .toggle-checkbox:checked {
+      background-color: #1fcc68;
+      border-color: #1fcc68;
+    }
+    .toggle-checkbox:checked .toggle-dot {
+      transform: translateX(16px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.3);
+      border-radius: 3px;
+    }
+
+    /* Bookmark Bucket Tactile Animations */
+    @keyframes bookmarkPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.22); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .animate-bookmark-pop {
+      animation: bookmarkPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes bucketSpring {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.12) translateY(-3px); }
+      60% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+    .animate-bucket-spring {
+      animation: bucketSpring 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes bucketCardIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bucket-card-enter {
+      animation: bucketCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .bucket-card {
+      transition: opacity 0.22s ease, transform 0.22s ease, max-height 0.24s ease, padding 0.24s ease, margin 0.24s ease, border-width 0.24s ease;
+      overflow: hidden;
+    }
+    .bucket-card-removing {
+      opacity: 0 !important;
+      transform: scale(0.92) translateY(-6px) !important;
+      pointer-events: none;
+    }
+
+    @keyframes toastSlideUp {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.96); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .toast-slide-up {
+      animation: toastSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1fcc68]/25 selection:text-current">
+
+  <!-- Interactive Dot-Grid Background -->
+  <div id="vanta-bg" aria-hidden="true"></div>
+  <canvas id="dots-fallback-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Layer -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- 1. VERIFIED STAMP HEADER (Scrolls naturally with page) -->
+    <header class="relative z-40 backdrop-blur-md bg-[#fcfaf6]/85 dark:bg-[#07090c]/85 border-b hairline-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Brand Lockup -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <!-- Custom SVG Squircle Emblem: Dark squircle + mortarboard + emerald #1fcc68 verified checkmark -->
+          <div class="w-8 h-8 rounded-[8px] bg-[#18181b] dark:bg-[#14181d] border border-black/10 dark:border-white/15 flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Mortarboard -->
+              <path d="M12 4L2 9L12 14L20 10V15.5" stroke="#f6f5f2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 11.5V16C6 17.6569 8.68629 19 12 19C12.7 19 13.38 18.94 14 18.83" stroke="#f6f5f2" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Emerald Verified Checkmark -->
+              <path d="M15.5 17.5L17.5 19.5L21.5 15" stroke="#1fcc68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-bold tracking-tight text-[17px] text-[#18181b] dark:text-[#f6f5f2]">studentdiscounts.fyi</span>
+          </div>
+        </a>
+
+        <!-- Right Navigation: Exactly 3 Links + Theme Toggle -->
+        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Primary">
+          <a href="#all-offers" class="hidden sm:inline-block px-2.5 sm:px-3 py-1.5 text-sm font-medium text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2] rounded-[6px] transition-colors">
+            All Offers
+          </a>
+          <a href="#eligibility" class="hidden sm:inline-block px-2.5 sm:px-3 py-1.5 text-sm font-medium text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2] rounded-[6px] transition-colors">
+            Eligibility
+          </a>
+          <a href="#agent-prompt" class="hidden sm:inline-block px-2.5 sm:px-3 py-1.5 text-sm font-medium text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2] rounded-[6px] transition-colors">
+            Agent Prompt
+          </a>
+
+          <div class="hidden sm:block h-4 w-[1px] bg-zinc-300 dark:bg-zinc-800 mx-1"></div>
+
+          <!-- Light / Dark Theme Toggle -->
+          <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+            class="p-2 rounded-[6px] text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2] hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 2. OPPOSITE-SCROLLING BORDERLESS AGGREGATED STATS ROWS (96px Gap Below Header) -->
+    <!-- Strictly zero borders, zero outlines, zero cards, zero background boxes; each row >100px tall -->
+    <section aria-label="Aggregated Student Offer Metrics" class="mt-[96px] pb-4 select-none max-w-6xl w-full mx-auto px-4 sm:px-6">
+      <!-- Row 1: Scrolls Left -->
+      <div class="marquee-wrapper min-h-[116px] flex items-center">
+        <div id="marquee-row-1" class="marquee-track marquee-left gap-12 sm:gap-16">
+          <!-- Populated dynamically from dataset so counts are live-aggregated -->
+        </div>
+      </div>
+
+      <!-- Row 2: Scrolls Right -->
+      <div class="marquee-wrapper min-h-[116px] flex items-center mt-1">
+        <div id="marquee-row-2" class="marquee-track marquee-right gap-12 sm:gap-16">
+          <!-- Populated dynamically from dataset so counts are live-aggregated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-20 pb-24">
+
+      <!-- 3. SPONSORS SECTION (Empty Open Spots with Email Hyperlinks) -->
+      <section aria-labelledby="sponsors-heading" class="pt-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 id="sponsors-heading" class="text-sm font-medium text-[#52525b] dark:text-[#a1a1aa]">Sponsors</h2>
+          <a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20Spot%20on%20studentdiscounts.fyi"
+            class="text-sm text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2] transition-colors">
+            10 of 10 spots open. <span class="underline underline-offset-4 decoration-zinc-400 dark:decoration-zinc-600">Contact via email &rarr;</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Open Sponsor Spot 1 -->
+          <div class="surface-card rounded-[12px] p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="w-8 h-8 rounded-[6px] border border-dashed border-zinc-400 dark:border-zinc-600 flex items-center justify-center text-[#52525b] dark:text-[#a1a1aa] font-mono text-base">
+                  +
+                </div>
+                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap">
+                  Available
+                </span>
+              </div>
+              <h3 class="font-bold text-[15px] tracking-tight mb-1.5">Your startup here</h3>
+              <p class="text-[13.5px] leading-relaxed text-[#52525b] dark:text-[#a1a1aa] mb-5">
+                Reach student builders worldwide for 30 days.
+              </p>
+            </div>
+            <a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20Spot%20on%20studentdiscounts.fyi"
+              class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-[13px] font-semibold hover:opacity-90 transition-opacity">
+              Sponsor this spot <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Open Sponsor Spot 2 -->
+          <div class="surface-card rounded-[12px] p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="w-8 h-8 rounded-[6px] border border-dashed border-zinc-400 dark:border-zinc-600 flex items-center justify-center text-[#52525b] dark:text-[#a1a1aa] font-mono text-base">
+                  +
+                </div>
+                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap">
+                  Available
+                </span>
+              </div>
+              <h3 class="font-bold text-[15px] tracking-tight mb-1.5">Your startup here</h3>
+              <p class="text-[13.5px] leading-relaxed text-[#52525b] dark:text-[#a1a1aa] mb-5">
+                Reach student builders worldwide for 30 days.
+              </p>
+            </div>
+            <a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20Spot%20on%20studentdiscounts.fyi"
+              class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-[13px] font-semibold hover:opacity-90 transition-opacity">
+              Sponsor this spot <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Open Sponsor Spot 3 -->
+          <div class="surface-card rounded-[12px] p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="w-8 h-8 rounded-[6px] border border-dashed border-zinc-400 dark:border-zinc-600 flex items-center justify-center text-[#52525b] dark:text-[#a1a1aa] font-mono text-base">
+                  +
+                </div>
+                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap">
+                  Available
+                </span>
+              </div>
+              <h3 class="font-bold text-[15px] tracking-tight mb-1.5">Your startup here</h3>
+              <p class="text-[13.5px] leading-relaxed text-[#52525b] dark:text-[#a1a1aa] mb-5">
+                Reach student builders worldwide for 30 days.
+              </p>
+            </div>
+            <a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20Spot%20on%20studentdiscounts.fyi"
+              class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-[13px] font-semibold hover:opacity-90 transition-opacity">
+              Sponsor this spot <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Open Sponsor Spot 4 -->
+          <div class="surface-card rounded-[12px] p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="w-8 h-8 rounded-[6px] border border-dashed border-zinc-400 dark:border-zinc-600 flex items-center justify-center text-[#52525b] dark:text-[#a1a1aa] font-mono text-base">
+                  +
+                </div>
+                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap">
+                  Available
+                </span>
+              </div>
+              <h3 class="font-bold text-[15px] tracking-tight mb-1.5">Your startup here</h3>
+              <p class="text-[13.5px] leading-relaxed text-[#52525b] dark:text-[#a1a1aa] mb-5">
+                Reach student builders worldwide for 30 days.
+              </p>
+            </div>
+            <a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20Spot%20on%20studentdiscounts.fyi"
+              class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-[13px] font-semibold hover:opacity-90 transition-opacity">
+              Sponsor this spot <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FILTERABLE STUDENT OFFERS DIRECTORY TABLE (#all-offers) -->
+      <section id="all-offers" aria-labelledby="directory-heading" class="scroll-mt-24 space-y-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Search Input with '/' shortcut badge -->
+            <div class="relative w-full sm:flex-1 sm:min-w-[240px] sm:max-w-md">
+              <svg class="w-4 h-4 text-[#52525b] dark:text-[#a1a1aa] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                id="directory-search"
+                type="text"
+                placeholder="Search GitHub, Zed, Figma, JetBrains, Notion..."
+                class="w-full pl-9 pr-9 py-2 text-sm surface-card rounded-[6px] focus:outline-none focus:ring-2 focus:ring-[#1fcc68]/50 placeholder:text-[#52525b]/70 dark:placeholder:text-[#a1a1aa]/60"
+              />
+              <kbd class="font-mono text-[11px] px-1.5 py-0.5 rounded-[4px] border hairline-border text-[#52525b] dark:text-[#a1a1aa] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">/</kbd>
+            </div>
+
+            <!-- Custom Toggle Switch: No credit card needed -->
+            <label for="no-card-toggle" class="inline-flex items-center gap-2.5 px-3.5 py-2 surface-card rounded-[6px] cursor-pointer select-none hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+              <div class="relative inline-flex items-center">
+                <input id="no-card-toggle" type="checkbox" class="sr-only peer" />
+                <div class="w-9 h-5 bg-zinc-300 dark:bg-zinc-700 rounded-full peer peer-checked:bg-[#1fcc68] transition-colors"></div>
+                <div class="w-3.5 h-3.5 bg-white rounded-full shadow-sm absolute left-0.5 top-0.5 transition-transform peer-checked:translate-x-4"></div>
+              </div>
+              <span class="text-sm font-medium">No credit card needed</span>
+            </label>
+
+            <!-- Clean Tag Filter Dropdown: Filter: [All | Cloud | Design | ...] -->
+            <div class="inline-flex items-center gap-2">
+              <label for="tag-filter-select" class="text-sm font-medium text-[#52525b] dark:text-[#a1a1aa]">Filter:</label>
+              <div class="relative">
+                <select id="tag-filter-select" aria-label="Filter by tag"
+                  class="appearance-none pl-3 pr-8 py-2 text-sm surface-card rounded-[6px] font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1fcc68]/50">
+                  <option value="All">All</option>
+                  <!-- Populated dynamically with clean tag names -->
+                </select>
+                <svg class="w-4 h-4 text-[#52525b] dark:text-[#a1a1aa] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Reset Filters Pill (shown when active) -->
+            <button id="reset-filters-btn" type="button" class="hidden text-xs font-mono px-2.5 py-2 rounded-[6px] text-[#059669] dark:text-[#1fcc68] hover:bg-[#1fcc68]/10 transition-colors">
+              Reset filters &times;
+            </button>
+          </div>
+
+          <!-- Category Tabs with Live tabular-nums Counts -->
+          <div id="category-tabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Offer Categories">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Hairline Divider + Aggregate Summary Line -->
+        <div class="pt-3 border-t hairline-border flex flex-wrap items-center justify-between gap-2">
+          <p id="directory-summary" class="text-sm font-medium text-[#52525b] dark:text-[#a1a1aa] tabular-nums">
+            70 verified student offers across 8 global categories.
+          </p>
+          <span class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">
+            Click any row to inspect &amp; claim &middot; Click any tag to filter
+          </span>
+        </div>
+
+        <!-- Hairline-Ruled Directory Table (Stacked Cards on <640px) -->
+        <div class="sm:overflow-x-auto">
+          <table class="w-full text-left border-collapse max-sm:block sm:table">
+            <thead class="hidden sm:table-header-group">
+              <tr class="border-b hairline-border text-[12px] font-medium text-[#52525b] dark:text-[#a1a1aa]">
+                <th class="py-3 pr-2 sm:pr-4 font-medium">Tool / Program</th>
+                <th class="py-3 px-2 sm:px-4 font-medium">Offer</th>
+                <th class="py-3 px-4 font-medium hidden md:table-cell">Tags</th>
+                <th class="py-3 px-4 font-medium hidden sm:table-cell">Access / Verification</th>
+                <th class="py-3 px-2 sm:px-4 font-medium text-right">Saved</th>
+                <th class="py-3 pl-2 sm:pl-4 font-medium text-right">Save</th>
+              </tr>
+            </thead>
+            <tbody id="offers-table-body" class="max-sm:flex max-sm:flex-col max-sm:gap-3 sm:divide-y sm:divide-zinc-900/10 dark:sm:divide-white/10 hairline-border text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          <div id="empty-directory-state" class="hidden py-14 text-center space-y-3">
+            <p class="text-base font-semibold">No student offers match those exact filters.</p>
+            <p class="text-sm text-[#52525b] dark:text-[#a1a1aa]">Try clearing the search query, tag filter, or credit card toggle.</p>
+            <button type="button" id="empty-reset-btn" class="px-4 py-2 text-xs font-mono font-semibold rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c]">
+              Show all verified offers
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4B. INTERACTIVE BOOKMARK BUCKET SECTION (#bookmark-bucket) -->
+      <section id="bookmark-bucket" aria-labelledby="bookmark-bucket-heading" class="scroll-mt-12 pt-10 border-t hairline-border space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#1fcc68]"></span>
+              <h2 id="bookmark-bucket-heading" class="text-xl sm:text-2xl font-bold tracking-tight">Bookmark Bucket</h2>
+              <span id="bucket-section-count" class="font-mono text-xs font-bold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] tabular-nums">0</span>
+            </div>
+            <p id="bucket-section-value" class="text-xs sm:text-sm font-mono text-[#52525b] dark:text-[#a1a1aa] tabular-nums">
+              0 bookmarks saved — bookmark offers from the table above to build your semester stack.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="bucket-copy-btn" type="button" disabled
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-xs font-semibold hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-all">
+              <svg id="bucket-copy-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <svg id="bucket-check-icon" class="hidden w-3.5 h-3.5 text-[#1fcc68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span id="bucket-copy-label">Copy List</span>
+            </button>
+
+            <button id="bucket-clear-btn" type="button" disabled
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border hairline-border text-xs font-mono font-medium text-[#52525b] dark:text-[#a1a1aa] hover:text-rose-500 dark:hover:text-rose-400 hover:border-rose-500/40 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              <span id="bucket-clear-label">Clear All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="bucket-empty-state" class="surface-card rounded-[12px] p-8 text-center space-y-2.5">
+          <div class="w-10 h-10 rounded-[10px] mx-auto bg-[#f4f1ea] dark:bg-[#14181d] border hairline-border flex items-center justify-center text-[#52525b] dark:text-[#a1a1aa]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+            </svg>
+          </div>
+          <p class="text-sm font-semibold">Your Bookmark Bucket is empty</p>
+          <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] max-w-md mx-auto">
+            Click the <span class="font-mono text-[#1fcc68]">Bookmark</span> button on any row in the directory above to save offers here with brand logos, quick links, and one-click list export.
+          </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="bookmark-bucket-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 5. REVAMPED MULTI-COLUMN CATEGORY INDEX -->
+      <section aria-labelledby="category-index-heading" class="pt-10 border-t hairline-border space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+          <div class="md:col-span-4">
+            <h2 id="category-index-heading" class="text-xl sm:text-2xl font-bold tracking-tight">Offers by category</h2>
+          </div>
+          <div class="md:col-span-8">
+            <p class="text-sm sm:text-[15px] leading-relaxed text-[#52525b] dark:text-[#a1a1aa] max-w-2xl">
+              Browse every verified student program organized by discipline—complete with top included tools and live counts of offers that require zero credit card upfront.
+            </p>
+          </div>
+        </div>
+
+        <div id="category-index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 6. INTERACTIVE ELIGIBILITY QUALIFICATION FLOW (#eligibility) -->
+      <section id="eligibility" aria-labelledby="eligibility-heading" class="scroll-mt-24 pt-10 border-t hairline-border space-y-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-xs text-[#059669] dark:text-[#1fcc68]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1fcc68]"></span>
+            <span>STUDENT QUALIFICATION PASS</span>
+          </div>
+          <h2 id="eligibility-heading" class="text-2xl sm:text-3xl font-bold tracking-tight">Which student offers do you qualify for?</h2>
+          <p class="text-sm sm:text-[15px] text-[#52525b] dark:text-[#a1a1aa]">
+            Answer 5 quick questions to filter all verified offers down to your exact eligibility. Everything runs locally in your browser.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Interactive Step Card -->
+          <div class="lg:col-span-8 surface-card rounded-[12px] p-5 sm:p-7 space-y-6">
+            <!-- Progress Header -->
+            <div id="quiz-progress-header" class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">
+                <span id="quiz-step-label">Question 1 of 5</span>
+                <span>Press <kbd class="px-1.5 py-0.5 rounded-[4px] border hairline-border">1</kbd>–<kbd class="px-1.5 py-0.5 rounded-[4px] border hairline-border">5</kbd> to select</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="h-full bg-[#1fcc68] transition-all duration-300" style="width: 20%;"></div>
+              </div>
+            </div>
+
+            <!-- Question Body -->
+            <div id="quiz-question-container" class="space-y-4">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Results Container (shown upon completion) -->
+            <div id="quiz-results-container" class="hidden space-y-5">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Quiz Navigation Controls -->
+            <div id="quiz-nav-footer" class="pt-2 flex items-center justify-between border-t hairline-border">
+              <button id="quiz-back-btn" type="button" class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2] disabled:opacity-30 disabled:pointer-events-none">
+                &larr; Previous
+              </button>
+              <button id="quiz-reset-btn" type="button" class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2]">
+                Start over
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live Qualification Receipt Card -->
+          <aside class="lg:col-span-4 surface-card rounded-[12px] p-5 space-y-4 font-mono">
+            <div class="flex items-center justify-between pb-3 border-b hairline-border">
+              <span class="text-xs uppercase tracking-wider font-semibold">Qualification Receipt</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]">LIVE</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 py-1">
+              <div>
+                <div class="text-[11px] text-[#52525b] dark:text-[#a1a1aa]">MATCHING OFFERS</div>
+                <div id="receipt-count" class="text-2xl font-bold tabular-nums mt-0.5">70</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-[#52525b] dark:text-[#a1a1aa]">EST. VALUE</div>
+                <div id="receipt-value" class="text-2xl font-bold tabular-nums text-[#059669] dark:text-[#1fcc68] mt-0.5">$13,000+</div>
+              </div>
+            </div>
+
+            <div class="border-t border-dashed hairline-border pt-3 space-y-2 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-[#52525b] dark:text-[#a1a1aa]">Level:</span>
+                <span id="receipt-level" class="text-right font-medium">Any enrolled</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-[#52525b] dark:text-[#a1a1aa]">Proof:</span>
+                <span id="receipt-proof" class="text-right font-medium">Any proof</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-[#52525b] dark:text-[#a1a1aa]">Card rule:</span>
+                <span id="receipt-card" class="text-right font-medium">Flexible</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-[#52525b] dark:text-[#a1a1aa]">Focus:</span>
+                <span id="receipt-focus" class="text-right font-medium">All categories</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-[#52525b] dark:text-[#a1a1aa]">Renewal:</span>
+                <span id="receipt-renewal" class="text-right font-medium">Any</span>
+              </div>
+            </div>
+
+            <button id="receipt-apply-btn" type="button"
+              class="w-full py-2.5 px-3 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-xs font-semibold hover:opacity-90 transition-opacity">
+              Apply filter to directory &uarr;
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 7. CODING AGENT PROMPT SECTION (#agent-prompt) -->
+      <section id="agent-prompt" aria-labelledby="agent-prompt-heading" class="scroll-mt-24 pt-10 border-t hairline-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Column -->
+          <div class="lg:col-span-4 space-y-2">
+            <h2 id="agent-prompt-heading" class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+              Let your coding agent help
+            </h2>
+          </div>
+
+          <!-- Right Column -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-[#52525b] dark:text-[#a1a1aa]">
+              <p class="text-[#18181b] dark:text-[#f6f5f2] font-medium">
+                Skip the repetitive forms. Paste this into Cursor, Claude Code, Codex, or Gemini CLI, answer a few questions about your student status once, and it organizes and pre-fills every application you qualify for in your own browser.
+              </p>
+              <p>
+                You handle logins, academic verification, captchas, and payment details. Nothing is ever submitted until you say go.
+              </p>
+            </div>
+
+            <!-- Interactive Copyable Prompt Box -->
+            <div class="surface-card rounded-[12px] overflow-hidden">
+              <div class="px-4 py-3 border-b hairline-border flex items-center justify-between bg-[#f4f1ea]/60 dark:bg-[#14181d]/60">
+                <span class="font-mono text-xs font-medium text-[#52525b] dark:text-[#a1a1aa]">Prompt</span>
+                <button id="copy-agent-prompt-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-xs font-semibold hover:opacity-90 transition-opacity">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                  </svg>
+                  <span id="copy-agent-prompt-label">Copy prompt</span>
+                </button>
+              </div>
+              <pre id="agent-prompt-text" class="p-4 sm:p-5 text-xs sm:text-[13px] font-mono leading-relaxed whitespace-pre-wrap text-[#18181b] dark:text-[#f6f5f2] overflow-x-auto">Read https://studentdiscounts.fyi/apply.md and follow it.
+
+I'm an enrolled student. Help me claim every student discount and developer credit I qualify for.
+
+1. Ask me everything you need about my student status, academic email (.edu), verification documents, and whether I want card-free offers only in one message. Don't drip questions.
+2. Pick the programs I qualify for from that list, highest value first. Skip anything that doesn't match my verification proof or card preference.
+3. Guide me or open my browser and pre-fill each application. Pause immediately for logins, student ID / SheerID / GitHub verification, captchas, and payment details.
+4. Never make anything up. If a form asks for my university, graduation date, or details I haven't told you, ask me.
+5. Before anything is submitted, show me one clean summary of every application and renewal term. Submit only when I say go.
+
+Do it fast. Make no mistakes.</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. CREATIVE "CAMPUS LEDGER" FOOTER -->
+    <footer class="border-t hairline-border bg-[#fcfaf6]/90 dark:bg-[#07090c]/90 backdrop-blur-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+
+
+        <!-- Editorial Ledger Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-[6px] bg-[#18181b] dark:bg-[#14181d] flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4L2 9L12 14L20 10V15.5" stroke="#f6f5f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.5 17.5L17.5 19.5L21.5 15" stroke="#1fcc68" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="font-bold tracking-tight text-base">studentdiscounts.fyi</span>
+            </div>
+            <p class="text-sm leading-relaxed text-[#52525b] dark:text-[#a1a1aa] max-w-sm">
+              A manually audited global index of real student discounts, cloud credits, and developer licenses. Zero fake coupon codes, clear renewal warnings, and transparent verification rules.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 space-y-2.5 text-sm">
+            <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Directory</div>
+            <ul class="space-y-2">
+              <li><a href="#all-offers" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">All Offers</a></li>
+              <li><a href="#eligibility" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Eligibility Pass</a></li>
+              <li><a href="#agent-prompt" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Agent Prompt</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-2.5 text-sm">
+            <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Top Categories</div>
+            <ul class="space-y-2">
+              <li><button type="button" data-footer-cat="AI" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">AI &amp; Coding Assistants</button></li>
+              <li><button type="button" data-footer-cat="Cloud" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Cloud &amp; Hosting Credits</button></li>
+              <li><button type="button" data-footer-cat="Dev Tools" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">IDEs &amp; Developer Tools</button></li>
+              <li><button type="button" data-footer-cat="Domains" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Free Student Domains</button></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 space-y-2.5 text-sm">
+            <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Ledger</div>
+            <ul class="space-y-2">
+              <li><a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20Spot%20on%20studentdiscounts.fyi" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Sponsor a Spot</a></li>
+              <li><a href="/submit" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Submit Your Offer</a></li>
+              <li><button type="button" id="footer-report-btn" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Report Changed Terms</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Audit & Back to Top Strip -->
+        <div class="pt-6 border-t hairline-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">
+          <div>Audited globally &middot; Inspired by <a href="https://startupcredits.fyi/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">startupcredits.fyi</a></div>
+          <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="inline-flex items-center gap-1 hover:text-[#18181b] dark:hover:text-[#f6f5f2] transition-colors">
+            Back to top <span aria-hidden="true">&uarr;</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- OFFER INSPECTION DRAWER / MODAL -->
+  <div id="offer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-offer-title">
+    <div class="surface-card rounded-[12px] max-w-lg w-full p-6 space-y-5 shadow-2xl relative animate-fadeIn">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="modal-offer-icon" class="w-10 h-10 rounded-[8px] bg-white dark:bg-[#14181d] border hairline-border flex items-center justify-center shrink-0 overflow-hidden p-1.5"></div>
+          <div>
+            <h3 id="modal-offer-title" class="text-lg font-bold tracking-tight"></h3>
+            <p id="modal-offer-program" class="text-xs text-[#52525b] dark:text-[#a1a1aa]"></p>
+          </div>
+        </div>
+        <button id="close-offer-modal" type="button" aria-label="Close modal" class="p-1.5 rounded-[6px] text-[#52525b] hover:text-[#18181b] dark:hover:text-[#f6f5f2]">
+          &times;
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="modal-offer-value" class="font-mono text-xs font-bold px-2.5 py-1 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]"></span>
+        <span id="modal-offer-access" class="font-mono text-xs px-2.5 py-1 rounded-[4px] border hairline-border"></span>
+      </div>
+
+      <p id="modal-offer-desc" class="text-sm leading-relaxed"></p>
+
+      <!-- Before You Click Warning Box -->
+      <div id="modal-offer-caveat" class="p-3.5 rounded-[8px] bg-amber-500/10 border border-amber-500/25 text-xs space-y-1">
+        <div class="font-mono font-semibold text-amber-700 dark:text-amber-400">BEFORE YOU CLAIM</div>
+        <p id="modal-offer-caveat-text" class="text-[#18181b] dark:text-[#f6f5f2]/90 leading-relaxed"></p>
+      </div>
+
+      <!-- Step-by-step Claim Instructions -->
+      <div class="space-y-2">
+        <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Claim Checklist</div>
+        <ol id="modal-offer-steps" class="list-decimal list-inside space-y-1.5 text-sm text-[#52525b] dark:text-[#a1a1aa]"></ol>
+      </div>
+
+      <div class="pt-3 border-t hairline-border flex flex-wrap items-center justify-between gap-3">
+        <button id="modal-bookmark-btn" type="button"
+          class="px-3.5 py-2 rounded-[6px] border hairline-border text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+          + Bookmark
+        </button>
+        <a id="modal-claim-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-xs font-semibold hover:opacity-90 transition-opacity">
+          Open Official Student Page <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPONSOR / SUBMIT INFO MODAL -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="surface-card rounded-[12px] max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="info-modal-title" class="text-lg font-bold tracking-tight">Sponsor a Spot</h3>
+        <button id="close-info-modal" type="button" aria-label="Close modal" class="p-1.5 rounded-[6px] text-[#52525b] hover:text-[#18181b] dark:hover:text-[#f6f5f2]">&times;</button>
+      </div>
+      <p id="info-modal-body" class="text-sm leading-relaxed text-[#52525b] dark:text-[#a1a1aa]"></p>
+      <div class="p-3.5 rounded-[8px] bg-[#f4f1ea] dark:bg-[#14181d] font-mono text-xs flex items-center justify-between">
+        <span id="info-modal-email">dhrupadpandya1577@gmail.com</span>
+        <button id="copy-info-email-btn" type="button" class="px-2.5 py-1 rounded-[4px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] font-semibold">
+          Copy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING BOTTOM-RIGHT BUCKET PILL -->
+  <button id="floating-bucket-pill" type="button" aria-label="Scroll to Bookmark Bucket"
+    class="fixed bottom-5 right-5 z-40 hidden items-center gap-2.5 pl-2.5 pr-3.5 py-2 rounded-full bg-[#18181b] dark:bg-[#14181d] text-[#fcfaf6] dark:text-[#f6f5f2] border border-black/15 dark:border-white/15 shadow-xl hover:border-[#1fcc68]/60 transition-all cursor-pointer">
+    <span id="floating-bucket-logos" class="flex items-center -space-x-2"></span>
+    <span class="font-mono text-xs font-semibold tracking-tight tabular-nums">
+      Bucket (<span id="floating-bucket-count">0</span>)
+    </span>
+  </button>
+
+  <!-- TOAST NOTIFICATION (Sleek Slide-Up Pill with Optional Undo) -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-4 py-2.5 rounded-full bg-[#18181b] dark:bg-[#14181d] text-[#fcfaf6] dark:text-[#f6f5f2] border border-black/15 dark:border-white/15 text-xs font-mono shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-[#1fcc68] shrink-0"></span>
+    <span id="toast-message">Copied to clipboard</span>
+    <button id="toast-undo-btn" type="button"
+      class="hidden px-2 py-0.5 rounded-full bg-[#1fcc68]/20 text-[#1fcc68] font-semibold hover:bg-[#1fcc68]/30 transition-colors">
+      Undo
+    </button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED GLOBAL STUDENT OFFERS DATASET (70 Active 2026 Perks)
+    // =========================================================================
+    const OFFERS = [
+      // -----------------------------------------------------------------------
+      // CATEGORY: AI
+      // -----------------------------------------------------------------------
+      {
+        id: 'github-copilot',
+        name: 'GitHub Copilot',
+        domain: 'copilot.github.com',
+        program: 'GitHub Copilot Student',
+        category: 'AI',
+        tags: ['AI', 'Developer tools'],
+        offer: 'Free GitHub Copilot Student access with inline completions, chat, and multi-file context inside VS Code, JetBrains, and Neovim.',
+        access: 'No card · GitHub Education',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id', 'github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$100/yr',
+        numericValue: 100,
+        marqueeType: 'license',
+        accent: '#18181b',
+        monogram: 'CP',
+        url: 'https://github.com/settings/education/benefits',
+        caveat: 'Requires an approved GitHub Education profile. Re-verification may be requested periodically while enrolled.',
+        steps: [
+          'Verify your school email or enrollment proof on GitHub Education.',
+          'Open GitHub Education Benefits and activate Copilot Student.',
+          'Sign in inside VS Code or JetBrains IDEs with your approved GitHub account.'
+        ]
+      },
+      {
+        id: 'claude-edu',
+        name: 'Claude',
+        domain: 'claude.ai',
+        program: 'Claude for Education',
+        category: 'AI',
+        tags: ['AI', 'Learn', 'Productivity'],
+        offer: 'Campus-wide Claude access with Learning Mode and Canvas LMS integrations for students at participating universities.',
+        access: 'No card · Campus SSO (.edu)',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: 'Campus License',
+        numericValue: 200,
+        marqueeType: 'license',
+        accent: '#d97757',
+        monogram: 'Cl',
+        url: 'https://www.anthropic.com/education',
+        caveat: 'Institutional license only—Anthropic does not offer an individual self-serve student discount on Claude Pro. Check with campus IT.',
+        steps: [
+          'Check your university IT portal to confirm an active Claude for Education license.',
+          'Sign in at claude.ai using your institutional email and campus SSO.',
+          'Enable Learning Mode for guided coursework and problem-solving.'
+        ]
+      },
+      {
+        id: 'google-ai-student',
+        name: 'Google Gemini',
+        domain: 'gemini.google.com',
+        program: 'Google AI Pro / Plus Student',
+        category: 'AI',
+        tags: ['AI', 'Cloud', 'Learn'],
+        offer: '12 months free Google AI Pro (US, 5 TB storage) or Google AI Plus (140+ countries, 400 GB) with higher Gemini limits and study notebooks.',
+        access: 'Card verify · SheerID (.edu)',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$240/yr',
+        numericValue: 240,
+        marqueeType: 'license',
+        accent: '#2563eb',
+        monogram: 'Gm',
+        url: 'https://gemini.google/students/',
+        caveat: 'Redeem by December 31, 2026 (ages 18+). Payment method required at signup; auto-renews at standard monthly pricing after 12 months.',
+        steps: [
+          'Visit gemini.google/students with your personal Google account.',
+          'Complete SheerID student verification using your university details.',
+          'Set a calendar reminder before month 12 if you do not want auto-renewal.'
+        ]
+      },
+      {
+        id: 'perplexity-student',
+        name: 'Perplexity',
+        domain: 'perplexity.ai',
+        program: 'Perplexity Education Pro',
+        category: 'AI',
+        tags: ['AI', 'Learn', 'Productivity'],
+        offer: '50% off Perplexity Pro ($10/mo instead of $20/mo) with unlimited Pro searches, multi-model access, file uploads, and Learn Mode.',
+        access: 'Card required · SheerID',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$120/yr saved',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#0891b2',
+        monogram: 'Px',
+        url: 'https://www.perplexity.ai',
+        caveat: 'Valid only on direct web checkout at perplexity.ai—not available via Apple App Store, Google Play, or PayPal.',
+        steps: [
+          'Sign in at perplexity.ai on a desktop browser and click Upgrade.',
+          'Select the Education plan and verify student status through SheerID.',
+          'Complete web checkout at the discounted $10/mo rate.'
+        ]
+      },
+      {
+        id: 'zed-student',
+        name: 'Zed',
+        domain: 'zed.dev',
+        program: 'Zed Student Plan',
+        category: 'AI',
+        tags: ['AI', 'Developer tools'],
+        offer: '1 year free Zed Pro including $10/month in AI token credits, unlimited edit predictions, and multiplayer collaboration.',
+        access: 'No card · .edu + GitHub (30d+)',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'github'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$120+',
+        numericValue: 120,
+        marqueeType: 'credit',
+        accent: '#0284c7',
+        monogram: 'Zd',
+        url: 'https://zed.dev/education',
+        caveat: 'Requires a GitHub account at least 30 days old and a verified university email. Auto-downgrades cleanly to Free after 12 months.',
+        steps: [
+          'Open zed.dev/education and sign in with your GitHub account.',
+          'Verify your active university email address.',
+          'Sign into the Zed editor to unlock Pro token credits.'
+        ]
+      },
+      {
+        id: 'windsurf-student',
+        name: 'Windsurf',
+        domain: 'windsurf.com',
+        program: 'Windsurf Pro for Students',
+        category: 'AI',
+        tags: ['AI', 'Developer tools'],
+        offer: '50%+ off Windsurf Pro for 12 months with expanded Cascade agent usage and unlimited autocomplete (plus an always-free base tier).',
+        access: 'Card required · .edu email',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$90/yr saved',
+        numericValue: 90,
+        marqueeType: 'license',
+        accent: '#0d9488',
+        monogram: 'WS',
+        url: 'https://windsurf.com/editor/students',
+        caveat: 'Student discount runs for 12-month periods; re-verify while enrolled or cancel before renewal.',
+        steps: [
+          'Open windsurf.com/editor/students and sign in with your .edu email.',
+          'Complete academic domain verification.',
+          'Apply the student rate to your Pro subscription.'
+        ]
+      },
+      {
+        id: 'exa-student',
+        name: 'Exa AI',
+        domain: 'exa.ai',
+        program: 'Exa Student & Education Grants',
+        category: 'AI',
+        tags: ['AI', 'Infrastructure & APIs'],
+        offer: '$100 in free Exa neural web-search API credits for student builders, and up to $1,000 for qualifying education projects.',
+        access: 'No card · .edu / Project review',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$100–$1,000',
+        numericValue: 100,
+        marqueeType: 'credit',
+        accent: '#1d4ed8',
+        monogram: 'Ex',
+        url: 'https://exa.ai',
+        caveat: 'Higher $1,000 grant tiers require an application describing your educational or classroom search use case.',
+        steps: [
+          'Create an Exa API account using your academic email.',
+          'Submit the student/education grant form via Exa pricing or grants.',
+          'Use the issued API credits in your agent or search project.'
+        ]
+      },
+      {
+        id: 'langfuse-student',
+        name: 'Langfuse',
+        domain: 'langfuse.com',
+        program: 'Langfuse for Research & Education',
+        category: 'AI',
+        tags: ['AI', 'Infrastructure & APIs', 'Developer tools'],
+        offer: '$2,000 in Langfuse Cloud credits for 12 months for LLM tracing, evals, and prompt management, plus academic self-hosted keys.',
+        access: 'No card · Academic email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$2,000',
+        numericValue: 2000,
+        marqueeType: 'credit',
+        accent: '#18181b',
+        monogram: 'Lf',
+        url: 'https://langfuse.com',
+        caveat: 'Strictly for non-commercial coursework, student teams, or peer-reviewed research affiliated with an accredited institution.',
+        steps: [
+          'Create a Langfuse Cloud workspace with your institutional email.',
+          'Apply through the Langfuse for Research & Education portal.',
+          'Connect the Langfuse SDK to trace your LLM or agent runs.'
+        ]
+      },
+      {
+        id: 'modal-student',
+        name: 'Modal',
+        domain: 'modal.com',
+        program: 'Modal for Academics & Starter Tier',
+        category: 'AI',
+        tags: ['AI', 'Cloud', 'Infrastructure & APIs'],
+        offer: '$30/month in recurring serverless GPU credits for all developers, plus up to $10,000 in academic grants for university ML research.',
+        access: 'No card · .edu for research grants',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$360/yr+',
+        numericValue: 360,
+        marqueeType: 'credit',
+        accent: '#16a34a',
+        monogram: 'Md',
+        url: 'https://modal.com',
+        caveat: 'Standard $30/mo starter credits apply immediately; multi-thousand-dollar research grants require academic project review.',
+        steps: [
+          'Sign up at modal.com and run `modal setup` in Python.',
+          'Use the $30/mo starter tier for fine-tuning and inference.',
+          'Apply on Modal for Academics with your .edu email for lab-scale GPU grants.'
+        ]
+      },
+      {
+        id: 'qwen-cloud',
+        name: 'Qwen / Alibaba Cloud',
+        domain: 'qwen.ai',
+        program: 'AAEP & Qwen Ambassador Credits',
+        category: 'AI',
+        tags: ['AI', 'Cloud'],
+        offer: 'Free Model Studio token quotas (up to 1M tokens/model) plus monthly Qwen API credits and event grants for student ambassadors.',
+        access: 'No card · Student / Ambassador app',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: 'API & Token Grants',
+        numericValue: 100,
+        marqueeType: 'credit',
+        accent: '#6d28d9',
+        monogram: 'Qw',
+        url: 'https://qwen.ai',
+        caveat: 'Monthly API credit stipends require acceptance into the Qwen Dev or Event Ambassador track.',
+        steps: [
+          'Explore free Model Studio token quotas via Alibaba Cloud AAEP.',
+          'Apply for the Qwen Ambassador Program at qwen.ai if building OSS or campus events.',
+          'Generate an API key to test Qwen models in your project.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CATEGORY: CLOUD
+      // -----------------------------------------------------------------------
+      {
+        id: 'azure-students',
+        name: 'Microsoft Azure',
+        domain: 'azure.microsoft.com',
+        program: 'Azure for Students',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs', 'AI'],
+        offer: '$100 in Azure cloud credits for 12 months plus 25+ always-free services including VMs, SQL, and App Service.',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$100',
+        numericValue: 100,
+        marqueeType: 'credit',
+        accent: '#0284c7',
+        monogram: 'Az',
+        url: 'https://azure.microsoft.com/en-us/free/students',
+        caveat: 'Strictly requires an accredited university email address. No credit card is charged when credits expire.',
+        steps: [
+          'Visit Azure for Students and sign in with a Microsoft account.',
+          'Verify your academic email address to activate the $100 credit wallet.',
+          'Monitor credit burn inside Azure Cost Management; services pause safely at $0.'
+        ]
+      },
+      {
+        id: 'aws-builder-center',
+        name: 'AWS Builder Center',
+        domain: 'builder.aws.com',
+        program: 'AWS Student Rewards',
+        category: 'Cloud',
+        tags: ['Cloud', 'Learn', 'Infrastructure & APIs'],
+        offer: '12 months of AWS Skill Builder Premium ($449), up to $30 in AWS Credits via community badges, $100 cert voucher, and free lab sandboxes.',
+        access: 'No card · SheerID (18+)',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$579',
+        numericValue: 579,
+        marqueeType: 'credit',
+        accent: '#ea580c',
+        monogram: 'AW',
+        url: 'https://builder.aws.com',
+        caveat: 'Skill Builder Premium unlocks upon verification; AWS cash credits ($10+$20) and the $100 exam voucher unlock at 7, 14, and 21 badges.',
+        steps: [
+          'Create an AWS Builder ID at builder.aws.com and verify student status via SheerID.',
+          'Claim 12 months of AWS Skill Builder Premium immediately.',
+          'Earn community badges to unlock $30 in AWS credits and your certification voucher.'
+        ]
+      },
+      {
+        id: 'google-cloud-edu',
+        name: 'Google Cloud',
+        domain: 'cloud.google.com',
+        program: 'Google Skills & $300 Cloud Trial',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs', 'Learn'],
+        offer: '200 free Google Skills lab credits for 1 year (no card), $50 faculty course grants, plus $300 in 90-day Free Trial GCP credits and Always Free tier.',
+        access: 'No card for Skills · Card for $300 trial',
+        noCard: false,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$300+',
+        numericValue: 300,
+        marqueeType: 'credit',
+        accent: '#2563eb',
+        monogram: 'GC',
+        url: 'https://cloud.google.com/free',
+        caveat: 'The 200 Google Skills credits are strictly for guided labs. The $300 trial requires card verification for new billing accounts and does not auto-charge after 90 days.',
+        steps: [
+          'Claim 200 Google Skills credits with your student status for hands-on labs.',
+          'Ask course faculty if your class qualifies for $50 GCP education coupons.',
+          'Activate the $300 90-day GCP Free Trial when deploying personal projects.'
+        ]
+      },
+      {
+        id: 'digitalocean-student',
+        name: 'DigitalOcean',
+        domain: 'digitalocean.com',
+        program: 'GitHub Student Cloud Credit',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs'],
+        offer: '$200 in platform credits valid for 1 year across Droplets, Managed Databases, Kubernetes, and App Platform.',
+        access: 'Card verify · GitHub Pack',
+        noCard: false,
+        autoRenews: true,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$200',
+        numericValue: 200,
+        marqueeType: 'credit',
+        accent: '#2563eb',
+        monogram: 'DO',
+        url: 'https://www.digitalocean.com/github-students',
+        caveat: 'Requires an approved GitHub Student Developer Pack and a valid payment method for anti-abuse verification. Set billing alerts before month 12.',
+        steps: [
+          'Connect your approved GitHub Student account on the DigitalOcean promo page.',
+          'Create a new DigitalOcean account and complete payment verification.',
+          'Set a $5 billing alert immediately so unused droplets do not charge after 12 months.'
+        ]
+      },
+      {
+        id: 'cloudflare-students',
+        name: 'Cloudflare',
+        domain: 'cloudflare.com',
+        program: 'Cloudflare for Students',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs', 'Developer tools'],
+        offer: '12 months free Workers Paid plan ($5/mo base fee waived) with expanded limits on Workers, Pages Functions, KV, Durable Objects, and Vectorize.',
+        access: 'Card required · .edu email (18+)',
+        noCard: false,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$60/yr',
+        numericValue: 60,
+        marqueeType: 'credit',
+        accent: '#f97316',
+        monogram: 'CF',
+        url: 'https://www.cloudflare.com',
+        caveat: 'Initially rolled out to US .edu domains (international schools can request inclusion). Reverts automatically to the Free plan after 12 months.',
+        steps: [
+          'Set your Cloudflare account and billing email to your verified .edu address.',
+          'Add a payment method on the Billing page.',
+          'Select the Workers Paid plan and confirm the $5/mo base fee is waived.'
+        ]
+      },
+      {
+        id: 'mongodb-student',
+        name: 'MongoDB',
+        domain: 'mongodb.com',
+        program: 'MongoDB Student Pack',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs', 'Learn'],
+        offer: '$50 in MongoDB Atlas cloud database credits plus a free MongoDB University certification voucher ($150 value).',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$200',
+        numericValue: 200,
+        marqueeType: 'credit',
+        accent: '#059669',
+        monogram: 'Mg',
+        url: 'https://www.mongodb.com/students',
+        caveat: 'Requires GitHub Student Developer Pack verification.',
+        steps: [
+          'Verify via GitHub Student Pack on the MongoDB Students page.',
+          'Redeem your $50 Atlas promo code inside Atlas Billing.',
+          'Use the included certification voucher on MongoDB University.'
+        ]
+      },
+      {
+        id: 'appwrite-student',
+        name: 'Appwrite',
+        domain: 'appwrite.io',
+        program: 'Appwrite Education Plan',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs', 'Developer tools'],
+        offer: 'Free Appwrite Education plan providing Pro-tier limits across up to 2 projects for auth, databases, functions, and storage.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$180/yr',
+        numericValue: 180,
+        marqueeType: 'credit',
+        accent: '#f02e65',
+        monogram: 'Ap',
+        url: 'https://appwrite.io/education',
+        caveat: 'Active while your GitHub Student Developer Pack status remains verified.',
+        steps: [
+          'Confirm your GitHub Student Developer Pack is active.',
+          'Visit appwrite.io/education and click Sign up with GitHub.',
+          'Deploy up to 2 projects with Pro-equivalent bandwidth and storage.'
+        ]
+      },
+      {
+        id: 'heroku-student',
+        name: 'Heroku',
+        domain: 'heroku.com',
+        program: 'Heroku Student Cloud Credits',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs'],
+        offer: '$13/month in platform credits for 24 months ($312 total) to run Eco/Basic dynos, Postgres, and Redis.',
+        access: 'Card required · GitHub Pack',
+        noCard: false,
+        autoRenews: true,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$312',
+        numericValue: 312,
+        marqueeType: 'credit',
+        accent: '#7c3aed',
+        monogram: 'Hk',
+        url: 'https://www.heroku.com/github-students',
+        caveat: 'Requires a credit card on file and GitHub Student Developer Pack. Keep monthly usage under $13 to pay $0.',
+        steps: [
+          'Link your GitHub Student account on Heroku for Students.',
+          'Add billing info to unlock the $13/mo credit grant for 24 months.',
+          'Use Eco dynos ($5/mo) and Mini Postgres ($5/mo) to stay within credit limits.'
+        ]
+      },
+      {
+        id: 'camber-student',
+        name: 'Camber',
+        domain: 'cambercloud.com',
+        program: 'Camber Student Plan',
+        category: 'Cloud',
+        tags: ['Cloud', 'AI', 'Infrastructure & APIs'],
+        offer: 'Free Camber Student plan for scientific computing and ML with monthly CPU/GPU compute hours, 50 GB storage, and cloud coding agent quotas.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$200+',
+        numericValue: 200,
+        marqueeType: 'credit',
+        accent: '#0f766e',
+        monogram: 'Cb',
+        url: 'https://www.cambercloud.com/',
+        caveat: 'Free for the duration of your verified GitHub Student Developer Pack enrollment.',
+        steps: [
+          'Sign in at cambercloud.com using your GitHub Student account.',
+          'Verify your Student Pack entitlement to activate monthly compute quotas.',
+          'Connect S3, Postgres, or run cloud notebooks directly in browser.'
+        ]
+      },
+      {
+        id: 'zoho-catalyst',
+        name: 'Zoho Catalyst',
+        domain: 'zoho.com',
+        program: 'Catalyst Student Program',
+        category: 'Cloud',
+        tags: ['Cloud', 'Infrastructure & APIs'],
+        offer: 'Free serverless full-stack hosting, managed databases, and auth with up to $250 in 6-month usage credits for non-commercial student builds.',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$250',
+        numericValue: 250,
+        marqueeType: 'credit',
+        accent: '#dc2626',
+        monogram: 'ZC',
+        url: 'https://www.zoho.com/catalyst/',
+        caveat: 'Strictly for non-commercial student projects, capstones, and hackathons.',
+        steps: [
+          'Visit zoho.com/catalyst and sign up with your student email.',
+          'Apply for the Catalyst Student Program tier.',
+          'Deploy serverless functions and databases without upfront card billing.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CATEGORY: DEV TOOLS
+      // -----------------------------------------------------------------------
+      {
+        id: 'github-pack',
+        name: 'GitHub',
+        domain: 'github.com',
+        program: 'Student Developer Pack',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Cloud', 'Domains', 'AI'],
+        offer: 'Free GitHub Pro, Codespaces hours, GitHub Copilot Student, plus 80+ partner developer tools, cloud credits, and learning platforms.',
+        access: 'No card · Student ID / .edu',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id', 'github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$200+',
+        numericValue: 200,
+        marqueeType: 'license',
+        accent: '#18181b',
+        monogram: 'GH',
+        url: 'https://education.github.com/pack',
+        caveat: 'Requires academic email or dated enrollment document with upload verification. Claim this first—it unlocks 15+ downstream perks.',
+        steps: [
+          'Sign in to your personal GitHub account and enable 2FA.',
+          'Apply to GitHub Education with your .edu email or official enrollment ID.',
+          'Once approved, claim partner vouchers directly from the Pack dashboard.'
+        ]
+      },
+      {
+        id: 'jetbrains-pack',
+        name: 'JetBrains',
+        domain: 'jetbrains.com',
+        program: 'All Products Educational Pack',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Learn'],
+        offer: '100% free access to IntelliJ IDEA Ultimate, PyCharm Pro, WebStorm, CLion, GoLand, and DataGrip while enrolled.',
+        access: 'No card · .edu / GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id', 'github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$289/yr',
+        numericValue: 289,
+        marqueeType: 'license',
+        accent: '#db2777',
+        monogram: 'JB',
+        url: 'https://www.jetbrains.com/community/education/',
+        caveat: 'Licenses are strictly for non-commercial educational learning and open-source coursework. Renewable annually until graduation.',
+        steps: [
+          'Apply with your university email, ISIC card, or GitHub Student Pack link.',
+          'Activate your JetBrains Account license from the confirmation email.',
+          'Install JetBrains Toolbox and sign in to sync all desktop IDEs.'
+        ]
+      },
+      {
+        id: 'termius-student',
+        name: 'Termius',
+        domain: 'termius.com',
+        program: 'Termius Pro & Team Student',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Security & analytics'],
+        offer: 'Free Termius Pro and Team SSH/SFTP client with encrypted cross-device sync and shared team hosts while enrolled.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$120/yr',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#059669',
+        monogram: 'Tm',
+        url: 'https://termius.com',
+        caveat: 'Avoid starting a separate paid trial before linking your GitHub Student account, as active trials can delay automatic plan routing.',
+        steps: [
+          'Log in to your Termius account dashboard.',
+          'Open the Students page under account settings.',
+          'Connect your approved GitHub Student account to unlock Pro & Team.'
+        ]
+      },
+      {
+        id: 'browserstack-student',
+        name: 'BrowserStack',
+        domain: 'browserstack.com',
+        program: 'Automate Mobile Student Plan',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Infrastructure & APIs'],
+        offer: '1 year free Automate Mobile Plan (1 parallel test, 1 user) to test web and mobile apps on real iOS and Android devices.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$350+/yr',
+        numericValue: 350,
+        marqueeType: 'license',
+        accent: '#ea580c',
+        monogram: 'BS',
+        url: 'https://www.browserstack.com',
+        caveat: 'Limited to 1 parallel session and 1 user for 12 months via GitHub Student Developer Pack.',
+        steps: [
+          'Locate BrowserStack inside your GitHub Student Developer Pack dashboard.',
+          'Follow the partner redemption link and connect GitHub.',
+          'Launch real-device live or automated tests from the BrowserStack console.'
+        ]
+      },
+      {
+        id: 'sentry-student',
+        name: 'Sentry',
+        domain: 'sentry.io',
+        program: 'Sentry Student Pack',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Security & analytics'],
+        offer: '500K errors, 1M performance transactions, and 500 session replays/month free for 1 year on student apps.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$312/yr',
+        numericValue: 312,
+        marqueeType: 'credit',
+        accent: '#7c3aed',
+        monogram: 'Sn',
+        url: 'https://sentry.io/for/education/',
+        caveat: 'Requires GitHub Student Developer Pack connection.',
+        steps: [
+          'Sign up for Sentry using your GitHub Student account.',
+          'Select the Student Developer Pack plan during organization setup.',
+          'Drop the Sentry SDK into your Next.js, Python, or mobile project.'
+        ]
+      },
+      {
+        id: 'clerk-student',
+        name: 'Clerk',
+        domain: 'clerk.com',
+        program: 'Clerk Pro Student Tier',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Infrastructure & APIs', 'Security & analytics'],
+        offer: 'Free Clerk Pro plan while enrolled, including up to 50,000 monthly retained users, B2B organizations, and authentication components.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$240/yr',
+        numericValue: 240,
+        marqueeType: 'license',
+        accent: '#6c47ff',
+        monogram: 'Ck',
+        url: 'https://clerk.com',
+        caveat: 'Active for the duration of your verified GitHub Student Developer Pack status.',
+        steps: [
+          'Open the Clerk card in your GitHub Student Developer Pack dashboard.',
+          'Link your GitHub account to your Clerk workspace.',
+          'Enable Pro authentication and organization features on your app.'
+        ]
+      },
+      {
+        id: 'bitbucket-academic',
+        name: 'Bitbucket',
+        domain: 'bitbucket.org',
+        program: 'Bitbucket Academic License',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Cloud'],
+        offer: 'Free unlimited public and private Git repositories with unlimited academic team collaborators for students and faculty.',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: 'Unlimited Repos',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#0052cc',
+        monogram: 'Bb',
+        url: 'https://bitbucket.org',
+        caveat: 'Managed independently by Atlassian—requires registering or verifying with an accredited academic email address.',
+        steps: [
+          'Sign up or update your Atlassian account email to your .edu address.',
+          'Apply for the Bitbucket Academic plan via Atlassian Education.',
+          'Add classmates or lab teammates with unlimited private repo seats.'
+        ]
+      },
+      {
+        id: 'codecov-student',
+        name: 'Codecov',
+        domain: 'codecov.io',
+        program: 'Codecov Student Access',
+        category: 'Dev Tools',
+        tags: ['Developer tools'],
+        offer: 'Free Codecov code coverage reporting and PR feedback across both public and private Git repositories.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$120/yr',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#f01f7a',
+        monogram: 'Cc',
+        url: 'https://about.codecov.io',
+        caveat: 'Available to students aged 13+ enrolled in a degree or diploma program via GitHub Education.',
+        steps: [
+          'Verify your student status in the GitHub Student Developer Pack.',
+          'Sign in to Codecov using your verified GitHub account.',
+          'Add the Codecov GitHub Action to your repository CI workflow.'
+        ]
+      },
+      {
+        id: 'stripe-atlas-student',
+        name: 'Stripe',
+        domain: 'stripe.com',
+        program: 'GitHub Student Fee Waiver',
+        category: 'Dev Tools',
+        tags: ['Infrastructure & APIs', 'Developer tools'],
+        offer: 'Promotional processing credits ($25+ / waived fees on initial revenue) when launching a student side project.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$25+ saved',
+        numericValue: 25,
+        marqueeType: 'credit',
+        accent: '#635bff',
+        monogram: 'St',
+        url: 'https://stripe.com',
+        caveat: 'Requires GitHub Student Developer Pack activation before processing live payments.',
+        steps: [
+          'Claim the Stripe offer from your GitHub Student Pack dashboard.',
+          'Connect a new Stripe account to apply the fee credit.',
+          'Integrate Stripe Checkout in test and live modes.'
+        ]
+      },
+      {
+        id: 'arduino-student',
+        name: 'Arduino',
+        domain: 'arduino.cc',
+        program: 'Arduino GitHub Student Offer',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'Learn'],
+        offer: '6 months free Arduino Cloud plan plus exclusive student discounts on selected Arduino boards, kits, and digital products.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '6 mo + Hardware %',
+        numericValue: 60,
+        marqueeType: 'license',
+        accent: '#00979d',
+        monogram: 'Ar',
+        url: 'https://www.arduino.cc/en/software',
+        caveat: 'Discount codes apply to selected items on the official Arduino Store; shipping rules vary by country.',
+        steps: [
+          'Open the Arduino offer tile inside the GitHub Student Developer Pack.',
+          'Generate your Arduino Cloud and Store discount codes.',
+          'Activate Arduino Cloud or apply the hardware code at checkout.'
+        ]
+      },
+      {
+        id: 'replit-student',
+        name: 'Replit',
+        domain: 'replit.com',
+        program: 'Replit Core Student',
+        category: 'Dev Tools',
+        tags: ['Developer tools', 'AI', 'Cloud'],
+        offer: '50% off Replit Core (~$10/mo) with Replit Agent AI credits, unlimited private apps, faster workspaces, and live deployments.',
+        access: 'Card required · .edu email',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$120/yr saved',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#f26207',
+        monogram: 'Rp',
+        url: 'https://replit.com/students',
+        caveat: 'Managed directly through Replit student email verification rather than the GitHub Pack; renews at standard Core rates after eligibility ends.',
+        steps: [
+          'Visit replit.com/students and sign in with your academic email.',
+          'Verify your school domain when prompted.',
+          'Subscribe to Replit Core at the 50% student rate.'
+        ]
+      },
+      {
+        id: 'unity-student',
+        name: 'Unity',
+        domain: 'unity.com',
+        program: 'Unity Student Plan',
+        category: 'Dev Tools',
+        tags: ['Game development', 'Design', 'Learn'],
+        offer: 'Free Unity Pro editor, Odin Inspector & Validator education license, Synty starter asset bundle, and Unity Cloud tools.',
+        access: 'No card · GitHub Pack / SheerID',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id', 'github'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$2,040/yr',
+        numericValue: 300,
+        marqueeType: 'license',
+        accent: '#18181b',
+        monogram: 'Un',
+        url: 'https://unity.com/products/unity-student',
+        caveat: 'Must be 16+ and enrolled at an accredited institution. Valid for 1 year and renewable annually while enrolled.',
+        steps: [
+          'Log in with your Unity ID and apply for the Unity Student Plan.',
+          'Complete verification via SheerID or GitHub Student Pack.',
+          'Activate your serial key inside Unity Hub.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CATEGORY: DESIGN
+      // -----------------------------------------------------------------------
+      {
+        id: 'figma-edu',
+        name: 'Figma',
+        domain: 'figma.com',
+        program: 'Figma for Education',
+        category: 'Design',
+        tags: ['Design', 'Productivity'],
+        offer: 'Free Professional plan with unlimited Figma & FigJam files, Dev Mode, team libraries, and version history.',
+        access: 'No card · .edu / Student ID',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$144/yr',
+        numericValue: 144,
+        marqueeType: 'license',
+        accent: '#7c3aed',
+        monogram: 'Fg',
+        url: 'https://www.figma.com/education/',
+        caveat: 'Verification lasts 2 years for higher-ed students; re-verify if your degree runs longer.',
+        steps: [
+          'Create a Figma account and submit the Education verification form.',
+          'Select your institution and upload your academic schedule or school email.',
+          'Upgrade any existing team workspace to the free Education tier.'
+        ]
+      },
+      {
+        id: 'framer-student',
+        name: 'Framer',
+        domain: 'framer.com',
+        program: 'Framer for Students',
+        category: 'Design',
+        tags: ['Design', 'Developer tools'],
+        offer: 'Free Framer Basic plan (design canvas, CMS, AI layout credits, and templates) to build and host a live student portfolio.',
+        access: 'No card · .edu / Enrollment proof',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$120/yr',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#0055ff',
+        monogram: 'Fr',
+        url: 'https://www.framer.com/students',
+        caveat: 'Student grant lasts 1 year; re-apply every 11 months while enrolled. Check framer.com/students for current intake status.',
+        steps: [
+          'Visit framer.com/students and log into your Framer account.',
+          'Submit your certified program or university enrollment verification.',
+          'Publish your portfolio or class project on the Basic plan at $0.'
+        ]
+      },
+      {
+        id: 'autodesk-edu',
+        name: 'Autodesk',
+        domain: 'autodesk.com',
+        program: 'Autodesk Education Access',
+        category: 'Design',
+        tags: ['Design', 'Game development'],
+        offer: '1-year renewable free access to Fusion, AutoCAD, Maya, 3ds Max, and Revit for students and educators.',
+        access: 'No card · SheerID (.edu / ID)',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$1,800/yr',
+        numericValue: 450,
+        marqueeType: 'license',
+        accent: '#0284c7',
+        monogram: 'Au',
+        url: 'https://www.autodesk.com/education/edu-software/overview',
+        caveat: 'Verified via SheerID using school transcripts, ID card, or enrollment letter. Strictly for educational projects.',
+        steps: [
+          'Create an Autodesk account and select the Education role.',
+          'Upload proof of enrollment through SheerID.',
+          'Download Fusion, AutoCAD, or Maya directly from your product portal.'
+        ]
+      },
+      {
+        id: 'adobe-cc-student',
+        name: 'Adobe Creative Cloud',
+        domain: 'adobe.com',
+        program: 'Students & Teachers Edition',
+        category: 'Design',
+        tags: ['Design', 'Productivity'],
+        offer: 'Over 60% off all 20+ Creative Cloud apps (Photoshop, Illustrator, Premiere Pro, After Effects) + 100GB cloud storage.',
+        access: 'Card required · .edu / ID',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$420 saved',
+        numericValue: 420,
+        marqueeType: 'license',
+        accent: '#dc2626',
+        monogram: 'Cc',
+        url: 'https://www.adobe.com/creativecloud/buy/students.html',
+        caveat: 'Annual commitment billed monthly; renewal price increases in year 2 unless re-verified or canceled before renewal.',
+        steps: [
+          'Select the Students & Teachers All Apps plan on Adobe.',
+          'Verify enrollment with your school email or SheerID document.',
+          'Set a calendar reminder 11 months out to review renewal pricing.'
+        ]
+      },
+      {
+        id: 'canva-edu',
+        name: 'Canva',
+        domain: 'canva.com',
+        program: 'Canva Education & Campus',
+        category: 'Design',
+        tags: ['Design', 'Productivity'],
+        offer: 'Free Pro templates, brand kits, background remover, and pitch deck collaboration for verified K-12 schools and participating Campus universities.',
+        access: 'No card · School / Campus SSO',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$120/yr',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#06b6d4',
+        monogram: 'Cv',
+        url: 'https://www.canva.com/education/',
+        caveat: '100% free for K-12 students via school verification; university access depends on whether your campus participates in Canva for Campus.',
+        steps: [
+          'Sign up with your official school email address.',
+          'Check Canva Education (K-12) or Canva for Campus eligibility.',
+          'Access premium templates and export transparent assets.'
+        ]
+      },
+      {
+        id: 'altium-student',
+        name: 'Altium Designer',
+        domain: 'altium.com',
+        program: 'Altium Student Lab',
+        category: 'Design',
+        tags: ['Design', 'Developer tools'],
+        offer: 'Free 1-year professional Altium Designer PCB CAD license with Altium 365 cloud workspace and official certification tracks.',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$3,000+/yr',
+        numericValue: 500,
+        marqueeType: 'license',
+        accent: '#a16207',
+        monogram: 'Al',
+        url: 'https://www.altium.com/education/students',
+        caveat: 'For non-commercial student PCB design at accredited secondary schools, colleges, and universities. Renewable annually.',
+        steps: [
+          'Register on altium.com/education/students with your school email.',
+          'Verify your institutional address and download Altium Designer.',
+          'Activate your 1-year student license and Altium 365 workspace.'
+        ]
+      },
+      {
+        id: 'axure-student',
+        name: 'Axure RP',
+        domain: 'axure.com',
+        program: 'Axure Free Educational Subscription',
+        category: 'Design',
+        tags: ['Design', 'Productivity'],
+        offer: 'Free 1-year individual subscription to Axure RP (including Team Edition prototyping features) for UX wireframing and interactive specs.',
+        access: 'No card · Enrollment proof',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$300/yr',
+        numericValue: 300,
+        marqueeType: 'license',
+        accent: '#0284c7',
+        monogram: 'Ax',
+        url: 'https://www.axure.com/edu',
+        caveat: 'Renewable annually while enrolled in a full-time accredited degree program; strictly for non-commercial coursework.',
+        steps: [
+          'Visit axure.com/edu and open the student subscription request form.',
+          'Upload proof of enrollment (schedule, transcript, or dated student ID).',
+          'Sign into Axure RP using your approved educational license.'
+        ]
+      },
+      {
+        id: 'affinity-edu',
+        name: 'Affinity',
+        domain: 'affinity.serif.com',
+        program: 'Affinity for Education (K-12)',
+        category: 'Design',
+        tags: ['Design'],
+        offer: 'Free full Affinity Creative Suite (Photo, Designer, and Publisher) on Mac, Windows, and iPad for K-12 schools and students.',
+        access: 'No card · K-12 / Canva Edu',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['highschool'],
+        valueLabel: 'Free (K-12)',
+        numericValue: 165,
+        marqueeType: 'license',
+        accent: '#0284c7',
+        monogram: 'Af',
+        url: 'https://affinity.serif.com',
+        caveat: 'Free standalone licenses are scoped to K-12 schools, teachers, and students via Canva Education—individual university students are not covered.',
+        steps: [
+          'Verify K-12 school or Canva Education account eligibility.',
+          'Request or deploy the Affinity V2 Education licenses via school IT.',
+          'Install Affinity Designer, Photo, and Publisher on desktop or iPad.'
+        ]
+      },
+      {
+        id: 'beautifulai-student',
+        name: 'Beautiful.ai',
+        domain: 'beautiful.ai',
+        program: 'Beautiful.ai Education Plan',
+        category: 'Design',
+        tags: ['Design', 'Productivity', 'AI'],
+        offer: '1 full year of Beautiful.ai Pro free with smart slide templates, AI layout generation, and PowerPoint/PDF exports.',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$144/yr',
+        numericValue: 144,
+        marqueeType: 'license',
+        accent: '#4f46e5',
+        monogram: 'Ba',
+        url: 'https://www.beautiful.ai/education',
+        caveat: 'If your university email domain is not auto-recognized, email support@beautiful.ai with proof of enrollment.',
+        steps: [
+          'Sign up at beautiful.ai using your .edu email address.',
+          'Apply via beautiful.ai/education (or message support if non-.edu).',
+          'Unlock your 1-year free Pro presentation workspace.'
+        ]
+      },
+      {
+        id: 'cargo-edu',
+        name: 'Cargo',
+        domain: 'cargo.site',
+        program: 'Cargo Academic Promo Access',
+        category: 'Design',
+        tags: ['Design'],
+        offer: 'Free Cargo site builder access for art, design, and architecture students through participating university courses and faculty codes.',
+        access: 'No card · Faculty promo code',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$156/yr',
+        numericValue: 156,
+        marqueeType: 'license',
+        accent: '#18181b',
+        monogram: 'Cg',
+        url: 'https://cargo.site',
+        caveat: 'Distributed via institutional partnerships or department promo codes—individual self-serve .edu signups without a faculty code are not available.',
+        steps: [
+          'Ask your design department or professor for your school’s Cargo promo code.',
+          'Create a Cargo account with your .edu email.',
+          'Apply the institutional code during site upgrade.'
+        ]
+      },
+      {
+        id: 'excalidraw-plus',
+        name: 'Excalidraw+',
+        domain: 'excalidraw.com',
+        program: 'Excalidraw+ Student Discount',
+        category: 'Design',
+        tags: ['Design', 'Productivity'],
+        offer: 'Discounted Excalidraw+ workspace at $4/mo or $36/yr (over 40% off) for cloud-saved architecture diagrams and shared whiteboards.',
+        access: 'Card required · .edu at checkout',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$48/yr saved',
+        numericValue: 48,
+        marqueeType: 'license',
+        accent: '#6965db',
+        monogram: 'Ex',
+        url: 'https://plus.excalidraw.com',
+        caveat: 'Educational discount is applied by verifying your school email at checkout; subscription renews automatically unless canceled.',
+        steps: [
+          'Sign up at plus.excalidraw.com with your school email address.',
+          'Verify educational eligibility on the checkout page.',
+          'Switch billing to $36/yr or $4/mo student pricing.'
+        ]
+      },
+      {
+        id: 'altair-student',
+        name: 'Altair',
+        domain: 'altair.com',
+        program: 'Altair Student Edition',
+        category: 'Design',
+        tags: ['Design', 'AI', 'Learn'],
+        offer: 'Free single-key bundle of 50+ simulation, CAE modeling, data analytics, and Altair AI Studio (RapidMiner) tools.',
+        access: 'No card · .edu (Altair One)',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$1,000+/yr',
+        numericValue: 400,
+        marqueeType: 'license',
+        accent: '#0ea5e9',
+        monogram: 'At',
+        url: 'https://web.altair.com/altair-student-edition',
+        caveat: 'Managed through Altair One Marketplace using an accredited academic email address.',
+        steps: [
+          'Create an Altair One account with your academic email.',
+          'Open the Marketplace and locate the Student Edition License card.',
+          'Click Get License to download and activate the suite.'
+        ]
+      },
+      {
+        id: 'ansys-student',
+        name: 'Ansys',
+        domain: 'ansys.com',
+        program: 'Ansys Student Software',
+        category: 'Design',
+        tags: ['Design', 'Learn'],
+        offer: 'Free 12-month renewable engineering simulation suite including Ansys Workbench, Mechanical, Fluent, CFX, Discovery, and SpaceClaim.',
+        access: 'No card · Direct download',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$1,000+/yr',
+        numericValue: 400,
+        marqueeType: 'license',
+        accent: '#eab308',
+        monogram: 'An',
+        url: 'https://www.ansys.com/academic/students/ansys-student',
+        caveat: 'Includes student node/cell caps (e.g., 128K structural nodes, 1M CFD cells) and an embedded 12-month license lease.',
+        steps: [
+          'Visit ansys.com/academic/students/ansys-student.',
+          'Download the latest Ansys Student installer package.',
+          'Install locally—the 12-month student license is built into the package.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CATEGORY: DOMAINS
+      // -----------------------------------------------------------------------
+      {
+        id: 'namecheap-domain',
+        name: 'Namecheap',
+        domain: 'namecheap.com',
+        program: 'Namecheap for Education',
+        category: 'Domains',
+        tags: ['Domains', 'Infrastructure & APIs'],
+        offer: '1-year free .me domain registration plus free SSL certificate and privacy protection for student portfolios.',
+        access: 'No card · .edu / GitHub Pack',
+        noCard: true,
+        autoRenews: true,
+        proof: ['edu', 'github'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$20/yr',
+        numericValue: 20,
+        marqueeType: 'domain',
+        accent: '#ea580c',
+        monogram: 'NC',
+        url: 'https://nc.me/',
+        caveat: 'First year is free; disable auto-renew in your Namecheap dashboard if you do not plan to pay standard renewal rates in year 2.',
+        steps: [
+          'Search your desired .me domain on nc.me.',
+          'Verify eligibility via university email or GitHub Student Pack.',
+          'Point DNS to GitHub Pages, Vercel, or Cloudflare Pages.'
+        ]
+      },
+      {
+        id: 'namedotcom-domains',
+        name: 'Name.com',
+        domain: 'name.com',
+        program: 'GitHub Student Domain Bundle',
+        category: 'Domains',
+        tags: ['Domains', 'Security & analytics'],
+        offer: 'Free 1-year domain registration across 25+ extensions including .app, .dev, .live, .studio, .software, and .tech with Privacy & SSL.',
+        access: 'Card verify · GitHub Pack',
+        noCard: false,
+        autoRenews: true,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$35/yr',
+        numericValue: 35,
+        marqueeType: 'domain',
+        accent: '#0d9488',
+        monogram: 'Nm',
+        url: 'https://www.name.com/partner/github-students',
+        caveat: 'Requires GitHub Student Developer Pack and a card on file. Turn off auto-renew immediately if you do not want year 2 renewal charges.',
+        steps: [
+          'Authorize with your GitHub Student account on Name.com.',
+          'Pick an eligible extension (like .dev or .app) and check out at $0.00.',
+          'Toggle off auto-renew in Domain Settings if desired.'
+        ]
+      },
+      {
+        id: 'tech-domain',
+        name: '.TECH Domains',
+        domain: 'get.tech',
+        program: 'Student Developer Domain',
+        category: 'Domains',
+        tags: ['Domains', 'Developer tools'],
+        offer: 'Free .tech domain registration for 1 full year with free email forwarding and DNS management.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: true,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$50/yr',
+        numericValue: 50,
+        marqueeType: 'domain',
+        accent: '#4f46e5',
+        monogram: '.T',
+        url: 'https://get.tech/github-student-developer-pack',
+        caveat: 'Standard renewal applies in year 2; cancel auto-renew if only needed for a hackathon or portfolio year.',
+        steps: [
+          'Log in with your GitHub Student account on get.tech.',
+          'Register your chosen .tech domain for 12 months at $0.',
+          'Configure custom DNS records for your project.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CATEGORY: PRODUCTIVITY
+      // -----------------------------------------------------------------------
+      {
+        id: 'notion-edu',
+        name: 'Notion',
+        domain: 'notion.so',
+        program: 'Notion Plus for Education',
+        category: 'Productivity',
+        tags: ['Productivity', 'AI'],
+        offer: 'Free Plus Plan for individual students with unlimited blocks, file uploads, 30-day version history, and discounted Notion AI.',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$120/yr',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#18181b',
+        monogram: 'No',
+        url: 'https://www.notion.so/product/notion-for-education',
+        caveat: 'Must use an accredited higher-education email address as your primary Notion account email.',
+        steps: [
+          'Sign up or change your Notion account email to your university email.',
+          'Go to Settings & Members → Plans and click "Get free education plan".',
+          'Enjoy unlimited personal workspace blocks immediately.'
+        ]
+      },
+      {
+        id: 'airtable-edu',
+        name: 'Airtable',
+        domain: 'airtable.com',
+        program: 'Airtable for Education',
+        category: 'Productivity',
+        tags: ['Productivity', 'Developer tools'],
+        offer: 'Free student workspace / expanded Team tier access for qualifying .edu students (and 50% off Team plans for educators).',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$240/yr',
+        numericValue: 240,
+        marqueeType: 'license',
+        accent: '#f59e0b',
+        monogram: 'At',
+        url: 'https://airtable.com/solutions/education',
+        caveat: 'Requires registering with an accredited institutional email address and applying via Airtable Education.',
+        steps: [
+          'Create an Airtable account using your .edu email address.',
+          'Apply through airtable.com/solutions/education with enrollment details.',
+          'Build relational databases and interfaces for research or coursework.'
+        ]
+      },
+      {
+        id: 'asana-students',
+        name: 'Asana',
+        domain: 'asana.com',
+        program: 'Asana for Students',
+        category: 'Productivity',
+        tags: ['Productivity'],
+        offer: '100% discount for 12 months on Asana paid Starter/Advanced tiers for student project management and team timelines.',
+        access: 'No card · Goodstack (.edu / ID)',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$130+/yr',
+        numericValue: 130,
+        marqueeType: 'license',
+        accent: '#f06a6a',
+        monogram: 'As',
+        url: 'https://asana.com/students',
+        caveat: 'Open to currently enrolled students aged 18+ worldwide; verified via Goodstack.',
+        steps: [
+          'Visit asana.com/students and start the Goodstack verification check.',
+          'Submit your academic email or proof of current enrollment.',
+          'Apply the 12-month 100% student discount to your Asana workspace.'
+        ]
+      },
+      {
+        id: 'basecamp-edu',
+        name: 'Basecamp',
+        domain: 'basecamp.com',
+        program: 'Basecamp Free for Students',
+        category: 'Productivity',
+        tags: ['Productivity'],
+        offer: 'Free Basecamp workspace access for university students and teachers organizing class projects or campus clubs.',
+        access: 'No card · Support verify (.edu)',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$180+/yr',
+        numericValue: 180,
+        marqueeType: 'license',
+        accent: '#1d2d35',
+        monogram: 'Bc',
+        url: 'https://basecamp.com/discounts',
+        caveat: 'Requires manual request via Basecamp support with your school name, study focus, and graduation date.',
+        steps: [
+          'Create a Basecamp account (starts on the free plan/trial).',
+          'Open basecamp.com/discounts and message support with your .edu email.',
+          'Provide your school name and expected graduation year for the waiver.'
+        ]
+      },
+      {
+        id: 'linear-student',
+        name: 'Linear',
+        domain: 'linear.app',
+        program: 'Linear for Student Clubs',
+        category: 'Productivity',
+        tags: ['Productivity', 'Developer tools'],
+        offer: '100% off for 1 year on Linear Basic or Business plans for student-led engineering clubs and university programs.',
+        access: 'No card · .edu support email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$96/yr+',
+        numericValue: 96,
+        marqueeType: 'license',
+        accent: '#5e6ad2',
+        monogram: 'Ln',
+        url: 'https://linear.app',
+        caveat: 'Scoped to full-time university student clubs and programs (excludes high schools and online-only bootcamps).',
+        steps: [
+          'Create a Linear workspace for your student organization or project.',
+          'Email support@linear.app from your .edu address with workspace details.',
+          'Include proof of full-time college enrollment to activate the 1-year grant.'
+        ]
+      },
+      {
+        id: 'raycast-student',
+        name: 'Raycast',
+        domain: 'raycast.com',
+        program: 'Raycast Pro Student',
+        category: 'Productivity',
+        tags: ['Productivity', 'Developer tools'],
+        offer: '50% off Raycast Pro (cloud sync, custom themes, clipboard history, and window management) for enrolled students.',
+        access: 'Card required · Student form',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$48/yr saved',
+        numericValue: 48,
+        marqueeType: 'license',
+        accent: '#ff6363',
+        monogram: 'Rc',
+        url: 'https://www.raycast.com/',
+        caveat: 'The 50% student discount applies strictly to the Raycast Pro plan and excludes the Advanced AI add-on.',
+        steps: [
+          'Open the Raycast Pricing / FAQ page and click the student discount form.',
+          'Submit your university credentials and academic email for review.',
+          'Apply your approved promo code at Raycast Pro checkout.'
+        ]
+      },
+      {
+        id: 'otter-student',
+        name: 'Otter.ai',
+        domain: 'otter.ai',
+        program: 'Otter Pro Student & Teacher',
+        category: 'Productivity',
+        tags: ['Productivity', 'AI', 'Learn'],
+        offer: '20% off Otter Pro (monthly or annual) for live lecture transcription, automated summaries, and slide capture.',
+        access: 'Card required · .edu email',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$20–$50/yr saved',
+        numericValue: 35,
+        marqueeType: 'license',
+        accent: '#1d4ed8',
+        monogram: 'Ot',
+        url: 'https://otter.ai',
+        caveat: 'Requires an accredited nonprofit school .edu email; check back-to-school windows for occasional 50% seasonal promos.',
+        steps: [
+          'Sign up for Otter Basic using your .edu email address.',
+          'Open Account Settings → Plan → Upgrade plan.',
+          'Select the Student & Teacher Discount link to verify and check out.'
+        ]
+      },
+      {
+        id: 'wisprflow-student',
+        name: 'Wispr Flow',
+        domain: 'wisprflow.ai',
+        program: 'Wispr Flow for Students',
+        category: 'Productivity',
+        tags: ['Productivity', 'AI'],
+        offer: '3 months of Flow Pro free for AI voice dictation across desktop & apps, followed by 50% off (~$6/mo) while enrolled.',
+        access: 'Card for renewal · .edu / ID',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$90+/yr saved',
+        numericValue: 90,
+        marqueeType: 'license',
+        accent: '#18181b',
+        monogram: 'WF',
+        url: 'https://wisprflow.ai/students',
+        caveat: 'Auto-renews at the 50% student rate after 3 free months. Non-.edu international students can submit enrollment proof via in-app support.',
+        steps: [
+          'Sign up at wisprflow.ai/students with your .edu email address.',
+          'If your school lacks .edu, request a Billing Discount inside app Help.',
+          'Track month 3 renewal in case you prefer to downgrade before billing.'
+        ]
+      },
+      {
+        id: 'cleanshot-student',
+        name: 'CleanShot X',
+        domain: 'cleanshot.com',
+        program: 'CleanShot X Education Discount',
+        category: 'Productivity',
+        tags: ['Productivity', 'Design'],
+        offer: '30% student discount on CleanShot X for macOS screen capture, scrolling screenshots, annotations, and video recording.',
+        access: 'Card required · .edu email',
+        noCard: false,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '30% off',
+        numericValue: 10,
+        marqueeType: 'license',
+        accent: '#2563eb',
+        monogram: 'CS',
+        url: 'https://cleanshot.com',
+        caveat: 'macOS only. One-time App+Cloud license includes 1 year of updates; request discount using your university email.',
+        steps: [
+          'Visit cleanshot.com and open the educational discount request option.',
+          'Submit your university email (or email hello@cleanshot.com from your .edu).',
+          'Apply the issued 30% discount code at checkout.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CATEGORY: LEARN
+      // -----------------------------------------------------------------------
+      {
+        id: 'anthropic-academy',
+        name: 'Anthropic Academy',
+        domain: 'academy.claude.com',
+        program: 'Claude Academy Courses',
+        category: 'Learn',
+        tags: ['Learn', 'AI'],
+        offer: '100% free self-paced courses on AI fluency, Claude Code, prompt engineering, APIs, AWS/GCP deployments, and MCP servers with certificates.',
+        access: 'No card · Open free access',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'id', 'github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: 'Free Certificates',
+        numericValue: 100,
+        marqueeType: 'course',
+        accent: '#d97757',
+        monogram: 'AA',
+        url: 'https://academy.claude.com',
+        caveat: 'Replaced the deprecated Skilljar portal in Dec 2026—use academy.claude.com directly. No academic email required.',
+        steps: [
+          'Go to academy.claude.com and create a free account.',
+          'Start with Claude 101, Claude Code 101, or MCP engineering.',
+          'Complete assessments to download official certificates.'
+        ]
+      },
+      {
+        id: 'frontendmasters-student',
+        name: 'Frontend Masters',
+        domain: 'frontendmasters.com',
+        program: 'Student Bootcamp & Web Access',
+        category: 'Learn',
+        tags: ['Learn', 'Developer tools'],
+        offer: '6 months free access to 200+ deep-dive engineering courses on TypeScript, React, Next.js, Node, and system design.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$234',
+        numericValue: 234,
+        marqueeType: 'course',
+        accent: '#dc2626',
+        monogram: 'FM',
+        url: 'https://frontendmasters.com/welcome/github-student-developers/',
+        caveat: 'No credit card required; account reverts cleanly to free preview lessons after 6 months.',
+        steps: [
+          'Authorize with GitHub on the Frontend Masters student welcome page.',
+          'Enroll in full-stack, TypeScript, or algorithms learning paths.',
+          'Download workshop repos and follow along locally.'
+        ]
+      },
+      {
+        id: 'datacamp-student',
+        name: 'DataCamp',
+        domain: 'datacamp.com',
+        program: 'GitHub Student Data Access',
+        category: 'Learn',
+        tags: ['Learn', 'AI'],
+        offer: '3 months of free DataCamp individual subscription covering Python, SQL, PyTorch, and interactive data engineering tracks.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$75',
+        numericValue: 75,
+        marqueeType: 'course',
+        accent: '#10b981',
+        monogram: 'DC',
+        url: 'https://www.datacamp.com/github-students',
+        caveat: '3-month access begins immediately upon activation via GitHub Student Pack.',
+        steps: [
+          'Connect your approved GitHub Student account on DataCamp.',
+          'Start any Python, R, SQL, or LLM engineering career track.',
+          'Export completion certificates to your portfolio.'
+        ]
+      },
+      {
+        id: 'educative-student',
+        name: 'Educative',
+        domain: 'educative.io',
+        program: 'GitHub Student Interactive Courses',
+        category: 'Learn',
+        tags: ['Learn', 'Developer tools'],
+        offer: '6 months free access to 70+ interactive coding interview, system design, and cloud fundamentals courses in-browser.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$120',
+        numericValue: 120,
+        marqueeType: 'course',
+        accent: '#4f46e5',
+        monogram: 'Ed',
+        url: 'https://www.educative.io/github-students',
+        caveat: 'Includes curated student track; no card charged.',
+        steps: [
+          'Log in with your GitHub Student account on Educative.',
+          'Select your language or system design track.',
+          'Run code sandboxes directly in browser without setup.'
+        ]
+      },
+      {
+        id: 'bootdev-student',
+        name: 'Boot.dev',
+        domain: 'boot.dev',
+        program: 'Boot.dev Student Access',
+        category: 'Learn',
+        tags: ['Learn', 'Developer tools'],
+        offer: '3 months free full backend curriculum (Python, Go, SQL, Docker, Git) via GitHub Student Pack, or direct .edu discount on first payment.',
+        access: 'No card · GitHub Pack / .edu',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$147',
+        numericValue: 147,
+        marqueeType: 'course',
+        accent: '#d97706',
+        monogram: 'BD',
+        url: 'https://www.boot.dev/pricing',
+        caveat: 'Log in with your GitHub Education account for the 3-month free perk before choosing a paid subscription.',
+        steps: [
+          'Verify your student status in GitHub Education first.',
+          'Sign in at boot.dev using that same GitHub account.',
+          'Start interactive Go, Python, and backend architecture projects.'
+        ]
+      },
+      {
+        id: 'codedex-student',
+        name: 'Codédex',
+        domain: 'codedex.io',
+        program: 'Codédex Club Student',
+        category: 'Learn',
+        tags: ['Learn', 'Developer tools'],
+        offer: '1 month free Codédex Club unlocking all Python, JavaScript, Web Dev, and CLI gamified courses, challenges, and cheat sheets.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$10',
+        numericValue: 10,
+        marqueeType: 'course',
+        accent: '#eab308',
+        monogram: 'Cx',
+        url: 'https://www.codedex.io',
+        caveat: 'Updated for new GitHub Pack claims to 1 month free Codédex Club (down from 6 months previously).',
+        steps: [
+          'Find Codédex in your GitHub Education Benefits portal.',
+          'Sign in to codedex.io with your verified GitHub account.',
+          'Complete project challenges and earn course badges.'
+        ]
+      },
+      {
+        id: 'scrimba-student',
+        name: 'Scrimba',
+        domain: 'scrimba.com',
+        program: 'Scrimba Pro Student',
+        category: 'Learn',
+        tags: ['Learn', 'Developer tools'],
+        offer: '1 month free Scrimba Pro access to interactive screencast coding courses in React, TypeScript, CSS, and AI engineering.',
+        access: 'No card · GitHub Pack / .edu',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu', 'github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$30',
+        numericValue: 30,
+        marqueeType: 'course',
+        accent: '#6366f1',
+        monogram: 'Sc',
+        url: 'https://scrimba.com/pricing',
+        caveat: 'Claimable via GitHub Student Pack; students with a .edu email can also contact help@scrimba.com for academic discounts.',
+        steps: [
+          'Redeem Scrimba through your GitHub Student Developer Pack.',
+          'Or email help@scrimba.com from your university email for academic pricing.',
+          'Edit code directly inside interactive Scrimba lesson players.'
+        ]
+      },
+      {
+        id: 'codecademy-student',
+        name: 'Codecademy',
+        domain: 'codecademy.com',
+        program: 'Codecademy Pro Student',
+        category: 'Learn',
+        tags: ['Learn', 'Developer tools'],
+        offer: 'Over 35% off Codecademy Pro Student membership with interactive career paths, real-world projects, and interview prep.',
+        access: 'Card required · Proxi.id / SheerID',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '$85+/yr saved',
+        numericValue: 85,
+        marqueeType: 'course',
+        accent: '#1e1b4b',
+        monogram: 'CA',
+        url: 'https://www.codecademy.com/',
+        caveat: 'Eligible for enrolled high school and college students; auto-renews annually unless canceled.',
+        steps: [
+          'Open the Codecademy Student Center pricing page.',
+          'Verify student enrollment via Proxi.id or SheerID at checkout.',
+          'Complete career tracks in Web, Data Science, or Python.'
+        ]
+      },
+      {
+        id: 'algoexpert-student',
+        name: 'AlgoExpert',
+        domain: 'algoexpert.io',
+        program: 'GitHub Student Coding Prep',
+        category: 'Learn',
+        tags: ['Learn', 'Developer tools'],
+        offer: '20 free coding interview practice questions with video explanations plus a 10% student discount across AlgoExpert bundles.',
+        access: 'No card for 20 free · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '20 Free + 10%',
+        numericValue: 50,
+        marqueeType: 'course',
+        accent: '#0284c7',
+        monogram: 'AE',
+        url: 'https://www.algoexpert.io',
+        caveat: 'Requires an active GitHub Student Developer Pack account to unlock the 20 free questions and 10% code.',
+        steps: [
+          'Open AlgoExpert from your GitHub Student Developer Pack dashboard.',
+          'Connect your GitHub account on algoexpert.io.',
+          'Practice the 20 unlocked algorithm problems before interviews.'
+        ]
+      },
+      {
+        id: 'wolfram-student',
+        name: 'Wolfram|Alpha',
+        domain: 'wolframalpha.com',
+        program: 'Wolfram|Alpha Pro Student',
+        category: 'Learn',
+        tags: ['Learn', 'Productivity'],
+        offer: 'Around 30% off Wolfram|Alpha Pro for step-by-step calculus, linear algebra, physics solutions, and file/image data analysis.',
+        access: 'Card required · Student Beans / UNiDAYS',
+        noCard: false,
+        autoRenews: true,
+        proof: ['edu', 'id'],
+        levels: ['undergrad', 'grad', 'highschool'],
+        valueLabel: '30%+ off',
+        numericValue: 25,
+        marqueeType: 'course',
+        accent: '#dc2626',
+        monogram: 'WA',
+        url: 'https://www.wolframalpha.com',
+        caveat: 'Verified through Student Beans or UNiDAYS; subscription auto-renews unless canceled.',
+        steps: [
+          'Verify your student status via Student Beans or UNiDAYS.',
+          'Retrieve your Wolfram|Alpha Pro student pricing link or code.',
+          'Activate step-by-step STEM solutions on desktop and mobile.'
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // CATEGORY: SECURITY
+      // -----------------------------------------------------------------------
+      {
+        id: '1password-student',
+        name: '1Password',
+        domain: '1password.com',
+        program: '1Password Student Pass',
+        category: 'Security',
+        tags: ['Security & analytics', 'Productivity'],
+        offer: '1 to 2 years of 1Password Individual free including 1Password Developer Tools (SSH keys, Git signing, CLI, and passkeys).',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: true,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'highschool', 'bootcamp'],
+        valueLabel: '$36–$72',
+        numericValue: 72,
+        marqueeType: 'license',
+        accent: '#2563eb',
+        monogram: '1P',
+        url: 'https://1password.com',
+        caveat: 'Free via GitHub Student Developer Pack (or 40% off via Student Beans); standard billing applies after promo term if a card is added.',
+        steps: [
+          'Claim the 1Password Student offer through GitHub Education.',
+          'Create your vault and save your Emergency Kit PDF safely.',
+          'Enable the 1Password CLI and SSH agent for local git signing.'
+        ]
+      },
+      {
+        id: 'astra-security',
+        name: 'Astra Security',
+        domain: 'getastra.com',
+        program: 'Astra Pro Student Plan',
+        category: 'Security',
+        tags: ['Security & analytics', 'Infrastructure & APIs'],
+        offer: '6 months free Astra Security Pro plan with website firewall, malware scanner, and security monitoring for student web apps.',
+        access: 'No card · GitHub Pack',
+        noCard: true,
+        autoRenews: false,
+        proof: ['github'],
+        levels: ['undergrad', 'grad', 'bootcamp'],
+        valueLabel: '$300+',
+        numericValue: 300,
+        marqueeType: 'license',
+        accent: '#e11d48',
+        monogram: 'As',
+        url: 'https://education.github.com/pack',
+        caveat: 'Requires an approved GitHub Student Developer Pack account; 6-month promotional duration.',
+        steps: [
+          'Open the GitHub Student Developer Pack portal and search AstraSecurity.',
+          'Click through the partner link to create your Astra account.',
+          'Connect your student site for automated firewall and malware scans.'
+        ]
+      },
+      {
+        id: 'caido-edu',
+        name: 'Caido',
+        domain: 'caido.io',
+        program: 'Caido Education Plan',
+        category: 'Security',
+        tags: ['Security & analytics', 'Developer tools'],
+        offer: 'Free Caido Education Plan for web security auditing, HTTP proxy inspection, and ethical pentesting coursework.',
+        access: 'No card · .edu email',
+        noCard: true,
+        autoRenews: false,
+        proof: ['edu'],
+        levels: ['undergrad', 'grad'],
+        valueLabel: '$120/yr',
+        numericValue: 120,
+        marqueeType: 'license',
+        accent: '#b45309',
+        monogram: 'Ca',
+        url: 'https://dashboard.caido.io',
+        caveat: 'Managed directly inside the Caido Dashboard using a valid institutional email address—not bundled via GitHub Pack.',
+        steps: [
+          'Sign up at dashboard.caido.io using your school email address.',
+          'Navigate to Settings → Education and submit your study details.',
+          'Confirm the email OTP to unlock the free Caido Education tier.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // AUTHENTIC ORIGINAL BRAND LOGOS (Inline SVGs + Favicon/Clearbit Fallback)
+    // =========================================================================
+    const BRAND_SVGS = {
+      'github-pack': `<svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#18181b] dark:fill-[#f6f5f2]"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
+      'github-copilot': `<svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#18181b] dark:fill-[#f6f5f2]"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
+      'azure-students': `<svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="#0078D4" d="M13.05 4.24L6.56 18.05l-4.56-.01L8.91 6.32l4.14-2.08zm.92 1.27L22 19.76H7.22l8.58-1.55-3.98-4.73 2.15-7.97z"/></svg>`,
+      'digitalocean-student': `<svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#0080FF]"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91h3.81c0-3.36 2.73-6.09 6.1-6.09 3.36 0 6.09 2.73 6.09 6.09 0 3.37-2.73 6.1-6.09 6.1v3.81c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm-3.82 15.82h3.82v-3.82H8.22v3.82zm-2.94 2.94h2.94v-2.94H5.28v2.94zm-2.25-2.94h2.25v-2.25H3.03v2.25z"/></svg>`,
+      'jetbrains-pack': `<svg viewBox="0 0 24 24" class="w-5 h-5"><rect width="20" height="20" x="2" y="2" rx="4" fill="#18181b"/><path fill="#fff" d="M6 17h7v1.5H6V17zm.5-9.5h2c1.2 0 2 .6 2 1.6 0 .8-.5 1.3-1.2 1.5l1.4 2.4H9L7.8 10.8H7.5V13h-1V7.5zm1 1v1.4h.9c.6 0 1-.3 1-.7s-.4-.7-1-.7h-.9z"/></svg>`,
+      'figma-edu': `<svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="#F24E1E" d="M8.5 2h3.5v7H8.5a3.5 3.5 0 1 1 0-7z"/><path fill="#FF7262" d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path fill="#A259FF" d="M8.5 9H12v7H8.5a3.5 3.5 0 1 1 0-7z"/><path fill="#1ABCFE" d="M15.5 9a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/><path fill="#0ACF83" d="M8.5 16H12v3.5a3.5 3.5 0 1 1-3.5-3.5z"/></svg>`,
+      'notion-edu': `<svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#18181b] dark:fill-[#f6f5f2]"><path d="M4.5 3.5L16.2 2.6c1.2-.1 1.7.2 2.4.8l2.4 1.8c.4.3.5.6.5 1.1v13.8c0 .9-.4 1.4-1.4 1.5l-13.2.8c-.8.1-1.3-.1-1.8-.7l-2.3-2.9c-.4-.5-.6-1-.6-1.7V4.9c0-.8.4-1.3 1.3-1.4zm2.4 3.4v11.4l11.6-.7V6.2l-11.6.7zm2.2 2.2h1.9l3.8 5.8V9.1h1.7v8.2h-1.8l-3.9-6v6H9.1V9.1z"/></svg>`,
+      'stripe-atlas-student': `<svg viewBox="0 0 24 24" class="w-5 h-5"><rect width="20" height="20" x="2" y="2" rx="4" fill="#635BFF"/><path fill="#fff" d="M11.3 9.7c0-.6.5-.9 1.3-.9 1.2 0 2.6.4 3.7 1V6.8c-1.2-.5-2.5-.7-3.7-.7-3 0-5 1.6-5 4.2 0 4.1 5.6 3.4 5.6 5.2 0 .7-.6 1-1.5 1-1.3 0-2.9-.5-4.2-1.3v3.1c1.4.6 2.8.9 4.2.9 3.1 0 5.2-1.5 5.2-4.2 0-4.4-5.6-3.6-5.6-5.3z"/></svg>`,
+      'mongodb-student': `<svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="#00ED64" d="M12.4 2.2c-.2-.3-.6-.3-.8 0C9.1 5.6 7.5 8.8 7.5 12.4c0 3.7 2.3 6.5 4.1 7.6l.2 2.1h.8l.2-2.1c1.8-1.1 4.1-3.9 4.1-7.6 0-3.6-1.6-6.8-4.5-10.2z"/><path fill="#00684A" d="M12 2.2v17.9c1.8-1.1 4.1-3.9 4.1-7.6 0-3.6-1.6-6.8-4.1-10.3z"/></svg>`,
+      'sentry-student': `<svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#362D59] dark:fill-[#a78bfa]"><path d="M13.2 3.1a1.4 1.4 0 0 0-2.4 0L2.3 17.8a1.4 1.4 0 0 0 1.2 2.1h3.1a9.2 9.2 0 0 0-1.3-2.2H4.8L12 5.2l7.2 12.5h-2.5a13.4 13.4 0 0 0-7.6-8.4l-1.1 1.9a11.2 11.2 0 0 1 6.5 6.5h-2.3a7.1 7.1 0 0 0-4.1-4.1l-1.1 1.9a4.9 4.9 0 0 1 2.9 2.2H8.4v2.2h12.1a1.4 1.4 0 0 0 1.2-2.1L13.2 3.1z"/></svg>`,
+      '1password-student': `<svg viewBox="0 0 24 24" class="w-5 h-5"><circle cx="12" cy="12" r="9.5" fill="#0094F5"/><circle cx="12" cy="12" r="5.5" fill="#fff"/><rect x="10.8" y="8" width="2.4" height="8" rx="1" fill="#0A2D4D"/></svg>`,
+      'unity-student': `<svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#18181b] dark:fill-[#f6f5f2]"><path d="M18.9 10.6L16.2 6l-5.3 1.4-.8 1.4H8.5L5.8 12l2.7 3.2h1.6l.8 1.4 5.3 1.4 2.7-4.6-.8-1.4.8-1.4zm-4.1-2.5l1.8 3.1h-3.6l-1.8-3.1 3.6 0zm-5.4 3.9l1.8-3.1 1.8 3.1-1.8 3.1-1.8-3.1zm5.4 3.9l-3.6 0 1.8-3.1h3.6l-1.8 3.1z"/></svg>`
+    };
+
+    function renderCompanyLogoHTML(offer, sizeClasses = 'w-9 h-9') {
+      const customSvg = BRAND_SVGS[offer.id];
+      if (customSvg) {
+        return `
+          <div class="${sizeClasses} rounded-[8px] shrink-0 bg-white dark:bg-[#14181d] border hairline-border flex items-center justify-center shadow-2xs">
+            ${customSvg}
+          </div>
+        `;
+      }
+
+      const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(offer.domain)}&sz=64`;
+      return `
+        <div class="${sizeClasses} rounded-[8px] shrink-0 bg-white dark:bg-[#14181d] border hairline-border flex items-center justify-center overflow-hidden shadow-2xs relative">
+          <img
+            src="${faviconUrl}"
+            alt="${offer.name} logo"
+            class="w-5 h-5 object-contain"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span style="display:none; background-color:${offer.accent};" class="w-full h-full items-center justify-center font-mono font-bold text-xs text-white">
+            ${offer.monogram}
+          </span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & BOOKMARK BUCKET PERSISTENCE
+    // =========================================================================
+    function resolveBrandLogoUrl(domain) {
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain || '')}&sz=64`;
+    }
+
+    function toBookmarkRecord(offer) {
+      return {
+        id: offer.id,
+        name: offer.name,
+        program: offer.program,
+        offer: offer.offer,
+        url: offer.url,
+        domain: offer.domain,
+        logoUrl: resolveBrandLogoUrl(offer.domain),
+        accent: offer.accent || '#18181b',
+        monogram: offer.monogram || offer.name.slice(0, 2).toUpperCase(),
+        valueLabel: offer.valueLabel || '',
+        numericValue: Number(offer.numericValue) || 0
+      };
+    }
+
+    function loadBookmarks() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('sd_fyi_bookmarks') || '[]');
+        if (!Array.isArray(raw)) return [];
+        const normalized = [];
+        const seen = new Set();
+        raw.forEach(entry => {
+          if (typeof entry === 'string') {
+            const match = OFFERS.find(o => o.id === entry);
+            if (match && !seen.has(match.id)) {
+              seen.add(match.id);
+              normalized.push(toBookmarkRecord(match));
+            }
+          } else if (entry && typeof entry === 'object' && entry.id && !seen.has(entry.id)) {
+            seen.add(entry.id);
+            const match = OFFERS.find(o => o.id === entry.id);
+            const domain = entry.domain || (match ? match.domain : '');
+            normalized.push({
+              id: entry.id,
+              name: entry.name || (match ? match.name : entry.id),
+              program: entry.program || (match ? match.program : ''),
+              offer: entry.offer || (match ? match.offer : ''),
+              url: entry.url || (match ? match.url : '#'),
+              domain,
+              logoUrl: entry.logoUrl || resolveBrandLogoUrl(domain),
+              accent: entry.accent || (match ? match.accent : '#18181b'),
+              monogram: entry.monogram || (match ? match.monogram : 'BM'),
+              valueLabel: entry.valueLabel || (match ? match.valueLabel : ''),
+              numericValue: typeof entry.numericValue === 'number' ? entry.numericValue : (match ? match.numericValue : 0)
+            });
+          }
+        });
+        return normalized;
+      } catch (err) {
+        return [];
+      }
+    }
+
+    const state = {
+      search: '',
+      noCardOnly: false,
+      selectedCategory: 'All',
+      selectedTag: 'All',
+      bookmarks: loadBookmarks(),
+      quizStep: 0,
+      quizAnswers: {
+        level: null,
+        proof: null,
+        card: null,
+        focus: null,
+        renewal: null
+      },
+      activeOfferId: null,
+      lastAddedBookmarkId: null,
+      lastRemovedSnapshot: null
+    };
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem('sd_fyi_bookmarks', JSON.stringify(state.bookmarks));
+      } catch (err) {
+        console.warn('Could not persist bookmarks:', err);
+      }
+    }
+
+    function isOfferBookmarked(offerId) {
+      return state.bookmarks.some(b => b.id === offerId);
+    }
+
+    function renderBookmarkLogoHTML(item, sizeClasses = 'w-9 h-9', imgSizeClasses = 'w-5 h-5', roundedClass = 'rounded-[8px]') {
+      const logoUrl = item.logoUrl || resolveBrandLogoUrl(item.domain);
+      const monogram = item.monogram || (item.name ? item.name.slice(0, 2).toUpperCase() : 'BM');
+      const accent = item.accent || '#18181b';
+      return `
+        <div class="${sizeClasses} ${roundedClass} shrink-0 bg-white dark:bg-[#14181d] border hairline-border flex items-center justify-center overflow-hidden shadow-2xs relative">
+          <img
+            src="${logoUrl}"
+            alt="${item.name} logo"
+            class="${imgSizeClasses} object-contain"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span style="display:none; background-color:${accent};" class="w-full h-full items-center justify-center font-mono font-bold text-[10px] text-white">
+            ${monogram}
+          </span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE DOT-GRID BACKGROUND (VANTA.DOTS + CANVAS FALLBACK)
+    // =========================================================================
+    let vantaEffect = null;
+
+    function initInteractiveBackground() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const bgHex = isDark ? 0x07090c : 0xfcfaf6;
+      const secondaryHex = isDark ? 0x1e293b : 0xd4d4d8;
+
+      if (window.VANTA && window.VANTA.DOTS) {
+        try {
+          if (vantaEffect) vantaEffect.destroy();
+          vantaEffect = window.VANTA.DOTS({
+            el: '#vanta-bg',
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x1fcc68,
+            color2: secondaryHex,
+            backgroundColor: bgHex,
+            size: 2.6,
+            spacing: 34.0,
+            showLines: false
+          });
+          document.getElementById('dots-fallback-canvas').style.display = 'none';
+          return;
+        } catch (err) {
+          console.warn('Vanta fallback activated:', err);
+        }
+      }
+
+      // Crisp HTML5 Canvas fallback with emerald hover highlights
+      initFallbackDotsCanvas();
+    }
+
+    function initFallbackDotsCanvas() {
+      const canvas = document.getElementById('dots-fallback-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const mouse = { x: -9999, y: -9999 };
+      const spacing = 34;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) {
+          mouse.x = e.touches[0].clientX;
+          mouse.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      let tick = 0;
+      function render() {
+        tick += 0.015;
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+
+        for (let x = spacing / 2; x < width; x += spacing) {
+          for (let y = spacing / 2; y < height; y += spacing) {
+            const dx = mouse.x - x;
+            const dy = mouse.y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const maxDist = 150;
+            const hoverFactor = Math.max(0, 1 - dist / maxDist);
+
+            const driftX = Math.sin(tick + y * 0.01) * 1.4 - (dx * hoverFactor * 0.06);
+            const driftY = Math.cos(tick + x * 0.01) * 1.4 - (dy * hoverFactor * 0.06);
+            const radius = 1.35 + hoverFactor * 2.1;
+
+            ctx.beginPath();
+            ctx.arc(x + driftX, y + driftY, radius, 0, Math.PI * 2);
+            if (hoverFactor > 0.05) {
+              ctx.fillStyle = `rgba(31, 204, 104, ${0.28 + hoverFactor * 0.65})`;
+            } else {
+              ctx.fillStyle = isDark ? 'rgba(246, 245, 242, 0.09)' : 'rgba(24, 24, 27, 0.09)';
+            }
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+    }
+
+
+
+
+
+
+    // =========================================================================
+    // 4. THEME TOGGLE (LIGHT WARM PAPER / DARK OBSIDIAN STUDIO)
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem('sd_fyi_theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      updateThemeIcons();
+    }
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('sd_fyi_theme', isDark ? 'dark' : 'light');
+      updateThemeIcons();
+      initInteractiveBackground();
+    });
+
+    // =========================================================================
+    // 5. OPPOSITE-SCROLLING BORDERLESS AGGREGATED STATS MARQUEE
+    // =========================================================================
+    function renderAggregatedMarquee() {
+      const domainCount = OFFERS.filter(o => o.marqueeType === 'domain').length;
+      const creditTotal = OFFERS.filter(o => o.marqueeType === 'credit').reduce((sum, o) => sum + o.numericValue, 0);
+      const licenseCount = OFFERS.filter(o => o.marqueeType === 'license').length;
+      const courseCount = OFFERS.filter(o => o.marqueeType === 'course').length;
+      const noCardCount = OFFERS.filter(o => o.noCard).length;
+
+      const row1Items = [
+        { num: `${domainCount}`, label: 'Free Domains' },
+        { num: `$${creditTotal.toLocaleString()}+`, label: 'Cloud & AI Credits' },
+        { num: `${licenseCount}`, label: 'Free Licenses' },
+        { num: `${courseCount}`, label: 'Pro Courses' }
+      ];
+
+      const row2Items = [
+        { num: `${OFFERS.length}`, label: 'Verified Offers' },
+        { num: `${noCardCount}`, label: 'Zero-Card Offers' },
+        { num: `$${creditTotal.toLocaleString()}+`, label: 'Developer Credits' },
+        { num: `${licenseCount + courseCount}`, label: 'Free Licenses & Courses' }
+      ];
+
+      function buildTrackHTML(items) {
+        const doubled = [...items, ...items, ...items, ...items];
+        return doubled.map(item => `
+          <div class="inline-flex items-baseline gap-4 shrink-0">
+            <span class="font-mono font-bold text-5xl sm:text-6xl md:text-[72px] tracking-tighter text-[#059669] dark:text-[#1fcc68] tabular-nums">
+              ${item.num}
+            </span>
+            <span class="font-sans font-extrabold text-4xl sm:text-5xl md:text-[64px] tracking-tight text-[#18181b] dark:text-[#f6f5f2]">
+              ${item.label}
+            </span>
+            <span class="text-3xl sm:text-4xl text-zinc-300 dark:text-zinc-700 font-light pl-4">&middot;</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('marquee-row-1').innerHTML = buildTrackHTML(row1Items);
+      document.getElementById('marquee-row-2').innerHTML = buildTrackHTML(row2Items);
+    }
+
+    // =========================================================================
+    // 6. FILTERABLE OFFERS DIRECTORY & CATEGORY INDEX
+    // =========================================================================
+    const CATEGORIES = ['All', 'AI', 'Dev Tools', 'Cloud', 'Design', 'Domains', 'Productivity', 'Learn', 'Security'];
+
+    function populateTagDropdown() {
+      const allTags = new Set();
+      OFFERS.forEach(o => o.tags.forEach(t => allTags.add(t)));
+      const select = document.getElementById('tag-filter-select');
+      Array.from(allTags).sort().forEach(tag => {
+        const opt = document.createElement('option');
+        opt.value = tag;
+        opt.textContent = tag;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All'
+          ? OFFERS.length
+          : OFFERS.filter(o => o.category === cat).length;
+        const isActive = state.selectedCategory === cat;
+
+        const activeClasses = 'bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] font-semibold';
+        const inactiveClasses = 'bg-[#f4f1ea] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2]';
+
+        return `
+          <button type="button" role="tab" aria-selected="${isActive}" data-category="${cat}"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs sm:text-[13px] transition-colors ${isActive ? activeClasses : inactiveClasses}">
+            <span>${cat}</span>
+            <span class="font-mono text-[11px] opacity-75 tabular-nums">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.category;
+          renderCategoryTabs();
+          renderOffersTable();
+        });
+      });
+    }
+
+    function getFilteredOffers() {
+      return OFFERS.filter(offer => {
+        if (state.noCardOnly && !offer.noCard) return false;
+        if (state.selectedCategory !== 'All' && offer.category !== state.selectedCategory) return false;
+        if (state.selectedTag !== 'All' && !offer.tags.includes(state.selectedTag)) return false;
+
+        if (state.search.trim() !== '') {
+          const q = state.search.toLowerCase();
+          const haystack = `${offer.name} ${offer.program} ${offer.offer} ${offer.category} ${offer.tags.join(' ')} ${offer.access}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderOffersTable() {
+      const filtered = getFilteredOffers();
+      const tbody = document.getElementById('offers-table-body');
+      const emptyState = document.getElementById('empty-directory-state');
+      const summaryEl = document.getElementById('directory-summary');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      const hasActiveFilters = state.search !== '' || state.noCardOnly || state.selectedCategory !== 'All' || state.selectedTag !== 'All';
+      resetBtn.classList.toggle('hidden', !hasActiveFilters);
+
+      const totalVal = filtered.reduce((acc, o) => acc + o.numericValue, 0);
+      summaryEl.textContent = `${filtered.length} verified student ${filtered.length === 1 ? 'offer' : 'offers'}, worth up to $${totalVal.toLocaleString()}+ in free credits and licenses.`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(offer => {
+        const isBookmarked = isOfferBookmarked(offer.id);
+        const accessBadgeClass = offer.noCard
+          ? 'text-[#059669] dark:text-[#1fcc68]'
+          : 'text-amber-700 dark:text-amber-400';
+
+        const tagsHTML = offer.tags.map(tag => `
+          <button type="button" data-row-tag="${tag}"
+            class="font-mono text-[11px] px-2 py-0.5 rounded-[4px] bg-[#f4f1ea] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#1fcc68]/20 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">
+            ${tag}
+          </button>
+        `).join('');
+
+        const bookmarkBtnClasses = isBookmarked
+          ? 'border-[#1fcc68]/60 bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]'
+          : 'hairline-border bg-[#f4f1ea]/70 dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:border-[#1fcc68]/50 hover:text-[#18181b] dark:hover:text-[#f6f5f2]';
+
+        return `
+          <tr data-offer-id="${offer.id}" class="group cursor-pointer max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-start max-sm:gap-x-3 max-sm:gap-y-2.5 max-sm:surface-card max-sm:rounded-[10px] max-sm:p-4 sm:table-row hover:bg-black/[0.025] dark:hover:bg-white/[0.025] transition-colors">
+            <!-- Col 1: Tool / Program with Original Company Logo -->
+            <td class="max-sm:col-start-1 max-sm:row-start-1 max-sm:min-w-0 max-sm:p-0 sm:py-4 sm:pr-4 sm:align-top">
+              <div class="flex items-start gap-3 min-w-0">
+                ${renderCompanyLogoHTML(offer, 'w-9 h-9')}
+                <div class="min-w-0">
+                  <div class="font-semibold text-[14.5px] group-hover:text-[#059669] dark:group-hover:text-[#1fcc68] transition-colors flex flex-wrap items-center gap-1.5">
+                    <span>${offer.name}</span>
+                    ${isBookmarked ? '<span class="text-[10px] font-mono px-1.5 py-0.2 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]">Bookmarked</span>' : ''}
+                  </div>
+                  <div class="text-xs text-[#52525b] dark:text-[#a1a1aa] mt-0.5 break-words">${offer.program}</div>
+                </div>
+              </div>
+            </td>
+
+            <!-- Col 2: Offer -->
+            <td class="max-sm:col-span-2 max-sm:row-start-2 max-sm:p-0 sm:py-4 sm:px-2 md:px-4 sm:align-top sm:max-w-md">
+              <p class="text-[13.5px] leading-relaxed text-[#18181b]/90 dark:text-[#f6f5f2]/90 break-words">
+                ${offer.offer}
+              </p>
+            </td>
+
+            <!-- Col 3: Tags (visible inside mobile card, hidden on sm tablet, column on md+) -->
+            <td class="max-sm:col-span-2 max-sm:row-start-4 max-sm:block max-sm:p-0 sm:hidden md:table-cell sm:py-4 sm:px-4 sm:align-top">
+              <div class="flex flex-wrap gap-1.5 md:max-w-[210px]">
+                ${tagsHTML}
+              </div>
+            </td>
+
+            <!-- Col 4: Access / Verification (visible inside mobile card, column on sm+) -->
+            <td class="max-sm:col-span-2 max-sm:row-start-3 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-1.5 max-sm:p-0 sm:table-cell sm:py-4 sm:px-4 sm:align-top sm:whitespace-nowrap">
+              <span class="sm:hidden font-mono text-[11px] uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Access:</span>
+              <span class="text-xs font-medium ${accessBadgeClass}">
+                ${offer.access}
+              </span>
+            </td>
+
+            <!-- Col 5: Saved up to (Top-right badge on mobile, column on sm+) -->
+            <td class="max-sm:col-start-2 max-sm:row-start-1 max-sm:justify-self-end max-sm:p-0 sm:py-4 sm:px-2 md:px-4 sm:align-top sm:text-right whitespace-nowrap">
+              <span class="font-mono font-bold text-[14px] tabular-nums max-sm:inline-block max-sm:text-xs max-sm:px-2 max-sm:py-0.5 max-sm:rounded-[4px] max-sm:bg-[#1fcc68]/15 max-sm:text-[#059669] dark:max-sm:text-[#1fcc68]">
+                ${offer.valueLabel}
+              </span>
+            </td>
+
+            <!-- Col 6: Bookmark Button (Bottom action bar on mobile, column on sm+) -->
+            <td class="max-sm:col-span-2 max-sm:row-start-5 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:pt-2.5 max-sm:mt-0.5 max-sm:border-t max-sm:hairline-border max-sm:p-0 sm:table-cell sm:py-4 sm:pl-2 md:pl-4 sm:align-top sm:text-right whitespace-nowrap">
+              <span class="sm:hidden text-[11px] font-mono text-[#52525b] dark:text-[#a1a1aa]">View offer &rarr;</span>
+              <button
+                type="button"
+                data-row-bookmark="${offer.id}"
+                aria-pressed="${isBookmarked}"
+                aria-label="${isBookmarked ? 'Remove bookmark for ' + offer.name : 'Bookmark ' + offer.name}"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border text-xs font-mono font-medium transition-all ${bookmarkBtnClasses}"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                </svg>
+                <span>${isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Attach row click, bookmark toggle & inline tag filter listeners
+      tbody.querySelectorAll('tr[data-offer-id]').forEach(row => {
+        row.addEventListener('click', (e) => {
+          const bookmarkBtn = e.target.closest('button[data-row-bookmark]');
+          if (bookmarkBtn) {
+            e.stopPropagation();
+            const offerId = bookmarkBtn.dataset.rowBookmark;
+            toggleBookmark(offerId, bookmarkBtn);
+            return;
+          }
+          const tagBtn = e.target.closest('button[data-row-tag]');
+          if (tagBtn) {
+            e.stopPropagation();
+            const chosenTag = tagBtn.dataset.rowTag;
+            state.selectedTag = chosenTag;
+            document.getElementById('tag-filter-select').value = chosenTag;
+            renderOffersTable();
+            showToast(`Filtered by tag: ${chosenTag}`);
+            return;
+          }
+          openOfferModal(row.dataset.offerId);
+        });
+      });
+    }
+
+    function renderRevampedCategoryIndex() {
+      const grid = document.getElementById('category-index-grid');
+      const displayCats = CATEGORIES.filter(c => c !== 'All');
+
+      grid.innerHTML = displayCats.map(cat => {
+        const items = OFFERS.filter(o => o.category === cat);
+        const noCardCount = items.filter(o => o.noCard).length;
+        const topTools = items.slice(0, 3).map(o => o.name).join(', ');
+
+        return `
+          <button type="button" data-index-cat="${cat}"
+            class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-[15px] group-hover:text-[#059669] dark:group-hover:text-[#1fcc68] transition-colors">${cat}</span>
+                <span class="font-mono text-[11px] px-1.5 py-0.2 rounded-[4px] bg-[#1fcc68]/10 text-[#059669] dark:text-[#1fcc68]">
+                  ${noCardCount} card-free
+                </span>
+              </div>
+              <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">
+                ${topTools}
+              </p>
+            </div>
+            <span class="font-mono text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] group-hover:text-[#18181b] dark:group-hover:text-[#f6f5f2] tabular-nums pt-0.5">
+              ${items.length}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-index-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.indexCat;
+          renderCategoryTabs();
+          renderOffersTable();
+          document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. BOOKMARK BUCKET, FLOATING PILL & OFFER INSPECTION MODAL
+    // =========================================================================
+    function toggleBookmark(offerId, triggerEl = null) {
+      const offer = OFFERS.find(o => o.id === offerId);
+      if (!offer) return;
+
+      const idx = state.bookmarks.findIndex(b => b.id === offerId);
+      if (idx === -1) {
+        state.bookmarks.push(toBookmarkRecord(offer));
+        state.lastAddedBookmarkId = offerId;
+        saveBookmarks();
+        syncBookmarkViews({ pulseFloatingPill: true, animateAddedId: offerId });
+        showToast('Added to Bookmark Bucket');
+      } else {
+        const snapshot = [...state.bookmarks];
+        state.bookmarks.splice(idx, 1);
+        state.lastAddedBookmarkId = null;
+        saveBookmarks();
+        syncBookmarkViews({ pulseFloatingPill: false });
+        showToast('Removed from Bucket', () => {
+          state.bookmarks = snapshot;
+          state.lastAddedBookmarkId = offerId;
+          saveBookmarks();
+          syncBookmarkViews({ pulseFloatingPill: true, animateAddedId: offerId });
+        });
+      }
+
+      if (triggerEl) {
+        const currentBtn = document.querySelector(`button[data-row-bookmark="${offerId}"]`);
+        if (currentBtn) {
+          currentBtn.classList.remove('animate-bookmark-pop');
+          void currentBtn.offsetWidth;
+          currentBtn.classList.add('animate-bookmark-pop');
+        }
+      }
+    }
+
+    function removeBookmarkWithAnimation(offerId) {
+      const card = document.querySelector(`[data-bucket-card="${offerId}"]`);
+      const snapshot = [...state.bookmarks];
+      const idx = state.bookmarks.findIndex(b => b.id === offerId);
+      if (idx === -1) return;
+
+      const finalizeRemoval = () => {
+        const freshIdx = state.bookmarks.findIndex(b => b.id === offerId);
+        if (freshIdx !== -1) state.bookmarks.splice(freshIdx, 1);
+        state.lastAddedBookmarkId = null;
+        saveBookmarks();
+        syncBookmarkViews({ pulseFloatingPill: false });
+        showToast('Removed from Bucket', () => {
+          state.bookmarks = snapshot;
+          state.lastAddedBookmarkId = offerId;
+          saveBookmarks();
+          syncBookmarkViews({ pulseFloatingPill: true, animateAddedId: offerId });
+        });
+      };
+
+      if (card) {
+        card.classList.add('bucket-card-removing');
+        setTimeout(finalizeRemoval, 210);
+      } else {
+        finalizeRemoval();
+      }
+    }
+
+    function renderBookmarkBucket(animateAddedId = null) {
+      const countEl = document.getElementById('bucket-section-count');
+      const valueEl = document.getElementById('bucket-section-value');
+      const emptyEl = document.getElementById('bucket-empty-state');
+      const gridEl = document.getElementById('bookmark-bucket-grid');
+      const copyBtn = document.getElementById('bucket-copy-btn');
+      const clearBtn = document.getElementById('bucket-clear-btn');
+
+      const items = state.bookmarks;
+      const totalVal = items.reduce((sum, item) => sum + (Number(item.numericValue) || 0), 0);
+
+      countEl.textContent = items.length;
+      copyBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+
+      if (items.length === 0) {
+        valueEl.textContent = '0 bookmarks saved — bookmark offers from the table above to build your semester stack.';
+        emptyEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+        gridEl.innerHTML = '';
+        return;
+      }
+
+      valueEl.textContent = `${items.length} ${items.length === 1 ? 'bookmark' : 'bookmarks'} saved (~$${totalVal.toLocaleString()}+ estimated value)`;
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      gridEl.innerHTML = items.map(item => {
+        const enterClass = animateAddedId && item.id === animateAddedId ? 'bucket-card-enter' : '';
+        return `
+          <article data-bucket-card="${item.id}" class="bucket-card ${enterClass} surface-card rounded-[12px] p-4 flex flex-col justify-between gap-4 hover:border-[#1fcc68]/50">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${renderBookmarkLogoHTML(item, 'w-9 h-9', 'w-5 h-5', 'rounded-[8px]')}
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-[14.5px] tracking-tight truncate">${item.name}</h3>
+                    ${item.program ? `<p class="text-xs text-[#52525b] dark:text-[#a1a1aa] truncate">${item.program}</p>` : ''}
+                  </div>
+                </div>
+                ${item.valueLabel ? `
+                  <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap shrink-0">
+                    ${item.valueLabel}
+                  </span>
+                ` : ''}
+              </div>
+              <p class="text-xs sm:text-[13px] leading-relaxed text-[#52525b] dark:text-[#a1a1aa] line-clamp-3">
+                ${item.offer}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t hairline-border flex items-center justify-between gap-2">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-[#18181b] dark:text-[#f6f5f2] hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">
+                <span>Open Official Page</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button type="button" data-bucket-remove="${item.id}"
+                class="px-2.5 py-1 rounded-[5px] border hairline-border text-[11px] font-mono text-[#52525b] dark:text-[#a1a1aa] hover:text-rose-500 dark:hover:text-rose-400 hover:border-rose-500/40 transition-colors">
+                Remove
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      gridEl.querySelectorAll('button[data-bucket-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          removeBookmarkWithAnimation(btn.dataset.bucketRemove);
+        });
+      });
+    }
+
+    function renderFloatingBucketPill(pulse = false) {
+      const pill = document.getElementById('floating-bucket-pill');
+      const countEl = document.getElementById('floating-bucket-count');
+      const logosEl = document.getElementById('floating-bucket-logos');
+      const items = state.bookmarks;
+
+      countEl.textContent = items.length;
+
+      if (items.length === 0) {
+        pill.classList.add('hidden');
+        pill.classList.remove('inline-flex');
+        logosEl.innerHTML = '';
+        return;
+      }
+
+      logosEl.innerHTML = items.slice(0, 4).map(item =>
+        renderBookmarkLogoHTML(item, 'w-6 h-6 ring-2 ring-[#18181b] dark:ring-[#14181d]', 'w-3.5 h-3.5', 'rounded-full')
+      ).join('');
+
+      pill.classList.remove('hidden');
+      pill.classList.add('inline-flex');
+
+      if (pulse) {
+        pill.classList.remove('animate-bucket-spring');
+        void pill.offsetWidth;
+        pill.classList.add('animate-bucket-spring');
+      }
+    }
+
+    function syncBookmarkViews({ pulseFloatingPill = false, animateAddedId = null } = {}) {
+      updateModalBookmarkButton();
+      renderOffersTable();
+      renderBookmarkBucket(animateAddedId);
+      renderFloatingBucketPill(pulseFloatingPill);
+      updateFooterSlip();
+    }
+
+    document.getElementById('floating-bucket-pill').addEventListener('click', () => {
+      document.getElementById('bookmark-bucket').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    let bucketCopyResetTimer = null;
+    document.getElementById('bucket-copy-btn').addEventListener('click', () => {
+      if (state.bookmarks.length === 0) return;
+      const formatted = `My studentdiscounts.fyi Bookmark Bucket (${state.bookmarks.length}):\n` +
+        state.bookmarks.map(b => `- ${b.name}${b.valueLabel ? ' (' + b.valueLabel + ')' : ''}: ${b.offer} — ${b.url}`).join('\n');
+
+      copyTextFallback(formatted, () => {
+        const copyIcon = document.getElementById('bucket-copy-icon');
+        const checkIcon = document.getElementById('bucket-check-icon');
+        const label = document.getElementById('bucket-copy-label');
+        copyIcon.classList.add('hidden');
+        checkIcon.classList.remove('hidden');
+        label.textContent = 'Copied!';
+        showToast('Bookmark list copied to clipboard');
+        clearTimeout(bucketCopyResetTimer);
+        bucketCopyResetTimer = setTimeout(() => {
+          copyIcon.classList.remove('hidden');
+          checkIcon.classList.add('hidden');
+          label.textContent = 'Copy List';
+        }, 2000);
+      });
+    });
+
+    let clearConfirmTimer = null;
+    let clearConfirmActive = false;
+    document.getElementById('bucket-clear-btn').addEventListener('click', () => {
+      if (state.bookmarks.length === 0) return;
+      const label = document.getElementById('bucket-clear-label');
+      const btn = document.getElementById('bucket-clear-btn');
+
+      if (!clearConfirmActive) {
+        clearConfirmActive = true;
+        label.textContent = 'Confirm Clear?';
+        btn.classList.add('border-rose-500/60', 'text-rose-500', 'dark:text-rose-400');
+        clearTimeout(clearConfirmTimer);
+        clearConfirmTimer = setTimeout(() => {
+          clearConfirmActive = false;
+          label.textContent = 'Clear All';
+          btn.classList.remove('border-rose-500/60', 'text-rose-500', 'dark:text-rose-400');
+        }, 3000);
+        return;
+      }
+
+      clearConfirmActive = false;
+      clearTimeout(clearConfirmTimer);
+      label.textContent = 'Clear All';
+      btn.classList.remove('border-rose-500/60', 'text-rose-500', 'dark:text-rose-400');
+
+      const snapshot = [...state.bookmarks];
+      state.bookmarks = [];
+      state.lastAddedBookmarkId = null;
+      saveBookmarks();
+      syncBookmarkViews({ pulseFloatingPill: false });
+      showToast('Removed all items from Bucket', () => {
+        state.bookmarks = snapshot;
+        saveBookmarks();
+        syncBookmarkViews({ pulseFloatingPill: true });
+      });
+    });
+
+    function openOfferModal(offerId) {
+      const offer = OFFERS.find(o => o.id === offerId);
+      if (!offer) return;
+      state.activeOfferId = offerId;
+
+      const iconEl = document.getElementById('modal-offer-icon');
+      iconEl.outerHTML = renderCompanyLogoHTML(offer, 'w-10 h-10').replace('<div ', '<div id="modal-offer-icon" ');
+
+      document.getElementById('modal-offer-title').textContent = offer.name;
+      document.getElementById('modal-offer-program').textContent = offer.program;
+      document.getElementById('modal-offer-value').textContent = `Up to ${offer.valueLabel}`;
+      document.getElementById('modal-offer-access').textContent = offer.access;
+      document.getElementById('modal-offer-desc').textContent = offer.offer;
+      document.getElementById('modal-offer-caveat-text').textContent = offer.caveat;
+      document.getElementById('modal-claim-link').href = offer.url;
+
+      document.getElementById('modal-offer-steps').innerHTML = offer.steps.map(s => `<li>${s}</li>`).join('');
+      updateModalBookmarkButton();
+
+      const modal = document.getElementById('offer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateModalBookmarkButton() {
+      const btn = document.getElementById('modal-bookmark-btn');
+      const isSaved = state.activeOfferId ? isOfferBookmarked(state.activeOfferId) : false;
+      btn.textContent = isSaved ? '✓ Bookmarked' : '+ Bookmark';
+      btn.classList.toggle('border-[#1fcc68]', isSaved);
+      btn.classList.toggle('text-[#059669]', isSaved);
+      btn.classList.toggle('dark:text-[#1fcc68]', isSaved);
+    }
+
+    document.getElementById('modal-bookmark-btn').addEventListener('click', () => {
+      if (!state.activeOfferId) return;
+      toggleBookmark(state.activeOfferId);
+    });
+
+    document.getElementById('close-offer-modal').addEventListener('click', () => {
+      document.getElementById('offer-modal').classList.add('hidden');
+      document.getElementById('offer-modal').classList.remove('flex');
+    });
+
+    document.getElementById('offer-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'offer-modal') {
+        document.getElementById('offer-modal').classList.add('hidden');
+        document.getElementById('offer-modal').classList.remove('flex');
+      }
+    });
+
+    // =========================================================================
+    // 8. INTERACTIVE ELIGIBILITY QUALIFICATION FLOW (5 QUESTIONS)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        key: 'level',
+        title: 'What is your current academic level?',
+        subtitle: 'Different software vendors scope eligibility by enrollment tier.',
+        options: [
+          { value: 'undergrad', label: 'Undergraduate / Bachelor’s', short: 'Undergraduate' },
+          { value: 'grad', label: 'Graduate / Master’s / PhD', short: 'Graduate / PhD' },
+          { value: 'highschool', label: 'High School / Secondary', short: 'High School' },
+          { value: 'bootcamp', label: 'Coding Bootcamp / Accredited Program', short: 'Bootcamp' }
+        ]
+      },
+      {
+        key: 'proof',
+        title: 'What student verification proof do you have?',
+        subtitle: 'Pick your strongest available proof of enrollment.',
+        options: [
+          { value: 'edu', label: 'University .edu / official academic email', short: '.edu Email' },
+          { value: 'github', label: 'GitHub Student Developer Pack (approved)', short: 'GitHub Pack' },
+          { value: 'id', label: 'Official Student ID / enrollment letter', short: 'Student ID' },
+          { value: 'none', label: 'None yet (planning to apply soon)', short: 'None yet' }
+        ]
+      },
+      {
+        key: 'card',
+        title: 'What is your payment card preference?',
+        subtitle: 'Many cloud providers ask for a card for identity verification, while others require zero billing details.',
+        options: [
+          { value: 'nocard', label: 'No credit/debit card — only card-free perks', short: 'No card only' },
+          { value: 'cardok', label: 'I have a card ready if required for verification', short: 'Card ready' }
+        ]
+      },
+      {
+        key: 'focus',
+        title: 'What is your primary focus area right now?',
+        subtitle: 'We will highlight matching tools first.',
+        options: [
+          { value: 'AI', label: 'AI & LLM Coding Assistants', short: 'AI & LLMs' },
+          { value: 'Cloud', label: 'Cloud Hosting, Databases & APIs', short: 'Cloud & APIs' },
+          { value: 'Dev Tools', label: 'IDEs, Git & Developer Tooling', short: 'Dev Tools' },
+          { value: 'Design', label: 'UI/UX Design, 3D & Creative Suites', short: 'Design' },
+          { value: 'All', label: 'Everything / All Student Categories', short: 'All Categories' }
+        ]
+      },
+      {
+        key: 'renewal',
+        title: 'How strict are you about auto-renewals?',
+        subtitle: 'Some domain and creative offers renew at standard rates after 12 months.',
+        options: [
+          { value: 'zero_risk', label: 'Zero auto-renewal risk only', short: 'Zero renewal risk' },
+          { value: 'reminders_ok', label: 'Annual trial-to-paid reminders are fine', short: 'Reminders fine' }
+        ]
+      }
+    ];
+
+    function evaluateQuizEligibility() {
+      const a = state.quizAnswers;
+      const matched = [];
+      const skipped = [];
+
+      OFFERS.forEach(offer => {
+        const reasons = [];
+
+        if (a.level && !offer.levels.includes(a.level)) {
+          reasons.push(`Restricted to ${offer.levels.join(', ')} students`);
+        }
+
+        if (a.proof && a.proof !== 'none') {
+          if (!offer.proof.includes(a.proof)) {
+            reasons.push(`Requires ${offer.proof.join(' or ')} verification`);
+          }
+        }
+
+        if (a.card === 'nocard' && !offer.noCard) {
+          reasons.push('Requires a credit/debit card on file');
+        }
+
+        if (a.renewal === 'zero_risk' && offer.autoRenews) {
+          reasons.push('Auto-renews after initial free period');
+        }
+
+        if (a.focus && a.focus !== 'All') {
+          const matchesCat = offer.category === a.focus || offer.tags.some(t => t.toLowerCase().includes(a.focus.toLowerCase()));
+          if (!matchesCat) {
+            reasons.push(`Outside your ${a.focus} focus filter`);
+          }
+        }
+
+        if (reasons.length === 0) {
+          let matchReason = 'Matches your student profile';
+          if (offer.noCard && a.card === 'nocard') matchReason = 'Zero credit card required · Instant student eligibility';
+          else if (a.proof && offer.proof.includes(a.proof)) matchReason = `Directly claimable with your ${a.proof.toUpperCase()} proof`;
+          matched.push({ offer, matchReason });
+        } else {
+          skipped.push({ offer, reason: reasons[0] });
+        }
+      });
+
+      return { matched, skipped };
+    }
+
+    function updateQualificationReceipt() {
+      const { matched } = evaluateQuizEligibility();
+      const totalValue = matched.reduce((sum, item) => sum + item.offer.numericValue, 0);
+
+      document.getElementById('receipt-count').textContent = matched.length;
+      document.getElementById('receipt-value').textContent = `$${totalValue.toLocaleString()}+`;
+
+      const findShort = (key) => {
+        const q = QUIZ_QUESTIONS.find(item => item.key === key);
+        const val = state.quizAnswers[key];
+        if (!q || !val) return null;
+        const opt = q.options.find(o => o.value === val);
+        return opt ? opt.short : null;
+      };
+
+      document.getElementById('receipt-level').textContent = findShort('level') || 'Any enrolled';
+      document.getElementById('receipt-proof').textContent = findShort('proof') || 'Any proof';
+      document.getElementById('receipt-card').textContent = findShort('card') || 'Flexible';
+      document.getElementById('receipt-focus').textContent = findShort('focus') || 'All categories';
+      document.getElementById('receipt-renewal').textContent = findShort('renewal') || 'Any';
+    }
+
+    function renderQuiz() {
+      updateQualificationReceipt();
+
+      const progressHeader = document.getElementById('quiz-progress-header');
+      const questionContainer = document.getElementById('quiz-question-container');
+      const resultsContainer = document.getElementById('quiz-results-container');
+      const backBtn = document.getElementById('quiz-back-btn');
+
+      backBtn.disabled = state.quizStep === 0;
+
+      if (state.quizStep >= QUIZ_QUESTIONS.length) {
+        // Show Results View
+        progressHeader.classList.add('hidden');
+        questionContainer.classList.add('hidden');
+        resultsContainer.classList.remove('hidden');
+
+        const { matched, skipped } = evaluateQuizEligibility();
+        const sortedMatched = [...matched].sort((a, b) => b.offer.numericValue - a.offer.numericValue);
+
+        const matchedHTML = sortedMatched.length > 0
+          ? sortedMatched.slice(0, 8).map(({ offer, matchReason }) => `
+              <div class="p-3.5 rounded-[8px] border hairline-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="font-semibold text-sm flex items-center gap-2">
+                    <span>${offer.name}</span>
+                    <span class="font-mono text-[11px] text-[#059669] dark:text-[#1fcc68]">${offer.valueLabel}</span>
+                  </div>
+                  <p class="text-xs text-[#52525b] dark:text-[#a1a1aa]">Why you qualify: ${matchReason}</p>
+                </div>
+                <button type="button" data-quiz-inspect="${offer.id}"
+                  class="shrink-0 px-3 py-1.5 rounded-[6px] bg-[#f4f1ea] dark:bg-[#14181d] text-xs font-semibold hover:bg-[#1fcc68]/20 transition-colors">
+                  Claim &rarr;
+                </button>
+              </div>
+            `).join('')
+          : `<p class="text-sm text-[#52525b] dark:text-[#a1a1aa]">No offers matched all strict constraints—try relaxing the card or focus filter.</p>`;
+
+        const overflowNoteHTML = sortedMatched.length > 8
+          ? `<p class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">Showing top 8 of ${sortedMatched.length} matching offers by value. Use "Apply filter to directory" to browse the full list.</p>`
+          : '';
+
+        const skippedHTML = skipped.map(({ offer, reason }) => `
+          <div class="flex items-center justify-between gap-2 py-2 border-b hairline-border last:border-none text-xs">
+            <span class="font-medium">${offer.name}</span>
+            <span class="text-[#52525b] dark:text-[#a1a1aa]">${reason}</span>
+          </div>
+        `).join('');
+
+        resultsContainer.innerHTML = `
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-[#059669] dark:text-[#1fcc68]">QUALIFICATION COMPLETE</div>
+            <h3 class="text-xl font-bold tracking-tight">You qualify for ${matched.length} verified student offers</h3>
+          </div>
+          <div class="space-y-2.5">
+            ${matchedHTML}
+            ${overflowNoteHTML}
+          </div>
+          ${skipped.length > 0 ? `
+            <details class="rounded-[8px] border hairline-border p-3.5">
+              <summary class="cursor-pointer font-mono text-xs font-medium text-[#52525b] dark:text-[#a1a1aa]">
+                Why ${skipped.length} offers were skipped (transparency log)
+              </summary>
+              <div class="mt-3 pt-2 border-t hairline-border max-h-48 overflow-y-auto">
+                ${skippedHTML}
+              </div>
+            </details>
+          ` : ''}
+        `;
+
+        resultsContainer.querySelectorAll('button[data-quiz-inspect]').forEach(btn => {
+          btn.addEventListener('click', () => openOfferModal(btn.dataset.quizInspect));
+        });
+        return;
+      }
+
+      // Active Question View
+      progressHeader.classList.remove('hidden');
+      questionContainer.classList.remove('hidden');
+      resultsContainer.classList.add('hidden');
+
+      const q = QUIZ_QUESTIONS[state.quizStep];
+      const pct = ((state.quizStep + 1) / QUIZ_QUESTIONS.length) * 100;
+      document.getElementById('quiz-step-label').textContent = `Question ${state.quizStep + 1} of ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      const currentVal = state.quizAnswers[q.key];
+
+      questionContainer.innerHTML = `
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold tracking-tight">${q.title}</h3>
+          <p class="text-xs sm:text-sm text-[#52525b] dark:text-[#a1a1aa]">${q.subtitle}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          ${q.options.map((opt, idx) => {
+            const selected = currentVal === opt.value;
+            return `
+              <button type="button" data-quiz-option="${opt.value}"
+                class="text-left p-3.5 rounded-[8px] border transition-all flex items-center justify-between gap-3 ${
+                  selected
+                    ? 'border-[#1fcc68] bg-[#1fcc68]/10 font-semibold'
+                    : 'hairline-border hover:border-zinc-400 dark:hover:border-zinc-600'
+                }">
+                <span class="text-sm">${opt.label}</span>
+                <kbd class="font-mono text-[11px] px-1.5 py-0.5 rounded-[4px] border hairline-border text-[#52525b] dark:text-[#a1a1aa] shrink-0">${idx + 1}</kbd>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      questionContainer.querySelectorAll('button[data-quiz-option]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quizAnswers[q.key] = btn.dataset.quizOption;
+          state.quizStep += 1;
+          renderQuiz();
+        });
+      });
+    }
+
+    document.getElementById('quiz-back-btn').addEventListener('click', () => {
+      if (state.quizStep > 0) {
+        state.quizStep -= 1;
+        renderQuiz();
+      }
+    });
+
+    document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+      state.quizStep = 0;
+      state.quizAnswers = { level: null, proof: null, card: null, focus: null, renewal: null };
+      renderQuiz();
+    });
+
+    document.getElementById('receipt-apply-btn').addEventListener('click', () => {
+      const a = state.quizAnswers;
+      state.noCardOnly = a.card === 'nocard';
+      document.getElementById('no-card-toggle').checked = state.noCardOnly;
+
+      if (a.focus && CATEGORIES.includes(a.focus)) {
+        state.selectedCategory = a.focus;
+      } else {
+        state.selectedCategory = 'All';
+      }
+
+      renderCategoryTabs();
+      renderOffersTable();
+      document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth' });
+      showToast('Applied your qualification filters to directory');
+    });
+
+    // =========================================================================
+    // 9. FOOTER SUMMARY, COPY ACTIONS, SPONSOR MODAL & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function updateFooterSlip() {}
+
+    function copyTextFallback(text, onSuccess) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    document.getElementById('copy-agent-prompt-btn').addEventListener('click', () => {
+      const text = document.getElementById('agent-prompt-text').textContent;
+      copyTextFallback(text, () => {
+        const label = document.getElementById('copy-agent-prompt-label');
+        label.textContent = 'Copied ✓';
+        showToast('Agent prompt copied to clipboard');
+        setTimeout(() => { label.textContent = 'Copy prompt'; }, 2000);
+      });
+    });
+
+
+    // Sponsor & Info Modal triggers (Report in footer)
+    function openInfoModal(title, body, email) {
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').textContent = body;
+      document.getElementById('info-modal-email').textContent = email;
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('footer-report-btn').addEventListener('click', () => {
+      openInfoModal(
+        'Report Changed Terms or Broken Link',
+        'Student offers change frequently. Let us know if a credit amount, card requirement, or verification link has changed so we can update the ledger.',
+        'dhrupadpandya1577@gmail.com'
+      );
+    });
+
+    document.getElementById('close-info-modal').addEventListener('click', () => {
+      document.getElementById('info-modal').classList.add('hidden');
+      document.getElementById('info-modal').classList.remove('flex');
+    });
+
+    document.getElementById('copy-info-email-btn').addEventListener('click', () => {
+      const email = document.getElementById('info-modal-email').textContent;
+      copyTextFallback(email, () => showToast(`Copied ${email}`));
+    });
+
+    // Footer category shortcuts
+    document.querySelectorAll('button[data-footer-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedCategory = btn.dataset.footerCat;
+        renderCategoryTabs();
+        renderOffersTable();
+        document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Directory Search, Toggle, Tag Select & Reset Listeners
+    const searchInput = document.getElementById('directory-search');
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderOffersTable();
+    });
+
+    document.getElementById('no-card-toggle').addEventListener('change', (e) => {
+      state.noCardOnly = e.target.checked;
+      renderOffersTable();
+    });
+
+    document.getElementById('tag-filter-select').addEventListener('change', (e) => {
+      state.selectedTag = e.target.value;
+      renderOffersTable();
+    });
+
+    function resetAllFilters() {
+      state.search = '';
+      state.noCardOnly = false;
+      state.selectedCategory = 'All';
+      state.selectedTag = 'All';
+      searchInput.value = '';
+      document.getElementById('no-card-toggle').checked = false;
+      document.getElementById('tag-filter-select').value = 'All';
+      renderCategoryTabs();
+      renderOffersTable();
+    }
+
+    document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+    document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+    // Keyboard shortcuts: '/' focuses search, '1-5' answers active quiz step, 'Escape' closes modals
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement.tagName.toLowerCase();
+      const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
+
+      if (e.key === '/' && !isTyping) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        document.getElementById('offer-modal').classList.add('hidden');
+        document.getElementById('offer-modal').classList.remove('flex');
+        document.getElementById('info-modal').classList.add('hidden');
+        document.getElementById('info-modal').classList.remove('flex');
+        return;
+      }
+
+      if (!isTyping && ['1', '2', '3', '4', '5'].includes(e.key) && state.quizStep < QUIZ_QUESTIONS.length) {
+        const q = QUIZ_QUESTIONS[state.quizStep];
+        const idx = parseInt(e.key, 10) - 1;
+        if (q.options[idx]) {
+          state.quizAnswers[q.key] = q.options[idx].value;
+          state.quizStep += 1;
+          renderQuiz();
+        }
+      }
+    });
+
+    // Toast helper (Sleek Slide-Up Pill with Optional Undo)
+    let toastTimeout = null;
+    let activeUndoHandler = null;
+    const toastUndoBtn = document.getElementById('toast-undo-btn');
+
+    toastUndoBtn.addEventListener('click', () => {
+      if (typeof activeUndoHandler === 'function') {
+        const fn = activeUndoHandler;
+        activeUndoHandler = null;
+        fn();
+      }
+      const toast = document.getElementById('toast');
+      toast.classList.add('hidden');
+      toast.classList.remove('flex', 'toast-slide-up');
+      clearTimeout(toastTimeout);
+    });
+
+    function showToast(msg, onUndo = null) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      activeUndoHandler = onUndo;
+      toastUndoBtn.classList.toggle('hidden', typeof onUndo !== 'function');
+
+      toast.classList.remove('hidden', 'toast-slide-up');
+      void toast.offsetWidth;
+      toast.classList.add('flex', 'toast-slide-up');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        activeUndoHandler = null;
+        toast.classList.add('hidden');
+        toast.classList.remove('flex', 'toast-slide-up');
+      }, onUndo ? 4200 : 2400);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initInteractiveBackground();
+      renderAggregatedMarquee();
+      populateTagDropdown();
+      renderCategoryTabs();
+      renderOffersTable();
+      renderBookmarkBucket();
+      renderFloatingBucketPill(false);
+      renderRevampedCategoryIndex();
+      renderQuiz();
+      updateFooterSlip();
+    });
+  </script>
+</body>
+</html>
