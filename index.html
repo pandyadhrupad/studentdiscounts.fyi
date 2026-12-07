@@ -496,26 +496,31 @@
         </div>
 
         <!-- Hairline Divider + Aggregate Summary Line -->
-        <div class="pt-3 border-t hairline-border flex flex-wrap items-center justify-between gap-2">
-          <p id="directory-summary" class="text-sm font-medium text-[#52525b] dark:text-[#a1a1aa] tabular-nums">
-            565 verified student offers across 8 global categories.
+        <div class="pt-3 border-t hairline-border space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p id="directory-summary" class="text-sm font-medium text-[#52525b] dark:text-[#a1a1aa] tabular-nums">
+              565 verified student offers across 8 global categories.
+            </p>
+            <span class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">
+              Click any row to inspect &amp; claim &middot; Click any tag to filter
+            </span>
+          </div>
+          <p id="directory-notice" class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa] leading-relaxed">
+            565 offers &amp; growing &middot; Some links are still being updated &mdash; found an anomaly or new offer? <a href="https://x.com/isthisdhrupad" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-zinc-400 dark:decoration-zinc-600 text-[#18181b] dark:text-[#f6f5f2] hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Send it on X &nearr;</a>
           </p>
-          <span class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">
-            Click any row to inspect &amp; claim &middot; Click any tag to filter
-          </span>
         </div>
 
         <!-- Hairline-Ruled Directory Table (Stacked Cards on <640px) -->
         <div class="sm:overflow-x-auto">
-          <table class="w-full text-left border-collapse max-sm:block sm:table">
+          <table class="w-full text-left border-collapse max-sm:block sm:table sm:table-fixed">
             <thead class="hidden sm:table-header-group">
               <tr class="border-b hairline-border text-[12px] font-medium text-[#52525b] dark:text-[#a1a1aa]">
-                <th class="py-3 pr-2 sm:pr-4 font-medium">Tool / Program</th>
-                <th class="py-3 px-2 sm:px-4 font-medium">Offer</th>
-                <th class="py-3 px-4 font-medium hidden md:table-cell">Tags</th>
-                <th class="py-3 px-4 font-medium hidden sm:table-cell">Access / Verification</th>
-                <th class="py-3 px-2 sm:px-4 font-medium text-right">Saved</th>
-                <th class="py-3 pl-2 sm:pl-4 font-medium text-right">Save</th>
+                <th class="py-3 pr-2 sm:pr-3 font-medium sm:w-[155px] md:w-[145px] lg:w-[210px]">Tool / Program</th>
+                <th class="py-3 px-2 sm:px-3 font-medium">Offer</th>
+                <th class="py-3 px-3 font-medium hidden md:table-cell md:w-[120px] lg:w-[165px]">Tags</th>
+                <th class="py-3 px-3 font-medium hidden sm:table-cell sm:w-[130px] md:w-[120px] lg:w-[165px]">Access / Verification</th>
+                <th class="py-3 px-2 sm:px-3 font-medium text-right sm:w-[95px] md:w-[88px] lg:w-[105px]">Saved</th>
+                <th class="py-3 pl-2 sm:pl-3 font-medium text-right sm:w-[114px] lg:w-[122px]">Save</th>
               </tr>
             </thead>
             <tbody id="offers-table-body" class="max-sm:flex max-sm:flex-col max-sm:gap-3 sm:divide-y sm:divide-zinc-900/10 dark:sm:divide-white/10 hairline-border text-sm">
@@ -531,6 +536,15 @@
               Show all verified offers
             </button>
           </div>
+        </div>
+
+        <!-- Pagination: Load More Control -->
+        <div id="offers-pagination" class="hidden pt-2 flex flex-col items-center gap-2">
+          <button
+            id="load-more-offers-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] surface-card text-xs sm:text-sm font-mono font-semibold text-[#18181b] dark:text-[#f6f5f2] hover:border-[#1fcc68]/60 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors cursor-pointer"
+          ></button>
         </div>
       </section>
 
@@ -22509,6 +22523,8 @@ Do it fast. Make no mistakes.</pre>
     // 6. FILTERABLE OFFERS DIRECTORY & CATEGORY INDEX
     // =========================================================================
     const CATEGORIES = ['All', 'AI', 'Dev Tools', 'Cloud', 'Design', 'Domains', 'Productivity', 'Learn', 'Security'];
+    const PAGE_SIZE = 200;
+    let visibleOfferLimit = PAGE_SIZE;
 
     function populateTagDropdown() {
       const allTags = new Set();
@@ -22545,6 +22561,7 @@ Do it fast. Make no mistakes.</pre>
       container.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedCategory = btn.dataset.category;
+          visibleOfferLimit = PAGE_SIZE;
           renderCategoryTabs();
           renderOffersTable();
         });
@@ -22572,6 +22589,8 @@ Do it fast. Make no mistakes.</pre>
       const emptyState = document.getElementById('empty-directory-state');
       const summaryEl = document.getElementById('directory-summary');
       const resetBtn = document.getElementById('reset-filters-btn');
+      const paginationEl = document.getElementById('offers-pagination');
+      const loadMoreBtn = document.getElementById('load-more-offers-btn');
 
       const hasActiveFilters = state.search !== '' || state.noCardOnly || state.selectedCategory !== 'All' || state.selectedTag !== 'All';
       resetBtn.classList.toggle('hidden', !hasActiveFilters);
@@ -22582,12 +22601,15 @@ Do it fast. Make no mistakes.</pre>
       if (filtered.length === 0) {
         tbody.innerHTML = '';
         emptyState.classList.remove('hidden');
+        if (paginationEl) paginationEl.classList.add('hidden');
         return;
       }
 
       emptyState.classList.add('hidden');
 
-      tbody.innerHTML = filtered.map(offer => {
+      const visibleOffers = filtered.slice(0, visibleOfferLimit);
+
+      tbody.innerHTML = visibleOffers.map(offer => {
         const isBookmarked = isOfferBookmarked(offer.id);
         const accessBadgeClass = offer.noCard
           ? 'text-[#059669] dark:text-[#1fcc68]'
@@ -22595,7 +22617,7 @@ Do it fast. Make no mistakes.</pre>
 
         const tagsHTML = (offer.tags || []).map(tag => `
           <button type="button" data-row-tag="${escapeHTML(tag)}"
-            class="font-mono text-[11px] px-2 py-0.5 rounded-[4px] bg-[#f4f1ea] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#1fcc68]/20 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">
+            class="font-mono text-[11px] px-2 py-0.5 rounded-[4px] bg-[#f4f1ea] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#1fcc68]/20 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors break-words text-left">
             ${escapeHTML(tag)}
           </button>
         `).join('');
@@ -22607,11 +22629,11 @@ Do it fast. Make no mistakes.</pre>
         return `
           <tr data-offer-id="${escapeHTML(offer.id)}" class="group cursor-pointer max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-start max-sm:gap-x-3 max-sm:gap-y-2.5 max-sm:surface-card max-sm:rounded-[10px] max-sm:p-4 sm:table-row hover:bg-black/[0.025] dark:hover:bg-white/[0.025] transition-colors">
             <!-- Col 1: Tool / Program with Original Company Logo -->
-            <td class="max-sm:col-start-1 max-sm:row-start-1 max-sm:min-w-0 max-sm:p-0 sm:py-4 sm:pr-4 sm:align-top">
+            <td class="max-sm:col-start-1 max-sm:row-start-1 max-sm:min-w-0 max-sm:p-0 sm:py-4 sm:pr-3 sm:align-top">
               <div class="flex items-start gap-3 min-w-0">
                 ${renderCompanyLogoHTML(offer, 'w-9 h-9')}
                 <div class="min-w-0">
-                  <div class="font-semibold text-[14.5px] group-hover:text-[#059669] dark:group-hover:text-[#1fcc68] transition-colors flex flex-wrap items-center gap-1.5">
+                  <div class="font-semibold text-[14.5px] group-hover:text-[#059669] dark:group-hover:text-[#1fcc68] transition-colors flex flex-wrap items-center gap-1.5 break-words">
                     <span>${escapeHTML(offer.name)}</span>
                     ${isBookmarked ? '<span class="text-[10px] font-mono px-1.5 py-0.2 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]">Bookmarked</span>' : ''}
                   </div>
@@ -22621,36 +22643,36 @@ Do it fast. Make no mistakes.</pre>
             </td>
 
             <!-- Col 2: Offer -->
-            <td class="max-sm:col-span-2 max-sm:row-start-2 max-sm:p-0 sm:py-4 sm:px-2 md:px-4 sm:align-top sm:max-w-md">
+            <td class="max-sm:col-span-2 max-sm:row-start-2 max-sm:p-0 sm:py-4 sm:px-2 md:px-3 sm:align-top">
               <p class="text-[13.5px] leading-relaxed text-[#18181b]/90 dark:text-[#f6f5f2]/90 break-words">
                 ${escapeHTML(offer.offer)}
               </p>
             </td>
 
             <!-- Col 3: Tags (visible inside mobile card, hidden on sm tablet, column on md+) -->
-            <td class="max-sm:col-span-2 max-sm:row-start-4 max-sm:block max-sm:p-0 sm:hidden md:table-cell sm:py-4 sm:px-4 sm:align-top">
-              <div class="flex flex-wrap gap-1.5 md:max-w-[210px]">
+            <td class="max-sm:col-span-2 max-sm:row-start-4 max-sm:block max-sm:p-0 sm:hidden md:table-cell sm:py-4 sm:px-3 sm:align-top">
+              <div class="flex flex-wrap gap-1.5">
                 ${tagsHTML}
               </div>
             </td>
 
             <!-- Col 4: Access / Verification (visible inside mobile card, column on sm+) -->
-            <td class="max-sm:col-span-2 max-sm:row-start-3 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-1.5 max-sm:p-0 sm:table-cell sm:py-4 sm:px-4 sm:align-top sm:whitespace-nowrap">
+            <td class="max-sm:col-span-2 max-sm:row-start-3 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-1.5 max-sm:p-0 sm:table-cell sm:py-4 sm:px-3 sm:align-top sm:whitespace-normal break-words">
               <span class="sm:hidden font-mono text-[11px] uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Access:</span>
-              <span class="text-xs font-medium ${accessBadgeClass}">
+              <span class="text-xs font-medium leading-snug ${accessBadgeClass}">
                 ${escapeHTML(offer.access)}
               </span>
             </td>
 
             <!-- Col 5: Saved up to (Top-right badge on mobile, column on sm+) -->
-            <td class="max-sm:col-start-2 max-sm:row-start-1 max-sm:justify-self-end max-sm:p-0 sm:py-4 sm:px-2 md:px-4 sm:align-top sm:text-right whitespace-nowrap">
-              <span class="font-mono font-bold text-[14px] tabular-nums max-sm:inline-block max-sm:text-xs max-sm:px-2 max-sm:py-0.5 max-sm:rounded-[4px] max-sm:bg-[#1fcc68]/15 max-sm:text-[#059669] dark:max-sm:text-[#1fcc68]">
+            <td class="max-sm:col-start-2 max-sm:row-start-1 max-sm:justify-self-end max-sm:p-0 sm:py-4 sm:px-2 md:px-3 sm:align-top sm:text-right sm:whitespace-normal break-words">
+              <span class="font-mono font-bold text-[13.5px] leading-snug tabular-nums max-sm:inline-block max-sm:text-xs max-sm:px-2 max-sm:py-0.5 max-sm:rounded-[4px] max-sm:bg-[#1fcc68]/15 max-sm:text-[#059669] dark:max-sm:text-[#1fcc68]">
                 ${escapeHTML(offer.valueLabel)}
               </span>
             </td>
 
             <!-- Col 6: Bookmark Button (Bottom action bar on mobile, column on sm+) -->
-            <td class="max-sm:col-span-2 max-sm:row-start-5 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:pt-2.5 max-sm:mt-0.5 max-sm:border-t max-sm:hairline-border max-sm:p-0 sm:table-cell sm:py-4 sm:pl-2 md:pl-4 sm:align-top sm:text-right whitespace-nowrap">
+            <td class="max-sm:col-span-2 max-sm:row-start-5 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:pt-2.5 max-sm:mt-0.5 max-sm:border-t max-sm:hairline-border max-sm:p-0 sm:table-cell sm:py-4 sm:pl-2 md:pl-3 sm:align-top sm:text-right whitespace-nowrap">
               <span class="sm:hidden text-[11px] font-mono text-[#52525b] dark:text-[#a1a1aa]">View offer &rarr;</span>
               <button
                 type="button"
@@ -22669,6 +22691,16 @@ Do it fast. Make no mistakes.</pre>
         `;
       }).join('');
 
+      if (paginationEl && loadMoreBtn) {
+        if (filtered.length > visibleOfferLimit) {
+          const remaining = filtered.length - visibleOfferLimit;
+          loadMoreBtn.textContent = `Load more (${remaining} remaining)`;
+          paginationEl.classList.remove('hidden');
+        } else {
+          paginationEl.classList.add('hidden');
+        }
+      }
+
       // Attach row click, bookmark toggle & inline tag filter listeners
       tbody.querySelectorAll('tr[data-offer-id]').forEach(row => {
         row.addEventListener('click', (e) => {
@@ -22684,6 +22716,7 @@ Do it fast. Make no mistakes.</pre>
             e.stopPropagation();
             const chosenTag = tagBtn.dataset.rowTag;
             state.selectedTag = chosenTag;
+            visibleOfferLimit = PAGE_SIZE;
             document.getElementById('tag-filter-select').value = chosenTag;
             renderOffersTable();
             showToast(`Filtered by tag: ${chosenTag}`);
@@ -22727,6 +22760,7 @@ Do it fast. Make no mistakes.</pre>
       grid.querySelectorAll('button[data-index-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedCategory = btn.dataset.indexCat;
+          visibleOfferLimit = PAGE_SIZE;
           renderCategoryTabs();
           renderOffersTable();
           document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth' });
@@ -23318,6 +23352,7 @@ Do it fast. Make no mistakes.</pre>
         state.selectedCategory = 'All';
       }
 
+      visibleOfferLimit = PAGE_SIZE;
       renderCategoryTabs();
       renderOffersTable();
       document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth' });
@@ -23388,6 +23423,7 @@ Do it fast. Make no mistakes.</pre>
     document.querySelectorAll('button[data-footer-cat]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.selectedCategory = btn.dataset.footerCat;
+        visibleOfferLimit = PAGE_SIZE;
         renderCategoryTabs();
         renderOffersTable();
         document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth' });
@@ -23398,17 +23434,29 @@ Do it fast. Make no mistakes.</pre>
     const searchInput = document.getElementById('directory-search');
     searchInput.addEventListener('input', (e) => {
       state.search = e.target.value;
+      visibleOfferLimit = PAGE_SIZE;
       renderOffersTable();
     });
 
     document.getElementById('no-card-toggle').addEventListener('change', (e) => {
       state.noCardOnly = e.target.checked;
+      visibleOfferLimit = PAGE_SIZE;
       renderOffersTable();
     });
 
     document.getElementById('tag-filter-select').addEventListener('change', (e) => {
       state.selectedTag = e.target.value;
+      visibleOfferLimit = PAGE_SIZE;
       renderOffersTable();
+    });
+
+    document.getElementById('load-more-offers-btn').addEventListener('click', () => {
+      const prevScrollY = window.scrollY || 0;
+      visibleOfferLimit += PAGE_SIZE;
+      renderOffersTable();
+      if (typeof window.scrollTo === 'function' && window.scrollY !== prevScrollY) {
+        window.scrollTo(window.scrollX || 0, prevScrollY);
+      }
     });
 
     function resetAllFilters() {
@@ -23416,6 +23464,7 @@ Do it fast. Make no mistakes.</pre>
       state.noCardOnly = false;
       state.selectedCategory = 'All';
       state.selectedTag = 'All';
+      visibleOfferLimit = PAGE_SIZE;
       searchInput.value = '';
       document.getElementById('no-card-toggle').checked = false;
       document.getElementById('tag-filter-select').value = 'All';
