@@ -9,13 +9,93 @@ const OFFERS_PATH = path.join(ROOT, "offers.json");
 const html = fs.readFileSync(HTML_PATH, "utf8");
 const rawOffers = JSON.parse(fs.readFileSync(OFFERS_PATH, "utf8"));
 
-const arrayRegex = /((?:const|let|var)\s+OFFERS\s*=\s*)(\[[\s\S]*?\n\s*\])(\s*;)/;
-const match = html.match(arrayRegex);
-if (!match) {
-  throw new Error("Could not locate `const OFFERS = [ ... ];` in index.html");
+function findOffersBlock(source) {
+  const declMatch = /(?:const|let|var)\s+OFFERS\s*=\s*/.exec(source);
+  if (!declMatch) {
+    throw new Error("Could not locate `const OFFERS = [ ... ];` in index.html");
+  }
+  const arrayStart = source.indexOf("[", declMatch.index + declMatch[0].length);
+  if (arrayStart === -1) {
+    throw new Error("Could not locate opening `[` for `OFFERS` in index.html");
+  }
+
+  // Prefer the section boundary right after `OFFERS = [...];` when present so
+  // even a previously corrupted array can be cleanly replaced.
+  const brandCommentIdx = source.indexOf("// AUTHENTIC ORIGINAL BRAND LOGOS", arrayStart);
+  if (brandCommentIdx !== -1) {
+    const semiIdx = source.lastIndexOf("];", brandCommentIdx);
+    if (semiIdx > arrayStart) {
+      return { arrayStart, arrayEnd: semiIdx + 1 };
+    }
+  }
+
+  let depth = 0;
+  let inString = false;
+  let quoteChar = "";
+  let escaped = false;
+
+  for (let i = arrayStart; i < source.length; i++) {
+    const ch = source[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === quoteChar) {
+        inString = false;
+        quoteChar = "";
+      }
+      continue;
+    }
+
+    if (ch === '"' || ch === "'" || ch === "`") {
+      inString = true;
+      quoteChar = ch;
+    } else if (ch === "[") {
+      depth++;
+    } else if (ch === "]") {
+      depth--;
+      if (depth === 0) {
+        return { arrayStart, arrayEnd: i + 1 };
+      }
+    }
+  }
+
+  throw new Error("Could not locate closing `]` for `OFFERS` in index.html");
 }
 
-const existingList = vm.runInNewContext(match[2]);
+function loadExistingOffers(htmlSource, arrayStart, arrayEnd) {
+  try {
+    const parsed = vm.runInNewContext(htmlSource.slice(arrayStart, arrayEnd));
+    if (Array.isArray(parsed)) return parsed;
+  } catch {
+    // Fall through to backup recovery if index.html OFFERS was corrupted
+  }
+  const bakPath = path.join(ROOT, "index.html.bak");
+  if (fs.existsSync(bakPath)) {
+    const bakHtml = fs.readFileSync(bakPath, "utf8");
+    const bakBlock = findOffersBlock(bakHtml);
+    const parsedBak = vm.runInNewContext(bakHtml.slice(bakBlock.arrayStart, bakBlock.arrayEnd));
+    if (Array.isArray(parsedBak)) return parsedBak;
+  }
+  return [];
+}
+
+function safeOfferUrl(url) {
+  const raw = String(url || "").trim();
+  return /^https?:\/\//i.test(raw) ? raw : "#all-offers";
+}
+
+function serializeForInlineScript(data) {
+  return JSON.stringify(data, null, 2)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+const { arrayStart, arrayEnd } = findOffersBlock(html);
+const existingList = loadExistingOffers(html, arrayStart, arrayEnd);
 const existingByName = new Map();
 for (const item of existingList) {
   if (item && item.name) {
@@ -169,7 +249,7 @@ const synced = activeOffers.map((item) => {
   if (existing) {
     return {
       ...existing,
-      url: hasUrl ? rawUrl : existing.url || "#all-offers",
+      url: hasUrl ? rawUrl : safeOfferUrl(existing.url),
       noCard:
         item.payment_card && typeof item.payment_card.required === "boolean"
           ? !item.payment_card.required
@@ -224,8 +304,16 @@ const synced = activeOffers.map((item) => {
   };
 });
 
-const serialized = JSON.stringify(synced, null, 2);
-const updatedHtml = html.replace(arrayRegex, `$1${serialized}$3`);
+const serialized = serializeForInlineScript(synced);
+// Validate generated array literal before splicing into index.html
+const parsedCheck = vm.runInNewContext(serialized);
+if (!Array.isArray(parsedCheck) || parsedCheck.length !== synced.length) {
+  throw new Error("Serialized OFFERS validation failed");
+}
+
+const updatedHtml = (
+  html.slice(0, arrayStart) + serialized + html.slice(arrayEnd)
+).replace(/\r\n/g, "\n");
 fs.writeFileSync(HTML_PATH, updatedHtml, "utf8");
 
 console.log(
