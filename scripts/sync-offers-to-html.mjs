@@ -229,13 +229,27 @@ function buildSteps(item, hasUrl) {
   const proofs = (item.verification_proof || []).join(" or ") || "your student status";
   const step1 = `Prepare verification via ${proofs}.`;
   const step2 = hasUrl
-    ? `Open the official ${item.company} student page and sign in or create an account.`
+    ? item.url_type === "official_site"
+      ? `Open ${item.company}'s official website and follow the student discount or eligibility instructions.`
+      : `Open the official ${item.company} student page and sign in or create an account.`
     : `Visit ${item.company}'s official website and search for their student or education program.`;
   const step3 =
     item.payment_card && item.payment_card.required === false
       ? "Activate the student perk (no payment card required upfront)."
       : "Complete verification and apply the student benefit to your account.";
   return [step1, step2, step3];
+}
+
+function buildCaveat(item, hasUrl) {
+  const caveatParts = [];
+  if (item.caveat) caveatParts.push(String(item.caveat).trim());
+  if (item.payment_card && item.payment_card.billing_note) {
+    caveatParts.push(String(item.payment_card.billing_note).trim());
+  }
+  if (!hasUrl) {
+    caveatParts.push("Direct student landing URL pending verification; check official site.");
+  }
+  return caveatParts.join(" ");
 }
 
 const activeOffers = rawOffers.filter((o) => o && o.status !== "expired");
@@ -247,13 +261,20 @@ const synced = activeOffers.map((item) => {
   const hasUrl = /^https?:\/\//i.test(rawUrl);
 
   if (existing) {
+    const isSyncedEntry = existing.id === (item.id || item.slug);
+    const resolvedUrl = hasUrl ? rawUrl : safeOfferUrl(existing.url);
     return {
       ...existing,
-      url: hasUrl ? rawUrl : safeOfferUrl(existing.url),
+      domain: hasUrl && (isSyncedEntry || existing.url === "#all-offers")
+        ? extractDomain(rawUrl, item.company)
+        : existing.domain,
+      url: resolvedUrl,
       noCard:
         item.payment_card && typeof item.payment_card.required === "boolean"
           ? !item.payment_card.required
-          : existing.noCard
+          : existing.noCard,
+      caveat: isSyncedEntry ? buildCaveat(item, hasUrl) : existing.caveat,
+      steps: isSyncedEntry ? buildSteps(item, hasUrl) : existing.steps
     };
   }
 
@@ -270,15 +291,6 @@ const synced = activeOffers.map((item) => {
   const valueLabel =
     String(item.value_label || "").trim() ||
     (numericValue > 0 ? `$${numericValue}` : String(item.offer_type || "Student Perk"));
-
-  const caveatParts = [];
-  if (item.caveat) caveatParts.push(String(item.caveat).trim());
-  if (item.payment_card && item.payment_card.billing_note) {
-    caveatParts.push(String(item.payment_card.billing_note).trim());
-  }
-  if (!hasUrl) {
-    caveatParts.push("Direct student landing URL pending verification; check official site.");
-  }
 
   return {
     id: item.id || item.slug,
@@ -299,7 +311,7 @@ const synced = activeOffers.map((item) => {
     accent: pickAccent(String(item.company || item.id)),
     monogram: makeMonogram(item.company),
     url: hasUrl ? rawUrl : "#all-offers",
-    caveat: caveatParts.join(" "),
+    caveat: buildCaveat(item, hasUrl),
     steps: buildSteps(item, hasUrl)
   };
 });
