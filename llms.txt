@@ -1,10 +1,11 @@
-# studentdiscount.fyi
+# studentdiscounts.fyi
 
-> Manually audited global directory of verified 2026 student discounts, cloud credits, AI coding tools, domains, and educational software licenses.
+> Manually audited global directory of 565+ verified 2026 student discounts, cloud credits, AI coding tools, domains, and educational software licenses worth $16,000+ combined.
 
 ## Primary Resources
-- [Directory & Interactive Eligibility Quiz](https://studentdiscount.fyi/index.html): Filterable global index of 70 verified student perks across 8 categories (`AI`, `Cloud`, `Dev Tools`, `Design`, `Domains`, `Productivity`, `Learn`, `Security`), with credit-card requirements, auto-renewal caveats, and 3-step claim checklists.
-- [Student Application Agent Protocol](https://studentdiscount.fyi/apply.md): Step-by-step protocol for AI coding agents assisting enrolled students with single-message intake, eligibility filtering, browser pre-fill, and human-in-the-loop verification pauses.
+- [Directory & Interactive Eligibility Quiz](https://studentdiscounts.fyi/): Filterable global index of 565+ verified student perks across 8 categories (`AI`, `Cloud`, `Dev Tools`, `Design`, `Domains`, `Productivity`, `Learn`, `Security`), including 303+ card-free perks, credit-card requirements, auto-renewal caveats, and 3-step claim checklists.
+- [Submit a Verified Student Offer](https://studentdiscounts.fyi/submit): Official submission criteria for adding a verified student program or educational license.
+- [Student Application Agent Protocol](https://studentdiscounts.fyi/apply.md): Step-by-step protocol for AI coding agents assisting enrolled students with single-message intake, eligibility filtering, browser pre-fill, and human-in-the-loop verification pauses.
 
 ## Categories Covered
 - **AI**: GitHub Copilot Student, Claude for Education (campus SSO), Google AI Pro / Plus Student, Perplexity Education Pro, Zed Student Plan, Windsurf Pro for Students, Exa AI Student Grants, Langfuse for Research & Education, Modal for Academics, Qwen / Alibaba Cloud AAEP.

@@ -1,5 +1,27 @@
 User-agent: *
 Allow: /
+Disallow: /index.html.bak
+Disallow: /index.before-mobile-cards.html
+Disallow: /link-audit.json
+Disallow: /scripts/
+
+# AI Answer & Citation Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+Sitemap: https://studentdiscounts.fyi/sitemap.xml
 
 # AI Agent & LLM Discovery
 # See /llms.txt and /apply.md for machine-readable directory and protocol guidance.

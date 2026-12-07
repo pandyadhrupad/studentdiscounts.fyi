@@ -1,0 +1,1514 @@
+{
+  "checked_at": "2026-12-07T04:19:02.357Z",
+  "total_checked": 566,
+  "reachable": 399,
+  "redirect": 95,
+  "bot_blocked": 45,
+  "broken": 19,
+  "missing_url": 8,
+  "flagged_items": [
+    {
+      "id": "tech-1",
+      "company": ".TECH",
+      "url": "https://get.tech/github-student-developer-pack",
+      "final_url": "https://get.tech/github-student-developer-pack",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "acm-digital-library-5",
+      "company": "ACM Digital Library",
+      "url": "https://www.acm.org/membership/student/",
+      "final_url": "https://www.acm.org/membership/student/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "adobe-creative-cloud-pro-8",
+      "company": "Adobe Creative Cloud Pro",
+      "url": "https://www.adobe.com/in/creativecloud/buy/students.html",
+      "final_url": "https://www.adobe.com/in/education/students/creativecloud.html",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.adobe.com/in/education/students/creativecloud.html)"
+    },
+    {
+      "id": "airtable-15",
+      "company": "Airtable",
+      "url": "https://airtable.com/solutions/education",
+      "final_url": "https://www.airtable.com/solutions/education",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.airtable.com/solutions/education)"
+    },
+    {
+      "id": "amc-theatres-26",
+      "company": "AMC Theatres",
+      "url": "https://www.amctheatres.com",
+      "final_url": "https://www.amctheatres.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "amd-ai-developer-program-27",
+      "company": "AMD AI Developer Program",
+      "url": "https://www.amd.com/en/developer/ai-dev-program.html",
+      "final_url": "https://developer.amd.com/ai-developer-program/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://developer.amd.com/ai-developer-program/)"
+    },
+    {
+      "id": "amazon-music-unlimited-23",
+      "company": "Amazon Music Unlimited",
+      "url": "https://www.amazon.com/b?node=15199507011",
+      "final_url": "https://www.amazon.com/b?node=15199507011",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "antares-31",
+      "company": "Antares",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "amtrak-29",
+      "company": "Amtrak",
+      "url": "https://www.amtrak.com",
+      "final_url": "https://www.amtrak.com/home",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.amtrak.com/home)"
+    },
+    {
+      "id": "anydesk-33",
+      "company": "AnyDesk",
+      "url": "https://anydesk.com",
+      "final_url": "https://anydesk.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "apple-education-37",
+      "company": "Apple Education",
+      "url": "https://www.apple.com/in-edu/",
+      "final_url": "https://www.apple.com/in-edu/",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "asana-44",
+      "company": "Asana",
+      "url": "https://asana.com/students",
+      "final_url": "https://asana.com/industry/students",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://asana.com/industry/students)"
+    },
+    {
+      "id": "ansys-30",
+      "company": "Ansys",
+      "url": "https://www.ansys.com/academic/students/ansys-student",
+      "final_url": "https://ansys.synopsys.com/academic/students/ansys-student",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://ansys.synopsys.com/academic/students/ansys-student)"
+    },
+    {
+      "id": "aura-ai-51",
+      "company": "Aura AI",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "asos-45",
+      "company": "ASOS",
+      "url": "https://www.asos.com/students",
+      "final_url": "https://www.asos.com/student-validation",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.asos.com/student-validation)"
+    },
+    {
+      "id": "avid-pro-tools-54",
+      "company": "Avid Pro Tools",
+      "url": "https://www.avid.com/pro-tools/pricing/students",
+      "final_url": "https://www.avid.com/pro-tools/pricing/students",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "audible-50",
+      "company": "Audible",
+      "url": "https://www.audible.com",
+      "final_url": "https://www.audible.in/?ref=Adbl_ip_rdr_from_US&source_code=AUDTM002080318002F&ipRedirectFrom=US&ipRedirectOriginalURL=",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.audible.in/?ref=Adbl_ip_rdr_from_US&source_code=AUDTM002080318002F&ipRedirectFrom=US&ipRedirectOriginalURL=)"
+    },
+    {
+      "id": "b-h-photo-video-60",
+      "company": "B&H Photo Video",
+      "url": "https://www.bhphotovideo.com/find/eduAdvantage.jsp",
+      "final_url": "https://www.bhphotovideo.com/find/eduAdvantage.jsp",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "altair-21",
+      "company": "Altair",
+      "url": "https://web.altair.com/altair-student-edition",
+      "final_url": "https://www.siemens.com/en-us/company/academic-future-workforce/engineering-student-resources/engineering-student-software/altair-student-edition/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.siemens.com/en-us/company/academic-future-workforce/engineering-student-resources/engineering-student-software/altair-student-edition/)"
+    },
+    {
+      "id": "bambu-lab-63",
+      "company": "Bambu Lab",
+      "url": "https://bambulab.com",
+      "final_url": "https://bambulab.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "back-market-62",
+      "company": "Back Market",
+      "url": "https://www.backmarket.com",
+      "final_url": "https://www.backmarket.com/en-us",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.backmarket.com/en-us)"
+    },
+    {
+      "id": "black-sheep-coffee-70",
+      "company": "Black Sheep Coffee",
+      "url": "https://blacksheepcoffee.co.uk/pages/app",
+      "final_url": "https://blacksheepcoffee.co.uk/pages/app",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "blinkist-74",
+      "company": "Blinkist",
+      "url": "https://www.blinkist.com",
+      "final_url": "https://www.blinkist.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "bohrium-77",
+      "company": "Bohrium",
+      "url": "https://www.bohrium.dp.tech",
+      "final_url": "https://www.bohrium.dp.tech",
+      "status": null,
+      "state": "broken",
+      "detail": "fetch failed"
+    },
+    {
+      "id": "blender-73",
+      "company": "Blender",
+      "url": "https://www.blender.org",
+      "final_url": "https://www.blender.org/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "blackfire-72",
+      "company": "Blackfire",
+      "url": "https://blackfire.io",
+      "final_url": "https://www.blackfire.io/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.blackfire.io/)"
+    },
+    {
+      "id": "brain-fm-81",
+      "company": "Brain.fm",
+      "url": "https://www.brain.fm",
+      "final_url": "https://www.brain.fm/",
+      "status": 500,
+      "state": "broken",
+      "detail": "HTTP 500"
+    },
+    {
+      "id": "canva-87",
+      "company": "Canva",
+      "url": "https://www.canva.com/education/",
+      "final_url": "https://www.canva.com/education/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "cavalry-91",
+      "company": "Cavalry",
+      "url": "https://cavalry.studio",
+      "final_url": "https://cavalry.studio/en/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://cavalry.studio/en/)"
+    },
+    {
+      "id": "chess-com-95",
+      "company": "Chess.com",
+      "url": "https://www.chess.com",
+      "final_url": "https://www.chess.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "blackberry-qnx-71",
+      "company": "BlackBerry QNX",
+      "url": "https://www.qnx.com",
+      "final_url": "https://qnx.software/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://qnx.software/en)"
+    },
+    {
+      "id": "cinemark-96",
+      "company": "Cinemark",
+      "url": "https://www.cinemark.com",
+      "final_url": "https://www.cinemark.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "capture-one-88",
+      "company": "Capture One",
+      "url": "https://www.captureone.com",
+      "final_url": "https://www.captureone.com/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.captureone.com/en)"
+    },
+    {
+      "id": "columbia-111",
+      "company": "Columbia+",
+      "url": "https://plus.columbia.edu",
+      "final_url": "https://plus.columbia.edu/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "claude-pro-97",
+      "company": "Claude Pro",
+      "url": "https://www.anthropic.com/education",
+      "final_url": "https://claude.com/solutions/education",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://claude.com/solutions/education)"
+    },
+    {
+      "id": "comptia-certifications-114",
+      "company": "CompTIA Certifications",
+      "url": "https://www.comptia.org",
+      "final_url": "https://www.comptia.org/en-em/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.comptia.org/en-em/)"
+    },
+    {
+      "id": "dashlane-128",
+      "company": "Dashlane",
+      "url": "https://www.dashlane.com",
+      "final_url": "https://www.dashlane.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "datacamp-131",
+      "company": "DataCamp",
+      "url": "https://www.datacamp.com",
+      "final_url": "https://www.datacamp.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "cryptolens-124",
+      "company": "Cryptolens",
+      "url": "https://cryptolens.io",
+      "final_url": "https://devolens.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://devolens.com/)"
+    },
+    {
+      "id": "dell-138",
+      "company": "Dell",
+      "url": "https://www.dell.com",
+      "final_url": "https://www.dell.com/en-in",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.dell.com/en-in)"
+    },
+    {
+      "id": "dion-lounge-bar-143",
+      "company": "Dion Lounge & Bar",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "discord-nitro-144",
+      "company": "Discord Nitro",
+      "url": "https://support.discord.com/hc/en-us/articles/41334348698135-Unidays-x-Discord-Nitro",
+      "final_url": "https://support.discord.com/hc/en-us/articles/41334348698135-Unidays-x-Discord-Nitro",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "distrokid-146",
+      "company": "DistroKid",
+      "url": "https://distrokid.com",
+      "final_url": "https://distrokid.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "disney-145",
+      "company": "Disney+",
+      "url": "https://www.disneyplus.com/student",
+      "final_url": "https://www.hotstar.com/in",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.hotstar.com/in)"
+    },
+    {
+      "id": "doordash-149",
+      "company": "DoorDash",
+      "url": "https://www.doordash.com",
+      "final_url": "https://www.doordash.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "emirates-158",
+      "company": "Emirates",
+      "url": "https://www.emirates.com",
+      "final_url": "https://www.emirates.com/in/english/",
+      "status": 503,
+      "state": "broken",
+      "detail": "HTTP 503"
+    },
+    {
+      "id": "envato-elements-160",
+      "company": "Envato Elements",
+      "url": "https://www.envato.com",
+      "final_url": "https://elements.envato.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://elements.envato.com/)"
+    },
+    {
+      "id": "everyplate-164",
+      "company": "EveryPlate",
+      "url": "https://www.everyplate.com",
+      "final_url": "https://www.everyplate.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "fender-168",
+      "company": "Fender",
+      "url": "https://www.fender.com",
+      "final_url": "https://www.fender.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "firecrawl-171",
+      "company": "Firecrawl",
+      "url": "https://firecrawl.dev",
+      "final_url": "https://www.firecrawl.dev/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.firecrawl.dev/)"
+    },
+    {
+      "id": "focusee-179",
+      "company": "FocuSee",
+      "url": "https://imobie.com",
+      "final_url": "https://www.imobie.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.imobie.com/)"
+    },
+    {
+      "id": "framer-181",
+      "company": "Framer",
+      "url": "https://framer.com",
+      "final_url": "https://www.framer.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.framer.com/)"
+    },
+    {
+      "id": "genecards-189",
+      "company": "GeneCards",
+      "url": "https://www.genecards.org",
+      "final_url": "https://www.genecards.org/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "fujifilm-186",
+      "company": "FUJIFILM",
+      "url": "https://fujifilm-x.com",
+      "final_url": "https://www.fujifilm-x.com/en-in/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.fujifilm-x.com/en-in/)"
+    },
+    {
+      "id": "flux-178",
+      "company": "Flux",
+      "url": "https://www.flux.ai",
+      "final_url": "https://www.flux.ai/p",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.flux.ai/p)"
+    },
+    {
+      "id": "github-campus-experts-192",
+      "company": "GitHub Campus Experts",
+      "url": "https://education.github.com/",
+      "final_url": "https://github.com/education",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://github.com/education)"
+    },
+    {
+      "id": "github-community-exchange-195",
+      "company": "GitHub Community Exchange",
+      "url": "https://education.github.com/",
+      "final_url": "https://github.com/education",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://github.com/education)"
+    },
+    {
+      "id": "github-certification-193",
+      "company": "GitHub Certification",
+      "url": "https://education.github.com/",
+      "final_url": "https://github.com/education",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://github.com/education)"
+    },
+    {
+      "id": "github-codespaces-194",
+      "company": "GitHub Codespaces",
+      "url": "https://education.github.com/",
+      "final_url": "https://github.com/education",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://github.com/education)"
+    },
+    {
+      "id": "glasp-203",
+      "company": "Glasp",
+      "url": "https://glasp.co",
+      "final_url": "https://glasp.co/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "gitpod-202",
+      "company": "Gitpod",
+      "url": "https://www.gitpod.io",
+      "final_url": "https://ona.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://ona.com/)"
+    },
+    {
+      "id": "google-ai-plus-208",
+      "company": "Google AI Plus",
+      "url": "https://one.google.com",
+      "final_url": "https://one.google.com/about/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://one.google.com/about/)"
+    },
+    {
+      "id": "frontend-masters-185",
+      "company": "Frontend Masters",
+      "url": "https://frontendmasters.com",
+      "final_url": "https://master.dev/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://master.dev/)"
+    },
+    {
+      "id": "glm-coding-plan-204",
+      "company": "GLM Coding Plan",
+      "url": "https://z.ai",
+      "final_url": "https://chat.z.ai/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://chat.z.ai/)"
+    },
+    {
+      "id": "google-ai-plus-x-internshala-209",
+      "company": "Google AI Plus x Internshala",
+      "url": "https://one.google.com",
+      "final_url": "https://one.google.com/about/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://one.google.com/about/)"
+    },
+    {
+      "id": "grab-216",
+      "company": "Grab",
+      "url": "https://www.grab.com",
+      "final_url": "https://www.grab.com/sg/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.grab.com/sg/)"
+    },
+    {
+      "id": "google-ai-pro-yt-bundle-211",
+      "company": "Google AI Pro + YT bundle",
+      "url": "https://one.google.com",
+      "final_url": "https://one.google.com/about/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://one.google.com/about/)"
+    },
+    {
+      "id": "h-m-220",
+      "company": "H&M",
+      "url": "https://www2.hm.com",
+      "final_url": "https://www2.hm.com/en_in/index.html",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www2.hm.com/en_in/index.html)"
+    },
+    {
+      "id": "harkins-theatres-224",
+      "company": "Harkins Theatres",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "hackerrank-222",
+      "company": "HackerRank",
+      "url": "https://www.hackerrank.com",
+      "final_url": "https://www.hackerrank.com/",
+      "status": 500,
+      "state": "broken",
+      "detail": "HTTP 500"
+    },
+    {
+      "id": "hardy-s-world-223",
+      "company": "Hardy's World",
+      "url": "https://hardysworld.com",
+      "final_url": "https://www.hardysworld.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.hardysworld.com/)"
+    },
+    {
+      "id": "honeybadger-233",
+      "company": "Honeybadger",
+      "url": "https://www.honeybadger.io/for/students/",
+      "final_url": "https://www.honeybadger.io/for/students/",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "hulu-236",
+      "company": "Hulu",
+      "url": "https://www.hulu.com/student",
+      "final_url": "https://www.hotstar.com/in",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.hotstar.com/in)"
+    },
+    {
+      "id": "ibm-cloud-240",
+      "company": "IBM Cloud",
+      "url": "https://www.ibm.com",
+      "final_url": "https://www.ibm.com/in-*",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "icons8-243",
+      "company": "Icons8",
+      "url": "https://icons8.com",
+      "final_url": "https://icons8.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "iconscout-244",
+      "company": "IconScout",
+      "url": "https://iconscout.com/github-students",
+      "final_url": "https://iconscout.com/github-students",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "jetbrains-259",
+      "company": "JetBrains",
+      "url": "https://www.jetbrains.com/student/",
+      "final_url": "https://www.jetbrains.com/academy/student-pack/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.jetbrains.com/academy/student-pack/)"
+    },
+    {
+      "id": "j-crew-256",
+      "company": "J.Crew",
+      "url": "https://www.jcrew.com",
+      "final_url": "https://www.jcrew.com/in/?",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.jcrew.com/in/?)"
+    },
+    {
+      "id": "interface-craft-252",
+      "company": "Interface Craft",
+      "url": "https://interfacecraft.dev",
+      "final_url": "https://www.interfacecraft.dev/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.interfacecraft.dev/)"
+    },
+    {
+      "id": "julius-ai-266",
+      "company": "Julius AI",
+      "url": "https://julius.ai",
+      "final_url": "https://julius.ai/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "kaggle-268",
+      "company": "Kaggle",
+      "url": "https://www.kaggle.com",
+      "final_url": "https://www.kaggle.com/",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "judydoll-265",
+      "company": "Judydoll",
+      "url": "https://www.judydoll.com",
+      "final_url": "https://judydoll.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://judydoll.com/)"
+    },
+    {
+      "id": "lambdatest-277",
+      "company": "LambdaTest",
+      "url": "https://www.lambdatest.com",
+      "final_url": "https://www.testmuai.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.testmuai.com/)"
+    },
+    {
+      "id": "kickresume-272",
+      "company": "Kickresume",
+      "url": "https://www.kickresume.com",
+      "final_url": "https://www.kickresume.com/en/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.kickresume.com/en/)"
+    },
+    {
+      "id": "leetcode-explore-280",
+      "company": "LeetCode Explore",
+      "url": "https://leetcode.com",
+      "final_url": "https://leetcode.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "levi-s-282",
+      "company": "Levi's",
+      "url": "https://www.levi.com",
+      "final_url": "https://www.levi.com/global",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.levi.com/global)"
+    },
+    {
+      "id": "logitech-294",
+      "company": "Logitech",
+      "url": "https://www.logitech.com",
+      "final_url": "https://www.logitech.com/en-in",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.logitech.com/en-in)"
+    },
+    {
+      "id": "logitech-g-295",
+      "company": "Logitech G",
+      "url": "https://www.logitechg.com",
+      "final_url": "https://www.logitechg.com/en-in",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.logitechg.com/en-in)"
+    },
+    {
+      "id": "luminar-neo-299",
+      "company": "Luminar Neo",
+      "url": "https://skylum.com",
+      "final_url": "https://skylum.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "localstack-292",
+      "company": "LocalStack",
+      "url": "https://localstack.cloud",
+      "final_url": "https://www.localstack.cloud/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.localstack.cloud/)"
+    },
+    {
+      "id": "matlab-simulink-310",
+      "company": "MATLAB & Simulink",
+      "url": "https://www.mathworks.com/academia/student_version.html",
+      "final_url": "https://www.mathworks.com/products/matlab/student.html",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.mathworks.com/products/matlab/student.html)"
+    },
+    {
+      "id": "microcineplex-318",
+      "company": "MicroCineplex",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "maxon-one-311",
+      "company": "Maxon One",
+      "url": "https://www.maxon.net",
+      "final_url": "https://www.maxon.net/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.maxon.net/en)"
+    },
+    {
+      "id": "microsoft-365-education-320",
+      "company": "Microsoft 365 Education",
+      "url": "https://www.microsoft.com/education/products/microsoft-365-education",
+      "final_url": "https://www.microsoft.com/en-in/education/products/microsoft-365-education",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "microsoft-365-personal-321",
+      "company": "Microsoft 365 Personal",
+      "url": "https://www.microsoft.com/microsoft-365",
+      "final_url": "https://www.microsoft.com/en-in/microsoft-365",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.microsoft.com/en-in/microsoft-365)"
+    },
+    {
+      "id": "microsoft-azure-for-teens-322",
+      "company": "Microsoft Azure for Teens",
+      "url": "https://azure.microsoft.com/free/students/",
+      "final_url": "https://azure.microsoft.com/en-us/free/students/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://azure.microsoft.com/en-us/free/students/)"
+    },
+    {
+      "id": "microsoft-azure-students-323",
+      "company": "Microsoft Azure Students",
+      "url": "https://azure.microsoft.com/free/students/",
+      "final_url": "https://azure.microsoft.com/en-us/free/students/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://azure.microsoft.com/en-us/free/students/)"
+    },
+    {
+      "id": "meta-blueprint-317",
+      "company": "Meta Blueprint",
+      "url": "https://www.facebookblueprint.com",
+      "final_url": "https://www.facebookblueprint.com/student/catalog",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.facebookblueprint.com/student/catalog)"
+    },
+    {
+      "id": "minecraft-education-327",
+      "company": "Minecraft Education",
+      "url": "https://education.minecraft.net",
+      "final_url": "https://education.minecraft.net/en-us",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://education.minecraft.net/en-us)"
+    },
+    {
+      "id": "morgen-339",
+      "company": "Morgen",
+      "url": "https://morgen.so",
+      "final_url": "https://www.morgen.so/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.morgen.so/)"
+    },
+    {
+      "id": "motra-340",
+      "company": "Motra",
+      "url": "https://motra.com",
+      "final_url": "https://www.motra.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.motra.com/)"
+    },
+    {
+      "id": "gname-206",
+      "company": "Gname",
+      "url": "https://www.gname.com",
+      "final_url": "https://www.gname.com",
+      "status": null,
+      "state": "broken",
+      "detail": "This operation was aborted"
+    },
+    {
+      "id": "mubi-341",
+      "company": "MUBI",
+      "url": "https://mubi.com/student",
+      "final_url": "https://mubi.com/en/in/student",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://mubi.com/en/in/student)"
+    },
+    {
+      "id": "national-express-347",
+      "company": "National Express",
+      "url": "https://www.nationalexpress.com",
+      "final_url": "https://www.nationalexpress.com/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.nationalexpress.com/en)"
+    },
+    {
+      "id": "navicat-348",
+      "company": "Navicat",
+      "url": "https://www.navicat.com/en/sponsorship/education",
+      "final_url": "https://www.navicat.com/en/sponsorship/education",
+      "status": null,
+      "state": "broken",
+      "detail": "fetch failed"
+    },
+    {
+      "id": "newegg-354",
+      "company": "Newegg",
+      "url": "https://www.newegg.com",
+      "final_url": "https://www.newegg.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "nordvpn-357",
+      "company": "NordVPN",
+      "url": "https://nordvpn.com",
+      "final_url": "https://nordvpn.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "nvidia-dli-364",
+      "company": "NVIDIA DLI",
+      "url": "https://www.nvidia.com",
+      "final_url": "https://www.nvidia.com/en-in/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.nvidia.com/en-in/)"
+    },
+    {
+      "id": "nike-356",
+      "company": "Nike",
+      "url": "https://www.nike.com",
+      "final_url": "https://www.nike.in/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.nike.in/)"
+    },
+    {
+      "id": "notta-363",
+      "company": "Notta",
+      "url": "https://www.notta.ai",
+      "final_url": "https://www.notta.ai/en/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.notta.ai/en/)"
+    },
+    {
+      "id": "opencv-university-371",
+      "company": "OpenCV University",
+      "url": "https://opencv.org/university/",
+      "final_url": "https://opencv.org/university/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "netflix-351",
+      "company": "Netflix",
+      "url": "https://www.netflix.com",
+      "final_url": "https://www.netflix.com/in/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.netflix.com/in/)"
+    },
+    {
+      "id": "nfl-sunday-ticket-355",
+      "company": "NFL Sunday Ticket",
+      "url": "https://tv.youtube.com",
+      "final_url": "https://tv.youtube.com/welcome/?utm_servlet=prod&rd_rsn=lo",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://tv.youtube.com/welcome/?utm_servlet=prod&rd_rsn=lo)"
+    },
+    {
+      "id": "paramount-384",
+      "company": "Paramount+",
+      "url": "https://www.paramountplus.com",
+      "final_url": "https://www.paramountplus.com/intl/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.paramountplus.com/intl/)"
+    },
+    {
+      "id": "peacock-387",
+      "company": "Peacock",
+      "url": "https://www.peacocktv.com/student",
+      "final_url": "https://www.peacocktv.com/unavailable",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.peacocktv.com/unavailable)"
+    },
+    {
+      "id": "planet-labs-391",
+      "company": "Planet Labs",
+      "url": "https://www.planet.com/markets/education-and-research/",
+      "final_url": "https://www.planet.com/industries/education-and-research/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.planet.com/industries/education-and-research/)"
+    },
+    {
+      "id": "poeditor-393",
+      "company": "POEditor",
+      "url": "https://poeditor.com/github-education",
+      "final_url": "https://poeditor.com/github-education",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "pandora-381",
+      "company": "Pandora",
+      "url": "https://www.pandora.com",
+      "final_url": "https://www.pandora.com/restricted",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.pandora.com/restricted)"
+    },
+    {
+      "id": "promeai-401",
+      "company": "PromeAI",
+      "url": "https://www.promeai.pro",
+      "final_url": "https://www.promeai.pro/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "puma-406",
+      "company": "PUMA",
+      "url": "https://www.puma.com/",
+      "final_url": "https://in.puma.com/in/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://in.puma.com/in/en)"
+    },
+    {
+      "id": "prezi-399",
+      "company": "Prezi",
+      "url": "https://prezi.com",
+      "final_url": "https://prezi.com/",
+      "status": 406,
+      "state": "broken",
+      "detail": "HTTP 406"
+    },
+    {
+      "id": "quillbot-410",
+      "company": "QuillBot",
+      "url": "https://quillbot.com",
+      "final_url": "https://quillbot.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "puregym-407",
+      "company": "PureGym",
+      "url": "https://www.puregym.com/landing-pages/student-gym-membership/",
+      "final_url": "https://www.puregym.com/landing-pages/student-gym-membership/",
+      "status": 404,
+      "state": "broken",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "ready-bd-420",
+      "company": "Ready.bd",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "ptc-creo-405",
+      "company": "PTC Creo",
+      "url": "https://www.ptc.com",
+      "final_url": "https://www.ptc.com/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.ptc.com/en)"
+    },
+    {
+      "id": "red-hat-academy-422",
+      "company": "Red Hat Academy",
+      "url": "https://www.redhat.com",
+      "final_url": "https://www.redhat.com/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.redhat.com/en)"
+    },
+    {
+      "id": "regal-cinemas-424",
+      "company": "Regal Cinemas",
+      "url": "https://www.regmovies.com",
+      "final_url": "https://www.regmovies.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "researchgate-427",
+      "company": "ResearchGate",
+      "url": "https://www.researchgate.net",
+      "final_url": "https://www.researchgate.net/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "reve-429",
+      "company": "Reve",
+      "url": "https://reve.com",
+      "final_url": "https://app.reve.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://app.reve.com/)"
+    },
+    {
+      "id": "ryanair-436",
+      "company": "Ryanair",
+      "url": "https://www.ryanair.com",
+      "final_url": "https://www.ryanair.com/ie/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.ryanair.com/ie/en)"
+    },
+    {
+      "id": "runway-435",
+      "company": "Runway",
+      "url": "https://runwayml.com",
+      "final_url": "https://runway.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://runway.com/)"
+    },
+    {
+      "id": "samsung-438",
+      "company": "Samsung",
+      "url": "https://www.samsung.com",
+      "final_url": "https://www.samsung.com/in/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.samsung.com/in/)"
+    },
+    {
+      "id": "slidecoach-461",
+      "company": "SlideCoach",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "skillshare-459",
+      "company": "Skillshare",
+      "url": "https://www.skillshare.com",
+      "final_url": "https://www.skillshare.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "simpleanalytics-454",
+      "company": "SimpleAnalytics",
+      "url": "https://simpleanalytics.com",
+      "final_url": "https://www.simpleanalytics.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.simpleanalytics.com/)"
+    },
+    {
+      "id": "siteground-456",
+      "company": "SiteGround",
+      "url": "https://www.siteground.com",
+      "final_url": "https://www.siteground.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "solid-edge-464",
+      "company": "Solid Edge",
+      "url": "https://www.siemens.com",
+      "final_url": "https://www.siemens.com/en-us/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.siemens.com/en-us/)"
+    },
+    {
+      "id": "sentry-448",
+      "company": "Sentry",
+      "url": "https://sentry.io",
+      "final_url": "https://sentry.io/welcome/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://sentry.io/welcome/)"
+    },
+    {
+      "id": "spaceship-467",
+      "company": "Spaceship",
+      "url": "https://www.spaceship.com",
+      "final_url": "https://www.spaceship.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "spicejet-468",
+      "company": "SpiceJet",
+      "url": "https://www.spicejet.com",
+      "final_url": "https://www.spicejet.com",
+      "status": null,
+      "state": "broken",
+      "detail": "fetch failed"
+    },
+    {
+      "id": "slack-460",
+      "company": "Slack",
+      "url": "https://slack.com",
+      "final_url": "https://slack.com/intl/en-in/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://slack.com/intl/en-in/)"
+    },
+    {
+      "id": "spotify-premium-student-469",
+      "company": "Spotify Premium Student",
+      "url": "https://www.spotify.com",
+      "final_url": "https://open.spotify.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://open.spotify.com/)"
+    },
+    {
+      "id": "semaphore-446",
+      "company": "Semaphore",
+      "url": "https://semaphoreci.com",
+      "final_url": "https://semaphore.io/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://semaphore.io/)"
+    },
+    {
+      "id": "styleci-480",
+      "company": "StyleCI",
+      "url": "https://styleci.io",
+      "final_url": "https://styleci.io/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "sunsama-481",
+      "company": "Sunsama",
+      "url": "https://sunsama.com",
+      "final_url": "https://www.sunsama.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.sunsama.com/)"
+    },
+    {
+      "id": "tabula-490",
+      "company": "Tabula",
+      "url": "https://tabula.io",
+      "final_url": "https://tabula.io",
+      "status": null,
+      "state": "broken",
+      "detail": "fetch failed"
+    },
+    {
+      "id": "stripe-477",
+      "company": "Stripe",
+      "url": "https://stripe.com",
+      "final_url": "https://stripe.com/in",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://stripe.com/in)"
+    },
+    {
+      "id": "tavily-493",
+      "company": "Tavily",
+      "url": "https://tavily.com",
+      "final_url": "https://www.tavily.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.tavily.com/)"
+    },
+    {
+      "id": "the-economist-498",
+      "company": "The Economist",
+      "url": "https://www.economist.com",
+      "final_url": "https://www.economist.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "tidal-507",
+      "company": "Tidal",
+      "url": "https://tidal.com",
+      "final_url": "https://tidal.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "the-north-face-501",
+      "company": "The North Face",
+      "url": "https://www.thenorthface.com",
+      "final_url": "https://www.thenorthface.com/en-us",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.thenorthface.com/en-us)"
+    },
+    {
+      "id": "thesisai-504",
+      "company": "ThesisAI",
+      "url": "https://thesisai.io",
+      "final_url": "https://www.thesisai.io/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.thesisai.io/)"
+    },
+    {
+      "id": "tinyfish-509",
+      "company": "TinyFish",
+      "url": "https://tinyfish.ai",
+      "final_url": "https://www.tinyfish.ai/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.tinyfish.ai/)"
+    },
+    {
+      "id": "tokenrouter-511",
+      "company": "TokenRouter",
+      "url": "https://tokenrouter.io",
+      "final_url": "https://tokenrouter.io/",
+      "status": 429,
+      "state": "bot_blocked",
+      "detail": "HTTP 429 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "udemy-520",
+      "company": "Udemy",
+      "url": "https://www.udemy.com",
+      "final_url": "https://www.udemy.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "think-cell-505",
+      "company": "think-cell",
+      "url": "https://www.think-cell.com",
+      "final_url": "https://www.thinkcell.com/en",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.thinkcell.com/en)"
+    },
+    {
+      "id": "unreal-engine-525",
+      "company": "Unreal Engine",
+      "url": "https://www.unrealengine.com",
+      "final_url": "https://www.unrealengine.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "typeless-518",
+      "company": "Typeless",
+      "url": "https://typeless.com",
+      "final_url": "https://www.typeless.com/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.typeless.com/)"
+    },
+    {
+      "id": "undermind-523",
+      "company": "Undermind",
+      "url": "https://undermind.ai",
+      "final_url": "https://www.undermind.ai/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.undermind.ai/)"
+    },
+    {
+      "id": "voxi-534",
+      "company": "VOXI",
+      "url": "https://www.voxi.co.uk",
+      "final_url": "https://www.voxi.co.uk/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "uber-one-student-519",
+      "company": "Uber One Student",
+      "url": "https://www.uber.com",
+      "final_url": "https://www.uber.com/in/en/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.uber.com/in/en/)"
+    },
+    {
+      "id": "tower-512",
+      "company": "Tower",
+      "url": "https://www.git-tower.com/students",
+      "final_url": "https://www.git-tower.com/education",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://www.git-tower.com/education)"
+    },
+    {
+      "id": "wispr-flow-542",
+      "company": "Wispr Flow",
+      "url": "https://www.wisprflow.ai/",
+      "final_url": "https://wisprflow.ai/",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://wisprflow.ai/)"
+    },
+    {
+      "id": "weights-biases-540",
+      "company": "Weights & Biases",
+      "url": "https://wandb.ai",
+      "final_url": "https://forge.coreweave.com/wandb",
+      "status": 200,
+      "state": "redirect",
+      "detail": "HTTP 200 (redirected to https://forge.coreweave.com/wandb)"
+    },
+    {
+      "id": "zen-mode-for-macos-561",
+      "company": "Zen Mode for macOS",
+      "url": "",
+      "final_url": "",
+      "status": null,
+      "state": "missing_url",
+      "detail": "No URL field populated"
+    },
+    {
+      "id": "zipcar-564",
+      "company": "Zipcar",
+      "url": "https://www.zipcar.com",
+      "final_url": "https://www.zipcar.com/",
+      "status": 403,
+      "state": "bot_blocked",
+      "detail": "HTTP 403 (bot/WAF protection — verify manually in browser)"
+    },
+    {
+      "id": "shein-452",
+      "company": "SHEIN",
+      "url": "https://www.shein.com",
+      "final_url": "https://www.shein.com",
+      "status": null,
+      "state": "broken",
+      "detail": "fetch failed"
+    }
+  ]
+}
