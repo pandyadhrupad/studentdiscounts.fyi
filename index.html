@@ -461,7 +461,7 @@
       100% { transform: scale(1); }
     }
     .animate-bucket-spring {
-      animation: bucketSpring 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: bucketSpring 0.44s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes bucketCardIn {
@@ -501,7 +501,7 @@
   <div class="relative z-10 min-h-screen flex flex-col">
 
     <!-- 1. VERIFIED STAMP HEADER (Scrolls naturally with page) -->
-    <header class="relative z-40 backdrop-blur-md bg-[#fcfaf6]/85 dark:bg-[#07090c]/85 border-b hairline-border">
+    <header class="relative z-40 bg-[#fcfaf6]/85 dark:bg-[#07090c]/85 border-b hairline-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <!-- Brand Lockup -->
         <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
@@ -625,7 +625,7 @@
       <section id="all-offers" aria-labelledby="directory-heading" class="scroll-mt-24 space-y-5">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="directory-heading" class="text-xl sm:text-2xl font-bold tracking-tight">All Student Discounts &amp; Developer Credits</h2>
-          <span class="font-mono text-xs text-[#52525b] dark:text-[#a1a1aa]">.edu &middot; SheerID &middot; UNiDAYS &middot; GitHub Pack</span>
+          <span class="font-mono text-xs text-[#52525b] dark:text-[#a1a1aa]">.edu / SheerID / UNiDAYS / GitHub Pack</span>
         </div>
         <div class="flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-3">
@@ -688,11 +688,11 @@
               565 verified student offers across 8 global categories.
             </p>
             <span class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">
-              Click any row to inspect &amp; claim &middot; Click any tag to filter
+              Click any row to inspect &amp; claim / Click any tag to filter
             </span>
           </div>
           <p id="directory-notice" class="text-xs font-mono text-[#52525b] dark:text-[#a1a1aa] leading-relaxed">
-            565 offers &amp; growing &middot; Some links are still being updated &mdash; found an anomaly or new offer? <a href="https://x.com/isthisdhrupad" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-zinc-400 dark:decoration-zinc-600 text-[#18181b] dark:text-[#f6f5f2] hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Send it on X &nearr;</a>
+            565 offers &amp; growing / Some links are still being updated &mdash; found an anomaly or new offer? <a href="https://x.com/isthisdhrupad" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-zinc-400 dark:decoration-zinc-600 text-[#18181b] dark:text-[#f6f5f2] hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Send it on X &nearr;</a>
           </p>
         </div>
 
@@ -910,7 +910,7 @@
           <!-- Right: Live Qualification Receipt Card -->
           <aside class="lg:col-span-4 surface-card rounded-[12px] p-5 space-y-4 font-mono">
             <div class="flex items-center justify-between pb-3 border-b hairline-border">
-              <span class="text-xs uppercase tracking-wider font-semibold">Qualification Receipt</span>
+              <span class="text-xs font-semibold">Qualification Receipt</span>
               <span class="text-[11px] px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]">LIVE</span>
             </div>
 
@@ -1066,7 +1066,7 @@ Do it fast. Make no mistakes.</pre>
     </main>
 
     <!-- 8. CREATIVE "CAMPUS LEDGER" FOOTER -->
-    <footer class="border-t hairline-border bg-[#fcfaf6]/90 dark:bg-[#07090c]/90 backdrop-blur-sm">
+    <footer class="border-t hairline-border bg-[#fcfaf6]/90 dark:bg-[#07090c]/90">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
 
 
@@ -1094,7 +1094,7 @@ Do it fast. Make no mistakes.</pre>
           </div>
 
           <div class="md:col-span-2 space-y-2.5 text-sm">
-            <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Directory</div>
+            <div class="font-mono text-xs text-[#52525b] dark:text-[#a1a1aa]">Directory</div>
             <ul class="space-y-2">
               <li><a href="#all-offers" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">All Offers</a></li>
               <li><a href="#eligibility" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Eligibility Pass</a></li>
@@ -1104,7 +1104,7 @@ Do it fast. Make no mistakes.</pre>
           </div>
 
           <div class="md:col-span-3 space-y-2.5 text-sm">
-            <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Top Categories</div>
+            <div class="font-mono text-xs text-[#52525b] dark:text-[#a1a1aa]">Top Categories</div>
             <ul class="space-y-2">
               <li><a href="/?category=AI#all-offers" data-footer-cat="AI" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">AI &amp; Coding Assistants</a></li>
               <li><a href="/?category=Cloud#all-offers" data-footer-cat="Cloud" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Cloud &amp; Hosting Credits</a></li>
@@ -1116,7 +1116,7 @@ Do it fast. Make no mistakes.</pre>
           </div>
 
           <div class="md:col-span-2 space-y-2.5 text-sm">
-            <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Ledger</div>
+            <div class="font-mono text-xs text-[#52525b] dark:text-[#a1a1aa]">Ledger</div>
             <ul class="space-y-2">
               <li><a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20inquiry%20-%20studentdiscounts.fyi" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Sponsor</a></li>
               <li><a href="/submit" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Submit Your Offer</a></li>
@@ -1127,7 +1127,7 @@ Do it fast. Make no mistakes.</pre>
 
         <!-- Bottom Audit & Back to Top Strip -->
         <div class="pt-6 border-t hairline-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#52525b] dark:text-[#a1a1aa]">
-          <div>Audited globally &middot; Inspired by <a href="https://startupcredits.fyi/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">startupcredits.fyi</a></div>
+          <div>Audited globally / Inspired by <a href="https://startupcredits.fyi/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">startupcredits.fyi</a></div>
           <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
             class="inline-flex items-center gap-1 hover:text-[#18181b] dark:hover:text-[#f6f5f2] transition-colors">
             Back to top <span aria-hidden="true">&uarr;</span>
@@ -1138,7 +1138,7 @@ Do it fast. Make no mistakes.</pre>
   </div>
 
   <!-- OFFER INSPECTION DRAWER / MODAL -->
-  <div id="offer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-offer-title">
+  <div id="offer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50" role="dialog" aria-modal="true" aria-labelledby="modal-offer-title">
     <div class="surface-card rounded-[12px] max-w-lg w-full p-6 space-y-5 shadow-2xl relative animate-fadeIn">
       <div class="flex items-start justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -1168,7 +1168,7 @@ Do it fast. Make no mistakes.</pre>
 
       <!-- Step-by-step Claim Instructions -->
       <div class="space-y-2">
-        <div class="font-mono text-xs uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Claim Checklist</div>
+        <div class="font-mono text-xs text-[#52525b] dark:text-[#a1a1aa]">Claim Checklist</div>
         <ol id="modal-offer-steps" class="list-decimal list-inside space-y-1.5 text-sm text-[#52525b] dark:text-[#a1a1aa]"></ol>
       </div>
 
@@ -1186,7 +1186,7 @@ Do it fast. Make no mistakes.</pre>
   </div>
 
   <!-- SPONSOR / SUBMIT INFO MODAL -->
-  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
     <div class="surface-card rounded-[12px] max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="info-modal-title" class="text-lg font-bold tracking-tight">Sponsor a Spot</h3>
@@ -4271,7 +4271,7 @@ Do it fast. Make no mistakes.</pre>
     "caveat": "Managed directly inside the Caido Dashboard using a valid institutional email address—not bundled via GitHub Pack.",
     "steps": [
       "Sign up at dashboard.caido.io using your school email address.",
-      "Navigate to Settings → Education and submit your study details.",
+      "Navigate to Settings > Education and submit your study details.",
       "Confirm the email OTP to unlock the free Caido Education tier."
     ]
   },
@@ -14636,7 +14636,7 @@ Do it fast. Make no mistakes.</pre>
     "caveat": "Must use an accredited higher-education email address as your primary Notion account email.",
     "steps": [
       "Sign up or change your Notion account email to your university email.",
-      "Go to Settings & Members → Plans and click \"Get free education plan\".",
+      "Go to Settings & Members > Plans and click \"Get free education plan\".",
       "Enjoy unlimited personal workspace blocks immediately."
     ]
   },
@@ -15166,7 +15166,7 @@ Do it fast. Make no mistakes.</pre>
     "caveat": "Requires an accredited nonprofit school .edu email; check back-to-school windows for occasional 50% seasonal promos.",
     "steps": [
       "Sign up for Otter Basic using your .edu email address.",
-      "Open Account Settings → Plan → Upgrade plan.",
+      "Open Account Settings > Plan > Upgrade plan.",
       "Select the Student & Teacher Discount link to verify and check out."
     ]
   },
@@ -22818,7 +22818,7 @@ Do it fast. Make no mistakes.</pre>
             <span class="font-sans font-extrabold text-4xl sm:text-5xl md:text-[64px] tracking-tight text-[#18181b] dark:text-[#f6f5f2]">
               ${item.label}
             </span>
-            <span class="text-3xl sm:text-4xl text-zinc-300 dark:text-zinc-700 font-light pl-4">&middot;</span>
+            <span class="text-3xl sm:text-4xl text-zinc-300 dark:text-zinc-700 font-light pl-4"> / </span>
           </div>
         `).join('');
       }
@@ -22966,7 +22966,7 @@ Do it fast. Make no mistakes.</pre>
 
             <!-- Col 4: Access / Verification (visible inside mobile card, column on sm+) -->
             <td class="max-sm:col-span-2 max-sm:row-start-3 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-1.5 max-sm:p-0 sm:table-cell sm:py-4 sm:px-3 sm:align-top sm:whitespace-normal break-words">
-              <span class="sm:hidden font-mono text-[11px] uppercase tracking-wider text-[#52525b] dark:text-[#a1a1aa]">Access:</span>
+              <span class="sm:hidden font-mono text-[11px] text-[#52525b] dark:text-[#a1a1aa]">Access:</span>
               <span class="text-xs font-medium leading-snug ${accessBadgeClass}">
                 ${escapeHTML(offer.access)}
               </span>
@@ -23354,7 +23354,7 @@ Do it fast. Make no mistakes.</pre>
         claimLink.href = '#all-offers';
         claimLink.removeAttribute('target');
         claimLink.removeAttribute('rel');
-        claimLink.innerHTML = 'Official Link Pending &middot; Back to Directory <span aria-hidden="true">&uarr;</span>';
+        claimLink.innerHTML = 'Official Link Pending / Back to Directory <span aria-hidden="true">&uarr;</span>';
         claimLink.onclick = () => {
           document.getElementById('offer-modal').classList.add('hidden');
           document.getElementById('offer-modal').classList.remove('flex');
@@ -23488,7 +23488,7 @@ Do it fast. Make no mistakes.</pre>
 
         if (reasons.length === 0) {
           let matchReason = 'Matches your student profile';
-          if (offer.noCard && a.card === 'nocard') matchReason = 'Zero credit card required · Instant student eligibility';
+          if (offer.noCard && a.card === 'nocard') matchReason = 'Zero credit card required / Instant student eligibility';
           else if (a.proof && offer.proof.includes(a.proof)) matchReason = `Directly claimable with your ${a.proof.toUpperCase()} proof`;
           matched.push({ offer, matchReason });
         } else {
@@ -23618,11 +23618,7 @@ Do it fast. Make no mistakes.</pre>
             const selected = currentVal === opt.value;
             return `
               <button type="button" data-quiz-option="${opt.value}"
-                class="text-left p-3.5 rounded-[8px] border transition-all flex items-center justify-between gap-3 ${
-                  selected
-                    ? 'border-[#1fcc68] bg-[#1fcc68]/10 font-semibold'
-                    : 'hairline-border hover:border-zinc-400 dark:hover:border-zinc-600'
-                }">
+                class="text-left p-3.5 rounded-[8px] border transition-all flex items-center justify-between gap-3 ${ selected ? 'border-[#1fcc68] bg-[#1fcc68]/10 font-semibold' : 'hairline-border hover:border-zinc-400 dark:hover:border-zinc-600' }">
                 <span class="text-sm">${opt.label}</span>
                 <kbd class="font-mono text-[11px] px-1.5 py-0.5 rounded-[4px] border hairline-border text-[#52525b] dark:text-[#a1a1aa] shrink-0">${idx + 1}</kbd>
               </button>
