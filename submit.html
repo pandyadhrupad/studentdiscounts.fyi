@@ -53,17 +53,17 @@
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
@@ -83,7 +83,6 @@
   </script>
 
   <!-- Three.js r134 & Vanta.js Dots -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
 
   <style>
@@ -102,7 +101,7 @@
     body {
       background-color: var(--bg-base);
       color: var(--text-ink);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
@@ -165,7 +164,7 @@
 
       <!-- Intro -->
       <section class="space-y-4">
-        <div class="inline-flex items-center gap-2 font-mono text-xs text-[#1fcc68]">
+        <div class="inline-flex items-center gap-2 text-xs text-[#1fcc68]">
           <span class="w-1.5 h-1.5 rounded-full bg-[#1fcc68]"></span>
           <span>SUBMIT YOUR OFFER</span>
         </div>
@@ -182,12 +181,12 @@
         <div class="md:col-span-7 surface-card rounded-[12px] p-6 space-y-5">
           <div class="space-y-1">
             <h2 class="text-lg font-bold tracking-tight text-[#f6f5f2]">What details to include</h2>
-            <p class="text-xs font-mono text-[#a1a1aa]">SEND THESE 4 DETAILS IN YOUR MESSAGE</p>
+            <p class="text-xs text-[#a1a1aa]">SEND THESE 4 DETAILS IN YOUR MESSAGE</p>
           </div>
 
           <ul class="space-y-4 text-sm">
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">01</span>
+              <span class=" text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">01</span>
               <div>
                 <div class="font-semibold text-[#f6f5f2]">Program Name</div>
                 <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
@@ -196,7 +195,7 @@
               </div>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">02</span>
+              <span class=" text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">02</span>
               <div>
                 <div class="font-semibold text-[#f6f5f2]">Discount or Credit Value</div>
                 <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
@@ -205,7 +204,7 @@
               </div>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">03</span>
+              <span class=" text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">03</span>
               <div>
                 <div class="font-semibold text-[#f6f5f2]">Student Eligibility Method</div>
                 <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
@@ -214,7 +213,7 @@
               </div>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">04</span>
+              <span class=" text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68] mt-0.5 shrink-0">04</span>
               <div>
                 <div class="font-semibold text-[#f6f5f2]">Official Landing Page URL</div>
                 <p class="text-[#a1a1aa] text-xs sm:text-[13px] mt-0.5 leading-relaxed">
@@ -229,8 +228,8 @@
         <aside class="md:col-span-5 space-y-5">
           <div class="surface-card rounded-[12px] p-6 space-y-4">
             <div class="flex items-center justify-between border-b hairline-border pb-3">
-              <span class="font-mono text-xs font-semibold text-[#f6f5f2]">Send Submission</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68]">DIRECT DM</span>
+              <span class=" text-xs font-semibold text-[#f6f5f2]">Send Submission</span>
+              <span class=" text-[11px] px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#1fcc68]">DIRECT DM</span>
             </div>
             <p class="text-sm text-[#a1a1aa] leading-relaxed">
               DM the four details above on X to get your offer reviewed and added to the global directory.
@@ -244,17 +243,14 @@
               <span>DM Details on X (@isthisdhrupad)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-            <a
-              href="/"
-              class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[6px] border hairline-border text-xs font-mono text-[#a1a1aa] hover:text-[#f6f5f2] hover:border-white/25 transition-colors"
-            >
+            <a href="/" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[6px] border hairline-border text-xs text-[#a1a1aa] hover:text-[#f6f5f2] hover:border-white/25 transition-colors" >
               <span aria-hidden="true">&larr;</span>
               <span>Return to Directory</span>
             </a>
           </div>
 
           <div class="surface-card rounded-[12px] p-6 space-y-3">
-            <div class="font-mono text-xs font-semibold text-[#1fcc68]">
+            <div class=" text-xs font-semibold text-[#1fcc68]">
               How Listings Are Verified
             </div>
             <p class="text-xs sm:text-[13px] leading-relaxed text-[#a1a1aa]">
@@ -262,15 +258,15 @@
             </p>
             <ul class="space-y-2 text-xs text-[#a1a1aa]">
               <li class="flex items-start gap-2">
-                <span class="text-[#1fcc68] font-mono">&check;</span>
+                <span class="text-[#1fcc68] ">&check;</span>
                 <span>First-party URLs only—no scraped third-party promo lists.</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-[#1fcc68] font-mono">&check;</span>
+                <span class="text-[#1fcc68] ">&check;</span>
                 <span>Credit card requirements and auto-renewal caveats are labeled upfront.</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="text-[#1fcc68] font-mono">&check;</span>
+                <span class="text-[#1fcc68] ">&check;</span>
                 <span>Listings are re-checked and updated or removed when official student terms change.</span>
               </li>
             </ul>
@@ -282,7 +278,7 @@
 
     <!-- Footer -->
     <footer class="border-t hairline-border bg-[#07090c]/90">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#a1a1aa]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#a1a1aa]">
         <div>studentdiscounts.fyi / Manually verified against official vendor portals</div>
         <div class="flex items-center gap-4">
           <a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20inquiry%20-%20studentdiscounts.fyi" class="hover:text-[#f6f5f2] transition-colors">Sponsor</a>
