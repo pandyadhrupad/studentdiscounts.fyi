@@ -268,9 +268,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
 
   <!-- Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 
   <!-- Tailwind CSS -->
@@ -280,8 +278,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
           },
           colors: {
             paper: '#fcfaf6',
@@ -306,7 +304,7 @@
     :root {
       --bg-base: #fcfaf6;
       --bg-surface: #ffffff;
-      --bg-subtle: #f4f1ea;
+      --bg-subtle: #f7f7f5;
       --text-ink: #18181b;
       --text-muted: #52525b;
       --border-hairline: rgba(24, 24, 27, 0.1);
@@ -333,7 +331,7 @@
     body {
       background-color: var(--bg-base);
       color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
@@ -583,7 +581,7 @@
         </h1>
 
         <p class="text-sm sm:text-base leading-relaxed text-[#52525b] dark:text-[#a1a1aa] max-w-3xl">
-          Free AI coding tools, cloud credits, domains, and creative software for college students, university learners, and student developers&mdash;including <strong class="font-semibold text-[#18181b] dark:text-[#f6f5f2]">303+ card-free perks</strong> claimable with a <code class="font-mono text-xs px-1.5 py-0.5 rounded-[4px] bg-[#f4f1ea] dark:bg-[#14181d] text-[#18181b] dark:text-[#f6f5f2]">.edu</code> email, student ID, SheerID, UNiDAYS, or the GitHub Student Developer Pack.
+          Free AI coding tools, cloud credits, domains, and creative software for college students, university learners, and student developers&mdash;including <strong class="font-semibold text-[#18181b] dark:text-[#f6f5f2]">303+ card-free perks</strong> claimable with a <code class="text-xs px-1.5 py-0.5 rounded-[4px] bg-[#f7f7f5] dark:bg-[#14181d] text-[#18181b] dark:text-[#f6f5f2]">.edu</code> email, student ID, SheerID, UNiDAYS, or the GitHub Student Developer Pack.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -624,7 +622,7 @@
       <section id="all-offers" aria-labelledby="directory-heading" class="scroll-mt-24 space-y-5">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="directory-heading" class="text-xl sm:text-2xl font-bold tracking-tight">All Student Discounts &amp; Developer Credits</h2>
-          <span class=" text-xs text-[#52525b] dark:text-[#a1a1aa]">.edu / SheerID / UNiDAYS / GitHub Pack</span>
+          <span class="text-xs text-[#52525b] dark:text-[#a1a1aa]">.edu / SheerID / UNiDAYS / GitHub Pack</span>
         </div>
         <div class="flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-3">
@@ -640,7 +638,7 @@
                 placeholder="Search GitHub, Zed, Figma, JetBrains, Notion..."
                 class="w-full pl-9 pr-9 py-2 text-sm surface-card rounded-[6px] focus:outline-none focus:ring-2 focus:ring-[#1fcc68]/50 placeholder:text-[#52525b]/70 dark:placeholder:text-[#a1a1aa]/60"
               />
-              <kbd class=" text-[11px] px-1.5 py-0.5 rounded-[4px] border hairline-border text-[#52525b] dark:text-[#a1a1aa] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">/</kbd>
+              <kbd class="text-[11px] px-1.5 py-0.5 rounded-[4px] border hairline-border text-[#52525b] dark:text-[#a1a1aa] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">/</kbd>
             </div>
 
             <!-- Custom Toggle Switch: No credit card needed -->
@@ -736,7 +734,7 @@
             <div class="flex items-center gap-2.5">
               <span class="w-2 h-2 rounded-full bg-[#1fcc68]"></span>
               <h2 id="bookmark-bucket-heading" class="text-xl sm:text-2xl font-bold tracking-tight">Bookmark Bucket</h2>
-              <span id="bucket-section-count" class=" text-xs font-bold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] tabular-nums">0</span>
+              <span id="bucket-section-count" class="text-xs font-bold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] tabular-nums">0</span>
             </div>
             <p id="bucket-section-value" class="text-xs sm:text-sm text-[#52525b] dark:text-[#a1a1aa] tabular-nums">
               0 bookmarks saved — bookmark offers from the table above to build your semester stack.
@@ -763,14 +761,14 @@
 
         <!-- Empty State -->
         <div id="bucket-empty-state" class="surface-card rounded-[12px] p-8 text-center space-y-2.5">
-          <div class="w-10 h-10 rounded-[10px] mx-auto bg-[#f4f1ea] dark:bg-[#14181d] border hairline-border flex items-center justify-center text-[#52525b] dark:text-[#a1a1aa]">
+          <div class="w-10 h-10 rounded-[10px] mx-auto bg-[#f7f7f5] dark:bg-[#14181d] border hairline-border flex items-center justify-center text-[#52525b] dark:text-[#a1a1aa]">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
             </svg>
           </div>
           <p class="text-sm font-semibold">Your Bookmark Bucket is empty</p>
           <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] max-w-md mx-auto">
-            Click the <span class=" text-[#1fcc68]">Bookmark</span> button on any row in the directory above to save offers here with brand logos, quick links, and one-click list export.
+            Click the <span class="text-[#1fcc68]">Bookmark</span> button on any row in the directory above to save offers here with brand logos, quick links, and one-click list export.
           </p>
         </div>
 
@@ -799,56 +797,56 @@
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">AI</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">AI coding assistants, LLM API credits, and academic research tools</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">91</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">91</span>
           </a>
           <a href="/?category=Dev%20Tools#all-offers" data-index-cat="Dev Tools" class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
             <div class="space-y-1">
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">Dev Tools</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">GitHub Student Developer Pack, JetBrains IDEs, Sentry, BrowserStack</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">11</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">11</span>
           </a>
           <a href="/?category=Cloud#all-offers" data-index-cat="Cloud" class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
             <div class="space-y-1">
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">Cloud</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">Azure for Students, AWS Builder Center, DigitalOcean, MongoDB</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">98</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">98</span>
           </a>
           <a href="/?category=Design#all-offers" data-index-cat="Design" class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
             <div class="space-y-1">
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">Design</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">Figma for Education, Adobe Creative Cloud, Autodesk, Altium</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">69</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">69</span>
           </a>
           <a href="/?category=Domains#all-offers" data-index-cat="Domains" class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
             <div class="space-y-1">
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">Domains</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">Free .TECH, .me, and Name.com student domains &amp; hosting</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">17</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">17</span>
           </a>
           <a href="/?category=Productivity#all-offers" data-index-cat="Productivity" class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
             <div class="space-y-1">
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">Productivity</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">Notion Plus for Education, Raycast Pro, Airtable, campus perks</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">197</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">197</span>
           </a>
           <a href="/?category=Learn#all-offers" data-index-cat="Learn" class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
             <div class="space-y-1">
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">Learn</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">Frontend Masters, DataCamp, Educative, Codecademy, Scrimba</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">65</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">65</span>
           </a>
           <a href="/?category=Security#all-offers" data-index-cat="Security" class="group text-left py-4 border-b hairline-border flex items-start justify-between gap-4 hover:border-[#1fcc68] transition-colors">
             <div class="space-y-1">
               <div class="flex items-center gap-2"><span class="font-semibold text-[15px]">Security</span></div>
               <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-1">1Password Student Pass, password managers, VPN &amp; AppSec tools</p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">17</span>
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] tabular-nums pt-0.5">17</span>
           </a>
         </div>
       </section>
@@ -902,7 +900,7 @@
           </div>
 
           <!-- Right: Live Qualification Receipt Card -->
-          <aside class="lg:col-span-4 surface-card rounded-[12px] p-5 space-y-4 ">
+          <aside class="lg:col-span-4 surface-card rounded-[12px] p-5 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b hairline-border">
               <span class="text-xs font-semibold">Qualification Receipt</span>
               <span class="text-[11px] px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]">LIVE</span>
@@ -973,8 +971,8 @@
 
             <!-- Interactive Copyable Prompt Box -->
             <div class="surface-card rounded-[12px] overflow-hidden">
-              <div class="px-4 py-3 border-b hairline-border flex items-center justify-between bg-[#f4f1ea]/60 dark:bg-[#14181d]/60">
-                <span class=" text-xs font-medium text-[#52525b] dark:text-[#a1a1aa]">Prompt</span>
+              <div class="px-4 py-3 border-b hairline-border flex items-center justify-between bg-[#f7f7f5]/60 dark:bg-[#14181d]/60">
+                <span class="text-xs font-medium text-[#52525b] dark:text-[#a1a1aa]">Prompt</span>
                 <button id="copy-agent-prompt-btn" type="button"
                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] text-xs font-semibold hover:opacity-90 transition-opacity">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -983,7 +981,7 @@
                   <span id="copy-agent-prompt-label">Copy prompt</span>
                 </button>
               </div>
-              <pre id="agent-prompt-text" class="p-4 sm:p-5 text-xs sm:text-[13px] font-mono leading-relaxed whitespace-pre-wrap text-[#18181b] dark:text-[#f6f5f2] overflow-x-auto">Read https://studentdiscounts.fyi/apply.md and follow it.
+              <pre id="agent-prompt-text" class="p-4 sm:p-5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap text-[#18181b] dark:text-[#f6f5f2] overflow-x-auto">Read https://studentdiscounts.fyi/apply.md and follow it.
 
 I'm an enrolled student. Help me claim every student discount and developer credit I qualify for.
 
@@ -1016,7 +1014,7 @@ Do it fast. Make no mistakes.</pre>
           <article class="surface-card rounded-[12px] p-5 sm:p-6 space-y-2">
             <h3 class="font-bold text-[15px] tracking-tight">How do I get student discounts without a .edu email?</h3>
             <p class="text-sm leading-relaxed text-[#52525b] dark:text-[#a1a1aa]">
-              Universities outside the US commonly issue <code class="font-mono text-xs">.ac.in</code>, <code class="font-mono text-xs">.ac.uk</code>, <code class="font-mono text-xs">.edu.au</code>, or <code class="font-mono text-xs">.edu.sg</code> addresses, which most student portals accept. If you do not have an institutional email at all, 302+ offers on studentdiscounts.fyi accept alternative proof such as a dated Student ID card, enrollment letter, transcript, GitHub Student Developer Pack, SheerID, UNiDAYS, or Student Beans.
+              Universities outside the US commonly issue <code class="text-xs">.ac.in</code>, <code class="text-xs">.ac.uk</code>, <code class="text-xs">.edu.au</code>, or <code class="text-xs">.edu.sg</code> addresses, which most student portals accept. If you do not have an institutional email at all, 302+ offers on studentdiscounts.fyi accept alternative proof such as a dated Student ID card, enrollment letter, transcript, GitHub Student Developer Pack, SheerID, UNiDAYS, or Student Beans.
             </p>
           </article>
 
@@ -1088,7 +1086,7 @@ Do it fast. Make no mistakes.</pre>
           </div>
 
           <div class="md:col-span-2 space-y-2.5 text-sm">
-            <div class=" text-xs text-[#52525b] dark:text-[#a1a1aa]">Directory</div>
+            <div class="text-xs text-[#52525b] dark:text-[#a1a1aa]">Directory</div>
             <ul class="space-y-2">
               <li><a href="#all-offers" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">All Offers</a></li>
               <li><a href="#eligibility" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Eligibility Pass</a></li>
@@ -1098,7 +1096,7 @@ Do it fast. Make no mistakes.</pre>
           </div>
 
           <div class="md:col-span-3 space-y-2.5 text-sm">
-            <div class=" text-xs text-[#52525b] dark:text-[#a1a1aa]">Top Categories</div>
+            <div class="text-xs text-[#52525b] dark:text-[#a1a1aa]">Top Categories</div>
             <ul class="space-y-2">
               <li><a href="/?category=AI#all-offers" data-footer-cat="AI" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">AI &amp; Coding Assistants</a></li>
               <li><a href="/?category=Cloud#all-offers" data-footer-cat="Cloud" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Cloud &amp; Hosting Credits</a></li>
@@ -1110,7 +1108,7 @@ Do it fast. Make no mistakes.</pre>
           </div>
 
           <div class="md:col-span-2 space-y-2.5 text-sm">
-            <div class=" text-xs text-[#52525b] dark:text-[#a1a1aa]">Ledger</div>
+            <div class="text-xs text-[#52525b] dark:text-[#a1a1aa]">Ledger</div>
             <ul class="space-y-2">
               <li><a href="mailto:dhrupadpandya1577@gmail.com?subject=Sponsor%20inquiry%20-%20studentdiscounts.fyi" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Sponsor</a></li>
               <li><a href="/submit" class="hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors">Submit Your Offer</a></li>
@@ -1148,21 +1146,21 @@ Do it fast. Make no mistakes.</pre>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <span id="modal-offer-value" class=" text-xs font-bold px-2.5 py-1 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]"></span>
-        <span id="modal-offer-access" class=" text-xs px-2.5 py-1 rounded-[4px] border hairline-border"></span>
+        <span id="modal-offer-value" class="text-xs font-bold px-2.5 py-1 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]"></span>
+        <span id="modal-offer-access" class="text-xs px-2.5 py-1 rounded-[4px] border hairline-border"></span>
       </div>
 
       <p id="modal-offer-desc" class="text-sm leading-relaxed"></p>
 
       <!-- Before You Click Warning Box -->
       <div id="modal-offer-caveat" class="p-3.5 rounded-[8px] bg-amber-500/10 border border-amber-500/25 text-xs space-y-1">
-        <div class=" font-semibold text-amber-700 dark:text-amber-400">BEFORE YOU CLAIM</div>
+        <div class="font-semibold text-amber-700 dark:text-amber-400">BEFORE YOU CLAIM</div>
         <p id="modal-offer-caveat-text" class="text-[#18181b] dark:text-[#f6f5f2]/90 leading-relaxed"></p>
       </div>
 
       <!-- Step-by-step Claim Instructions -->
       <div class="space-y-2">
-        <div class=" text-xs text-[#52525b] dark:text-[#a1a1aa]">Claim Checklist</div>
+        <div class="text-xs text-[#52525b] dark:text-[#a1a1aa]">Claim Checklist</div>
         <ol id="modal-offer-steps" class="list-decimal list-inside space-y-1.5 text-sm text-[#52525b] dark:text-[#a1a1aa]"></ol>
       </div>
 
@@ -1187,7 +1185,7 @@ Do it fast. Make no mistakes.</pre>
         <button id="close-info-modal" type="button" aria-label="Close modal" class="p-1.5 rounded-[6px] text-[#52525b] hover:text-[#18181b] dark:hover:text-[#f6f5f2]">&times;</button>
       </div>
       <p id="info-modal-body" class="text-sm leading-relaxed text-[#52525b] dark:text-[#a1a1aa]"></p>
-      <div class="p-3.5 rounded-[8px] bg-[#f4f1ea] dark:bg-[#14181d] text-xs flex items-center justify-between">
+      <div class="p-3.5 rounded-[8px] bg-[#f7f7f5] dark:bg-[#14181d] text-xs flex items-center justify-between">
         <span id="info-modal-email">dhrupadpandya1577@gmail.com</span>
         <button id="copy-info-email-btn" type="button" class="px-2.5 py-1 rounded-[4px] bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] font-semibold">
           Copy
@@ -1200,7 +1198,7 @@ Do it fast. Make no mistakes.</pre>
   <button id="floating-bucket-pill" type="button" aria-label="Scroll to Bookmark Bucket"
     class="fixed bottom-5 right-5 z-40 hidden items-center gap-2.5 pl-2.5 pr-3.5 py-2 rounded-full bg-[#18181b] dark:bg-[#14181d] text-[#fcfaf6] dark:text-[#f6f5f2] border border-black/15 dark:border-white/15 shadow-xl hover:border-[#1fcc68]/60 transition-all cursor-pointer">
     <span id="floating-bucket-logos" class="flex items-center -space-x-2"></span>
-    <span class=" text-xs font-semibold tracking-tight tabular-nums">
+    <span class="text-xs font-semibold tracking-tight tabular-nums">
       Bucket (<span id="floating-bucket-count">0</span>)
     </span>
   </button>
@@ -22805,7 +22803,7 @@ Do it fast. Make no mistakes.</pre>
         const doubled = [...items, ...items, ...items, ...items];
         return doubled.map(item => `
           <div class="inline-flex items-baseline gap-4 shrink-0">
-            <span class=" font-bold text-5xl sm:text-6xl md:text-[72px] tracking-tighter text-[#059669] dark:text-[#1fcc68] tabular-nums">
+            <span class="font-bold text-5xl sm:text-6xl md:text-[72px] tracking-tighter text-[#059669] dark:text-[#1fcc68] tabular-nums">
               ${item.num}
             </span>
             <span class="font-sans font-extrabold text-4xl sm:text-5xl md:text-[64px] tracking-tight text-[#18181b] dark:text-[#f6f5f2]">
@@ -22848,13 +22846,13 @@ Do it fast. Make no mistakes.</pre>
         const isActive = state.selectedCategory === cat;
 
         const activeClasses = 'bg-[#18181b] dark:bg-[#f6f5f2] text-[#fcfaf6] dark:text-[#07090c] font-semibold';
-        const inactiveClasses = 'bg-[#f4f1ea] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2]';
+        const inactiveClasses = 'bg-[#f7f7f5] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:text-[#18181b] dark:hover:text-[#f6f5f2]';
 
         return `
           <button type="button" role="tab" aria-selected="${isActive}" data-category="${cat}"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs sm:text-[13px] transition-colors ${isActive ? activeClasses : inactiveClasses}">
             <span>${cat}</span>
-            <span class=" text-[11px] opacity-75 tabular-nums">${count}</span>
+            <span class="text-[11px] opacity-75 tabular-nums">${count}</span>
           </button>
         `;
       }).join('');
@@ -22917,14 +22915,14 @@ Do it fast. Make no mistakes.</pre>
           : 'text-amber-700 dark:text-amber-400';
 
         const tagsHTML = (offer.tags || []).map(tag => `
-          <button type="button" data-row-tag="${escapeHTML(tag)}" class=" text-[11px] px-2 py-0.5 rounded-[4px] bg-[#f4f1ea] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#1fcc68]/20 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors break-words text-left">
+          <button type="button" data-row-tag="${escapeHTML(tag)}" class="text-[11px] px-2 py-0.5 rounded-[4px] bg-[#f7f7f5] dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#1fcc68]/20 hover:text-[#059669] dark:hover:text-[#1fcc68] transition-colors break-words text-left">
             ${escapeHTML(tag)}
           </button>
         `).join('');
 
         const bookmarkBtnClasses = isBookmarked
           ? 'border-[#1fcc68]/60 bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68]'
-          : 'hairline-border bg-[#f4f1ea]/70 dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:border-[#1fcc68]/50 hover:text-[#18181b] dark:hover:text-[#f6f5f2]';
+          : 'hairline-border bg-[#f7f7f5]/70 dark:bg-[#14181d] text-[#52525b] dark:text-[#a1a1aa] hover:border-[#1fcc68]/50 hover:text-[#18181b] dark:hover:text-[#f6f5f2]';
 
         return `
           <tr data-offer-id="${escapeHTML(offer.id)}" class="group cursor-pointer max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-start max-sm:gap-x-3 max-sm:gap-y-2.5 max-sm:surface-card max-sm:rounded-[10px] max-sm:p-4 sm:table-row hover:bg-black/[0.025] dark:hover:bg-white/[0.025] transition-colors">
@@ -22966,7 +22964,7 @@ Do it fast. Make no mistakes.</pre>
 
             <!-- Col 5: Saved up to (Top-right badge on mobile, column on sm+) -->
             <td class="max-sm:col-start-2 max-sm:row-start-1 max-sm:justify-self-end max-sm:p-0 sm:py-4 sm:px-2 md:px-3 sm:align-top sm:text-right sm:whitespace-normal break-words">
-              <span class=" font-bold text-[13.5px] leading-snug tabular-nums max-sm:inline-block max-sm:text-xs max-sm:px-2 max-sm:py-0.5 max-sm:rounded-[4px] max-sm:bg-[#1fcc68]/15 max-sm:text-[#059669] dark:max-sm:text-[#1fcc68]">
+              <span class="font-bold text-[13.5px] leading-snug tabular-nums max-sm:inline-block max-sm:text-xs max-sm:px-2 max-sm:py-0.5 max-sm:rounded-[4px] max-sm:bg-[#1fcc68]/15 max-sm:text-[#059669] dark:max-sm:text-[#1fcc68]">
                 ${escapeHTML(offer.valueLabel)}
               </span>
             </td>
@@ -23037,7 +23035,7 @@ Do it fast. Make no mistakes.</pre>
             <div class="space-y-1">
               <div class="flex items-center gap-2">
                 <span class="font-semibold text-[15px] group-hover:text-[#059669] dark:group-hover:text-[#1fcc68] transition-colors">${escapeHTML(cat)}</span>
-                <span class=" text-[11px] px-1.5 py-0.2 rounded-[4px] bg-[#1fcc68]/10 text-[#059669] dark:text-[#1fcc68]">
+                <span class="text-[11px] px-1.5 py-0.2 rounded-[4px] bg-[#1fcc68]/10 text-[#059669] dark:text-[#1fcc68]">
                   ${noCardCount} card-free
                 </span>
               </div>
@@ -23045,7 +23043,7 @@ Do it fast. Make no mistakes.</pre>
                 ${escapeHTML(topTools)}
               </p>
             </div>
-            <span class=" text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] group-hover:text-[#18181b] dark:group-hover:text-[#f6f5f2] tabular-nums pt-0.5">
+            <span class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa] group-hover:text-[#18181b] dark:group-hover:text-[#f6f5f2] tabular-nums pt-0.5">
               ${items.length}
             </span>
           </a>
@@ -23177,7 +23175,7 @@ Do it fast. Make no mistakes.</pre>
                   </div>
                 </div>
                 ${item.valueLabel ? `
-                  <span class=" text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap shrink-0">
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap shrink-0">
                     ${escapeHTML(item.valueLabel)}
                   </span>
                 ` : ''}
@@ -23531,12 +23529,12 @@ Do it fast. Make no mistakes.</pre>
                 <div class="space-y-0.5">
                   <div class="font-semibold text-sm flex items-center gap-2">
                     <span>${escapeHTML(offer.name)}</span>
-                    <span class=" text-[11px] text-[#059669] dark:text-[#1fcc68]">${escapeHTML(offer.valueLabel)}</span>
+                    <span class="text-[11px] text-[#059669] dark:text-[#1fcc68]">${escapeHTML(offer.valueLabel)}</span>
                   </div>
                   <p class="text-xs text-[#52525b] dark:text-[#a1a1aa]">Why you qualify: ${escapeHTML(matchReason)}</p>
                 </div>
                 <button type="button" data-quiz-inspect="${escapeHTML(offer.id)}"
-                  class="shrink-0 px-3 py-1.5 rounded-[6px] bg-[#f4f1ea] dark:bg-[#14181d] text-xs font-semibold hover:bg-[#1fcc68]/20 transition-colors">
+                  class="shrink-0 px-3 py-1.5 rounded-[6px] bg-[#f7f7f5] dark:bg-[#14181d] text-xs font-semibold hover:bg-[#1fcc68]/20 transition-colors">
                   Claim > </button>
               </div>
             `).join('')
@@ -23555,7 +23553,7 @@ Do it fast. Make no mistakes.</pre>
 
         resultsContainer.innerHTML = `
           <div class="space-y-1">
-            <div class=" text-xs text-[#059669] dark:text-[#1fcc68]">QUALIFICATION COMPLETE</div>
+            <div class="text-xs text-[#059669] dark:text-[#1fcc68]">QUALIFICATION COMPLETE</div>
             <h3 class="text-xl font-bold tracking-tight">You qualify for ${matched.length} verified student offers</h3>
           </div>
           <div class="space-y-2.5">
@@ -23604,7 +23602,7 @@ Do it fast. Make no mistakes.</pre>
               <button type="button" data-quiz-option="${opt.value}"
                 class="text-left p-3.5 rounded-[8px] border transition-all flex items-center justify-between gap-3 ${ selected ? 'border-[#1fcc68] bg-[#1fcc68]/10 font-semibold' : 'hairline-border hover:border-zinc-400 dark:hover:border-zinc-600' }">
                 <span class="text-sm">${opt.label}</span>
-                <kbd class=" text-[11px] px-1.5 py-0.5 rounded-[4px] border hairline-border text-[#52525b] dark:text-[#a1a1aa] shrink-0">${idx + 1}</kbd>
+                <kbd class="text-[11px] px-1.5 py-0.5 rounded-[4px] border hairline-border text-[#52525b] dark:text-[#a1a1aa] shrink-0">${idx + 1}</kbd>
               </button>
             `;
           }).join('')}
@@ -23916,7 +23914,7 @@ Do it fast. Make no mistakes.</pre>
 
       const sponsorCardsHTML = activeSponsors.map(s => {
         const badgeHTML = s.badge
-          ? `<span class=" text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap">${escapeHTML(s.badge)}</span>`
+          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#1fcc68]/15 text-[#059669] dark:text-[#1fcc68] whitespace-nowrap">${escapeHTML(s.badge)}</span>`
           : '';
         return `
           <div class="surface-card rounded-[12px] p-5 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
